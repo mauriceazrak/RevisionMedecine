@@ -1,0 +1,186 @@
+/* App General */
+"app.title" = "Medical Revision";
+"app.subtitle" = "Optimized Planning";
+
+/* Language Settings */
+"language.system" = "System";
+"language.french" = "Français";
+"language.english" = "English";
+
+/* Tab Bar */
+"tab.today" = "Today";
+"tab.planning" = "Planning";
+"tab.subjects" = "Courses";
+"tab.stats" = "Stats";
+"tab.settings" = "Settings";
+
+/* Today View */
+"today.greeting" = "Hello!";
+"today.subtitle" = "Your revisions for today";
+"today.all_done" = "All your revisions are completed!";
+"today.all_done.subtitle" = "Enjoy your free time or add new courses to review";
+"today.revise_button" = "Review";
+
+/* Planning View */
+"planning.title" = "Planning";
+"planning.subtitle" = "Your revisions for the next 30 days";
+"planning.sessions" = "sessions";
+"planning.session" = "revision";
+"planning.sessions_plural" = "revisions";
+"planning.no_sessions" = "No revisions scheduled";
+"planning.no_sessions.subtitle" = "Add new courses to plan your revisions";
+
+/* Subjects View */
+"subjects.title" = "Courses";
+"subjects.subtitle" = "Manage your course library";
+"subjects.add_button" = "Add";
+"subjects.categories_button" = "Subjects";
+"subjects.stats.total" = "Total";
+"subjects.stats.completed" = "Completed";
+"subjects.stats.in_progress" = "In Progress";
+
+/* Stats View */
+"stats.title" = "Statistics";
+"stats.subtitle" = "Track your progress";
+"stats.completed_sessions" = "Completed sessions";
+"stats.total_time" = "Total revision time";
+"stats.average_confidence" = "Average confidence";
+"stats.active_subjects" = "Active courses";
+
+/* Settings View */
+"settings.title" = "Settings";
+"settings.subtitle" = "Customize your experience";
+"settings.configuration" = "Configuration";
+"settings.actions" = "Actions";
+"settings.information" = "Information";
+"settings.j_method" = "J-Method";
+"settings.j_method.subtitle" = "Customize revision intervals";
+"settings.categories" = "Subjects";
+"settings.categories.subtitle" = "Manage course categories";
+"settings.reset" = "Reset";
+"settings.reset.subtitle" = "Delete all data";
+"settings.language" = "Language";
+"settings.language.subtitle" = "Change application language";
+"settings.version" = "Version";
+
+/* Add/Edit Subject */
+"subject.add.title" = "New Course";
+"subject.add.subtitle" = "Add a new course to review";
+"subject.edit.title" = "Edit Course";
+"subject.edit.subtitle" = "Edit the information for this course";
+"subject.status" = "status";
+"subject.name.placeholder" = "Course/chapter name";
+"subject.category" = "Subject";
+"subject.category.select" = "Select a subject";
+"subject.category.new" = "New";
+"subject.category.new.placeholder" = "New subject";
+"subject.general_info" = "General Information";
+"subject.planning" = "Planning";
+"subject.details" = "Details";
+"subject.difficulty" = "Difficulty";
+"subject.duration.placeholder" = "Estimated duration (minutes)";
+"subject.first_revision" = "First revision date";
+"subject.completed" = "Course completed";
+"subject.danger_zone" = "Danger Zone";
+"subject.delete" = "Delete this course";
+"subject.create" = "Create course";
+"subject.save" = "Save changes";
+
+/* Difficulty Levels */
+"difficulty.very_easy" = "Very Easy";
+"difficulty.easy" = "Easy";
+"difficulty.medium" = "Medium";
+"difficulty.hard" = "Hard";
+"difficulty.very_hard" = "Very Hard";
+
+/* Confidence Levels */
+"confidence.very_low" = "Very Low";
+"confidence.low" = "Low";
+"confidence.medium" = "Medium";
+"confidence.good" = "Good";
+"confidence.excellent" = "Excellent";
+
+/* Session Completion */
+"completion.title" = "Complete Revision";
+"completion.subtitle" = "How did this session go?";
+"completion.duration" = "Revision Duration";
+"completion.duration.placeholder" = "Enter duration in minutes";
+"completion.confidence" = "Confidence Level";
+"completion.notes" = "Personal Notes";
+"completion.complete" = "Complete revision";
+
+/* Categories Manager */
+"categories.title" = "Subject Management";
+"categories.subtitle" = "Organize your study subjects";
+"categories.add" = "Add a subject";
+"categories.add.placeholder" = "New subject name";
+"categories.default" = "Default Subjects";
+"categories.custom" = "Custom Subjects";
+"categories.default_badge" = "Default";
+"categories.edit" = "Edit";
+"categories.edit.placeholder" = "Subject name";
+"categories.delete" = "Delete";
+"categories.save" = "Save";
+"categories.count.singular" = "subject";
+"categories.count.plural" = "subjects";
+
+/* J-Method Configuration */
+"jmethod.title" = "J-Method Configuration";
+"jmethod.subtitle" = "Define your revision intervals";
+"jmethod.current" = "Current intervals:";
+"jmethod.presets" = "Preset templates:";
+"jmethod.classic" = "Classic (1, 7, 30, 90, 365)";
+"jmethod.close" = "Close (1, 3, 7, 14, 30, 60)";
+"jmethod.simple" = "Simple (1, 7, 30)";
+"jmethod.intensive" = "Intensive (1, 2, 4, 7, 14, 21, 30)";
+"jmethod.add_interval" = "Add";
+"jmethod.days_placeholder" = "Days";
+"jmethod.remove" = "Remove";
+"jmethod.save" = "Save";
+"jmethod.configuration" = "Configuration";
+"jmethod.saved_success" = "Configuration saved!";
+"jmethod.error.invalid_number" = "Please enter a valid number (greater than 0)";
+"jmethod.error.already_exists" = "This interval already exists";
+"jmethod.interval.singular" = "interval";
+"jmethod.interval.plural" = "intervals";
+
+/* Alerts */
+"alert.delete_subject.title" = "Delete Course";
+"alert.delete_subject.message" = "Are you sure you want to delete this course? All associated revision sessions will also be deleted.";
+"alert.reset_data.title" = "Reset Data";
+"alert.reset_data.message" = "This action will permanently delete all your courses and revision sessions. This action is irreversible.";
+"alert.reset" = "Reset";
+"alert.delete" = "Delete";
+"alert.cancel" = "Cancel";
+"alert.ok" = "OK";
+"alert.close" = "Close";
+
+/* Common */
+"common.add" = "Add";
+"common.edit" = "Edit";
+"common.delete" = "Delete";
+"common.save" = "Save";
+"common.cancel" = "Cancel";
+"common.close" = "Close";
+"common.done" = "Done";
+"common.minutes" = "min";
+"common.days" = "d";
+"common.unknown_subject" = "Unknown course";
+
+/* Time Formatting */
+"time.after_days" = "After %d day";
+"time.after_days_plural" = "After %d days";
+"time.delay" = "Delay: %dd";
+"time.hours_minutes" = "%dh %dmin";
+"time.minutes_only" = "%d min";
+
+/* Additional Session */
+"session.additional_low_confidence" = "Additional review (low confidence)";
+
+/* Default Categories */
+"category.anatomy" = "Anatomy";
+"category.physiology" = "Physiology";
+"category.biochemistry" = "Biochemistry";
+"category.biophysics" = "Biophysics";
+"category.biostatistics" = "Biostatistics";
+"category.other" = "Other";
