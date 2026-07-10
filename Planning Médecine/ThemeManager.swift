@@ -1,3 +1,11 @@
+//
+//  ThemeManager.swift
+//  Planning Médecine
+//
+//  Created by Maurice AZRAK on 26/10/2025.
+//
+
+
 import SwiftUI
 
 class ThemeManager: ObservableObject {

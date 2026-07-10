@@ -1,187 +1,521 @@
 /* App General */
-"app.title" = "Révision Médecine";
-"app.subtitle" = "Planning optimisé";
+"app.title" = "Медицинское Повторение";
+"app.subtitle" = "Оптимизированное планирование";
 
 /* Language Settings */
-"language.system" = "Système";
+"language.system" = "Система";
 "language.french" = "Français";
 "language.english" = "English";
 
 /* Tab Bar */
-"tab.today" = "Aujourd'hui";
-"tab.planning" = "Planning";
-"tab.subjects" = "Cours";
-"tab.stats" = "Stats";
-"tab.settings" = "Paramètres";
+"tab.today" = "Сегодня";
+"tab.planning" = "Планирование";
+"tab.subjects" = "Курсы";
+"tab.stats" = "Статистика";
+"tab.settings" = "Настройки";
 
 /* Today View */
-"today.greeting" = "Bonjour!";
-"today.subtitle" = "Vos révisions du jour";
-"today.all_done" = "Toutes vos révisions sont terminées!";
-"today.all_done.subtitle" = "Profitez de votre temps libre ou ajoutez de nouveaux cours à réviser";
-"today.revise_button" = "Réviser";
+"today.title" = "Привет!";
+"today.greeting" = "Привет!";
+"today.subtitle" = "Ваши повторения на сегодня";
+"today.all_done" = "Все повторения завершены!";
+"today.all_done.subtitle" = "Наслаждайтесь свободным временем или добавьте новые курсы для повторения";
+"today.revise_button" = "Повторить";
 
 /* Planning View */
-"planning.title" = "Planning";
-"planning.subtitle" = "Vos révisions des 30 prochains jours";
-"planning.sessions" = "sessions";
-"planning.session" = "révision";
-"planning.sessions_plural" = "révisions";
-"planning.no_sessions" = "Aucune révision prévue";
-"planning.no_sessions.subtitle" = "Ajoutez de nouveaux cours pour planifier vos révisions";
+"planning.title" = "Планирование";
+"planning.subtitle" = "Ваши повторения на следующие 30 дней";
+"planning.sessions" = "сессий";
+"planning.session" = "повторение";
+"planning.sessions_plural" = "повторений";
+"planning.no_sessions" = "Нет запланированных повторений";
+"planning.no_sessions.subtitle" = "Добавьте новые курсы для планирования повторений";
 
 /* Subjects View */
-"subjects.title" = "Cours";
-"subjects.subtitle" = "Gérez votre bibliothèque de cours";
-"subjects.add_button" = "Ajouter";
-"subjects.categories_button" = "Matières";
-"subjects.stats.total" = "Total";
-"subjects.stats.completed" = "Terminés";
-"subjects.stats.in_progress" = "En cours";
+"subjects.title" = "Курсы";
+"subjects.subtitle" = "Управляйте вашей библиотекой курсов";
+"subjects.add_button" = "Добавить";
+"subjects.categories_button" = "Предметы";
+"subjects.stats.total" = "Всего";
+"subjects.stats.completed" = "Завершено";
+"subjects.stats.in_progress" = "В процессе";
 
 /* Stats View */
-"stats.title" = "Statistiques";
-"stats.subtitle" = "Suivez vos progrès";
-"stats.completed_sessions" = "Sessions terminées";
-"stats.total_time" = "Temps total de révision";
-"stats.average_confidence" = "Confiance moyenne";
-"stats.active_subjects" = "Cours en cours";
+"stats.title" = "Статистика";
+"stats.subtitle" = "Отслеживайте ваш прогресс";
+"stats.completed_sessions" = "Завершенные сессии";
+"stats.total_time" = "Общее время повторения";
+"stats.average_confidence" = "Средняя уверенность";
+"stats.active_subjects" = "Активные курсы";
 
 /* Settings View */
-"settings.title" = "Paramètres";
-"settings.subtitle" = "Personnalisez votre expérience";
-"settings.configuration" = "Configuration";
-"settings.actions" = "Actions";
-"settings.information" = "Informations";
-"settings.j_method" = "Méthode J";
-"settings.j_method.subtitle" = "Personnaliser les intervalles de révision";
-"settings.categories" = "Matières";
-"settings.categories.subtitle" = "Gérer les catégories de cours";
-"settings.reset" = "Réinitialiser";
-"settings.reset.subtitle" = "Supprimer toutes les données";
-"settings.language" = "Langue";
-"settings.language.subtitle" = "Changer la langue de l'application";
-"settings.version" = "Version";
+"settings.title" = "Настройки";
+"settings.subtitle" = "Персонализируйте ваш опыт";
+"settings.configuration" = "Конфигурация";
+"settings.actions" = "Действия";
+"settings.information" = "Информация";
+"settings.j_method" = "J-Метод";
+"settings.j_method.subtitle" = "Настроить интервалы повторения";
+"settings.categories" = "Предметы";
+"settings.categories.subtitle" = "Управлять категориями курсов";
+"settings.reset" = "Сбросить";
+"settings.reset.subtitle" = "Удалить все данные";
+"settings.language" = "Язык";
+"settings.language.subtitle" = "Изменить язык приложения";
+"settings.version" = "Версия";
+"settings.privacy" = "Конфиденциальность";
+"settings.privacy.subtitle" = "Изменить настройки согласия на рекламу";
 
 /* Add/Edit Subject */
-"subject.add.title" = "Nouveau cours";
-"subject.add.subtitle" = "Ajoutez un nouveau cours à réviser";
-"subject.edit.title" = "Modifier le cours";
-"subject.edit.subtitle" = "Modifiez les informations de ce cours";
-"subject.status" = "statut";
-"subject.name.placeholder" = "Nom du cours/chapitre";
-"subject.category" = "Matière";
-"subject.category.select" = "Sélectionner une matière";
-"subject.category.new" = "Nouvelle";
-"subject.category.new.placeholder" = "Nouvelle matière";
-"subject.general_info" = "Informations générales";
-"subject.planning" = "Planning";
-"subject.details" = "Détails";
-"subject.difficulty" = "Difficulté";
-"subject.duration.placeholder" = "Durée estimée (minutes)";
-"subject.first_revision" = "Date de première révision";
-"subject.completed" = "Cours terminé";
-"subject.danger_zone" = "Zone dangereuse";
-"subject.delete" = "Supprimer ce cours";
-"subject.create" = "Créer le cours";
-"subject.save" = "Sauvegarder les modifications";
+"subject.add.title" = "Новый курс";
+"subject.add.subtitle" = "Добавьте новый курс для повторения";
+"subject.edit.title" = "Редактировать курс";
+"subject.edit.subtitle" = "Измените информацию об этом курсе";
+"subject.status" = "статус";
+"subject.name.placeholder" = "Название курса/главы";
+"subject.category" = "Предмет";
+"subject.category.select" = "Выберите предмет";
+"subject.category.new" = "Новый";
+"subject.category.new.placeholder" = "Новый предмет";
+"subject.general_info" = "Общая информация";
+"subject.planning" = "Планирование";
+"subject.details" = "Детали";
+"subject.difficulty" = "Сложность";
+"subject.duration.placeholder" = "Предполагаемая длительность (минуты)";
+"subject.first_revision" = "Дата первого повторения";
+"subject.completed" = "Курс завершен";
+"subject.danger_zone" = "Опасная зона";
+"subject.delete" = "Удалить этот курс";
+"subject.create" = "Создать курс";
+"subject.save" = "Сохранить изменения";
 
 /* Difficulty Levels */
-"difficulty.very_easy" = "Très facile";
-"difficulty.easy" = "Facile";
-"difficulty.medium" = "Moyen";
-"difficulty.hard" = "Difficile";
-"difficulty.very_hard" = "Très difficile";
+"difficulty.very_easy" = "Очень легко";
+"difficulty.easy" = "Легко";
+"difficulty.medium" = "Средне";
+"difficulty.hard" = "Сложно";
+"difficulty.very_hard" = "Очень сложно";
 
 /* Confidence Levels */
-"confidence.very_low" = "Très faible";
-"confidence.low" = "Faible";
-"confidence.medium" = "Moyen";
-"confidence.good" = "Bon";
-"confidence.excellent" = "Excellent";
+"confidence.very_low" = "Очень низкая";
+"confidence.low" = "Низкая";
+"confidence.medium" = "Средняя";
+"confidence.good" = "Хорошая";
+"confidence.excellent" = "Отличная";
 
 /* Session Completion */
-"completion.title" = "Terminer la révision";
-"completion.subtitle" = "Comment s'est passée cette session?";
-"completion.duration" = "Durée de révision";
-"completion.duration.placeholder" = "Entrez la durée en minutes";
-"completion.confidence" = "Niveau de confiance";
-"completion.notes" = "Notes personnelles";
-"completion.complete" = "Terminer la révision";
+"completion.title" = "Завершить повторение";
+"completion.subtitle" = "Как прошла эта сессия?";
+"completion.duration" = "Длительность повторения";
+"completion.duration.placeholder" = "Введите длительность в минутах";
+"completion.confidence" = "Уровень уверенности";
+"completion.notes" = "Личные заметки";
+"completion.complete" = "Завершить повторение";
 
 /* Categories Manager */
-"categories.title" = "Gestion des matières";
-"categories.subtitle" = "Organisez vos matières d'études";
-"categories.add" = "Ajouter une matière";
-"categories.add.placeholder" = "Nom de la nouvelle matière";
-"categories.default" = "Matières par défaut";
-"categories.custom" = "Matières personnalisées";
-"categories.default_badge" = "Par défaut";
-"categories.edit" = "Modifier";
-"categories.edit.placeholder" = "Nom de la matière";
-"categories.delete" = "Supprimer";
-"categories.save" = "Sauver";
-"categories.count.singular" = "matière";
-"categories.count.plural" = "matières";
+"categories.title" = "Управление предметами";
+"categories.subtitle" = "Организуйте ваши учебные предметы";
+"categories.add" = "Добавить предмет";
+"categories.add.placeholder" = "Название нового предмета";
+"categories.default" = "Предметы по умолчанию";
+"categories.custom" = "Пользовательские предметы";
+"categories.default_badge" = "По умолчанию";
+"categories.edit" = "Редактировать";
+"categories.edit.placeholder" = "Название предмета";
+"categories.delete" = "Удалить";
+"categories.save" = "Сохранить";
+"categories.count.singular" = "предмет";
+"categories.count.plural" = "предметов";
 
 /* J-Method Configuration */
-"jmethod.title" = "Configuration Méthode J";
-"jmethod.subtitle" = "Définissez vos intervalles de révision";
-"jmethod.current" = "Intervalles actuels:";
-"jmethod.presets" = "Modèles prédéfinis:";
-"jmethod.classic" = "Classique (1, 7, 30, 90, 365)";
-"jmethod.close" = "Rapprochée (1, 3, 7, 14, 30, 60)";
-"jmethod.simple" = "Simple (1, 7, 30)";
-"jmethod.intensive" = "Intensive (1, 2, 4, 7, 14, 21, 30)";
-"jmethod.add_interval" = "Ajouter";
-"jmethod.days_placeholder" = "Jours";
-"jmethod.remove" = "Supprimer";
-"jmethod.save" = "Sauvegarder";
-"jmethod.configuration" = "Configuration";
-"jmethod.saved_success" = "Configuration sauvegardée !";
-"jmethod.error.invalid_number" = "Veuillez entrer un nombre valide (supérieur à 0)";
-"jmethod.error.already_exists" = "Cet intervalle existe déjà";
-"jmethod.interval.singular" = "intervalle";
-"jmethod.interval.plural" = "intervalles";
+"jmethod.title" = "Конфигурация J-Метода";
+"jmethod.subtitle" = "Определите ваши интервалы повторения";
+"jmethod.current" = "Текущие интервалы:";
+"jmethod.presets" = "Предустановки:";
+"jmethod.classic" = "Классический (1, 7, 30, 90, 365)";
+"jmethod.close" = "Близкий (1, 3, 7, 14, 30, 60)";
+"jmethod.simple" = "Простой (1, 7, 30)";
+"jmethod.intensive" = "Интенсивный (1, 2, 4, 7, 14, 21, 30)";
+"jmethod.add_interval" = "Добавить";
+"jmethod.days_placeholder" = "Дни";
+"jmethod.remove" = "Удалить";
+"jmethod.save" = "Сохранить";
+"jmethod.configuration" = "Конфигурация";
+"jmethod.saved_success" = "Конфигурация сохранена!";
+"jmethod.error.invalid_number" = "Пожалуйста, введите правильное число (больше 0)";
+"jmethod.error.already_exists" = "Этот интервал уже существует";
+"jmethod.interval.singular" = "интервал";
+"jmethod.interval.plural" = "интервалов";
 
 /* Alerts */
-"alert.delete_subject.title" = "Supprimer le cours";
-"alert.delete_subject.message" = "Êtes-vous sûr de vouloir supprimer ce cours ? Toutes les sessions de révision associées seront également supprimées.";
-"alert.reset_data.title" = "Réinitialiser les données";
-"alert.reset_data.message" = "Cette action supprimera définitivement tous vos cours et sessions de révision. Cette action est irréversible.";
-"alert.reset" = "Réinitialiser";
-"alert.delete" = "Supprimer";
-"alert.cancel" = "Annuler";
+"alert.delete_subject.title" = "Удалить курс";
+"alert.delete_subject.message" = "Вы уверены, что хотите удалить этот курс? Все связанные сессии повторения также будут удалены.";
+"alert.reset_data.title" = "Сбросить данные";
+"alert.reset_data.message" = "Это действие навсегда удалит все ваши курсы и сессии повторения. Это действие необратимо.";
+"alert.reset" = "Сбросить";
+"alert.delete" = "Удалить";
+"alert.cancel" = "Отмена";
 "alert.ok" = "OK";
-"alert.close" = "Fermer";
+"alert.close" = "Закрыть";
 
 /* Common */
-"common.add" = "Ajouter";
-"common.edit" = "Modifier";
-"common.delete" = "Supprimer";
-"common.save" = "Sauvegarder";
-"common.cancel" = "Annuler";
-"common.close" = "Fermer";
-"common.done" = "Terminé";
-"common.minutes" = "min";
-"common.days" = "j";
-"common.unknown_subject" = "Cours inconnu";
+"common.add" = "Добавить";
+"common.edit" = "Редактировать";
+"common.delete" = "Удалить";
+"common.save" = "Сохранить";
+"common.cancel" = "Отмена";
+"common.close" = "Закрыть";
+"common.done" = "Готово";
+"common.minutes" = "мин";
+"common.days" = "д";
+"common.unknown_subject" = "Неизвестный курс";
+"common.and" = "и";
 
 /* Time Formatting */
-"time.after_days" = "Après %d jour";
-"time.after_days_plural" = "Après %d jours";
-"time.delay" = "Retard: %dj";
-"time.hours_minutes" = "%dh %dmin";
-"time.minutes_only" = "%d min";
+"time.after_days" = "Через %d день";
+"time.after_days_plural" = "Через %d дней";
+"time.delay" = "Задержка: %dд";
+"time.hours_minutes" = "%dч %dмин";
+"time.minutes_only" = "%d мин";
 
 /* Additional Session */
-"session.additional_low_confidence" = "Révision supplémentaire (confiance faible)";
+"session.additional_low_confidence" = "Дополнительное повторение (низкая уверенность)";
 
 /* Default Categories */
-"category.anatomy" = "Anatomie";
-"category.physiology" = "Physiologie";
-"category.biochemistry" = "Biochimie";
-"category.biophysics" = "Biophysique";
-"category.biostatistics" = "Biostatistiques";
-"category.other" = "Autre";
+"category.anatomy" = "Анатомия";
+"category.physiology" = "Физиология";
+"category.biochemistry" = "Биохимия";
+"category.biophysics" = "Биофизика";
+"category.biostatistics" = "Биостатистика";
+"category.other" = "Другое";
 
+/* Notifications */
+"notification.overdue.title" = "Просроченные повторения";
+"notification.overdue.single" = "У вас есть просроченное повторение: %@";
+"notification.overdue.single_unknown" = "У вас есть просроченное повторение";
+"notification.overdue.multiple" = "У вас %d просроченных повторений";
+"notification.daily.title" = "Медицинское Повторение";
+"notification.daily.body" = "Не забудьте проверить сегодняшние повторения";
+"notification.session.title" = "Запланированное повторение";
+"notification.session.body" = "Время повторить: %@";
+
+/* Notification Settings */
+"settings.notifications" = "Уведомления";
+"settings.notifications.enable" = "Включить уведомления";
+"settings.notifications.subtitle" = "Получать напоминания о повторениях";
+"settings.notifications.permission" = "Разрешить уведомления";
+"settings.notifications.permission.subtitle" = "Настроить системные разрешения";
+
+/* Daily Check Notifications */
+"notification.check.overdue.title" = "Ежедневная Проверка";
+"notification.check.overdue.body" = "Проверка просроченных повторений...";
+"notification.check.today.title" = "Сегодняшние Повторения";
+"notification.check.today.body" = "Проверка ваших сегодняшних повторений...";
+
+/* Alert Notifications */
+"notification.overdue.alert.title" = "⚠️ Просроченные Повторения";
+"notification.overdue.alert.single" = "%@ просрочено на %d день/дней";
+"notification.overdue.alert.single_unknown" = "Повторение просрочено";
+"notification.overdue.alert.multiple" = "%d повторений просрочены";
+"notification.today.alert.title" = "📚 Сегодняшние Повторения";
+"notification.today.alert.single" = "Запланированное повторение: %@";
+"notification.today.alert.single_unknown" = "Повторение запланировано";
+"notification.today.alert.multiple" = "%d повторений запланированы сегодня";
+
+"background.default" = "По умолчанию";
+"reward.unlock" = "Смотреть рекламу";
+"reward.adfree.title" = "24 часа без рекламы";
+"reward.adfree.subtitle" = "Посмотрите рекламу, чтобы убрать рекламу на 24 часа.";
+"reward.adfree.active" = "Активно — реклама временно отключена.";
+"reward.stats.title" = "Подробная статистика";
+"reward.stats.subtitle" = "График прогресса, карта активности и разбивка по предметам.";
+"reward.stats.button" = "Смотреть рекламу (24 ч)";
+"reward.ad_not_ready.title" = "Реклама недоступна";
+"reward.ad_not_ready.message" = "Сейчас нет доступной рекламы. Попробуйте через несколько мгновений.";
+"background.ocean_breeze" = "Океанский Бриз";
+"background.soft_pink" = "Нежно-розовый";
+"background.lavender_mist" = "Лавандовый Туман";
+"background.mint_fresh" = "Свежая Мята";
+"background.sunset_glow" = "Закатное Сияние";
+"background.peach_dream" = "Персиковая Мечта";
+"background.sunset_vibes" = "Закат";
+"background.night_sky" = "Ночное небо";
+"settings.background" = "Фон";
+"settings.background.subtitle" = "Настроить внешний вид";
+
+/* iCloud Settings */
+"settings.icloud" = "Резервная копия iCloud";
+"settings.icloud.subtitle" = "Синхронизируйте данные на всех устройствах";
+"icloud.status" = "Статус iCloud";
+"icloud.connected" = "Подключен к iCloud";
+"icloud.not_connected" = "Не подключен к iCloud";
+"icloud.last_sync" = "Последняя синхронизация: %@";
+"icloud.syncing" = "Идет синхронизация...";
+"icloud.sync_error" = "Ошибка синхронизации";
+"icloud.sync_now" = "Синхронизировать сейчас";
+"icloud.open_settings" = "Открыть настройки iCloud";
+"icloud.about" = "О резервном копировании";
+"icloud.features" = "• Ваши данные зашифрованы и защищены\n• Синхронизация автоматическая\n• Работает на всех ваших устройствах Apple\n• Без дополнительной платы";
+"icloud.error.no_account" = "Не подключен аккаунт iCloud";
+"icloud.error.restricted" = "Аккаунт iCloud ограничен";
+"icloud.error.cannot_determine" = "Невозможно проверить статус iCloud";
+"icloud.error.no_connection" = "Нет подключения к iCloud";
+
+/* AdMobs */
+"settings.remove_ads" = "Удалить Рекламу";
+"settings.remove_ads.subtitle" = "Поддержать приложение";
+"removeads.purchased" = "Куплено";
+"removeads.title" = "Удалить Рекламу";
+"removeads.subtitle" = "Наслаждайтесь непрерывным использованием";
+"removeads.benefit.no_ads" = "Без Рекламы";
+"removeads.benefit.no_ads.subtitle" = "Без баннеров и прерываний";
+"removeads.benefit.faster" = "Более Быстрое Приложение";
+"removeads.benefit.faster.subtitle" = "Оптимальная производительность";
+"removeads.benefit.support" = "Поддержать Разработку";
+"removeads.benefit.support.subtitle" = "Помощь в улучшении приложения";
+"removeads.benefit.lifetime" = "Единовременная Покупка";
+"removeads.benefit.lifetime.subtitle" = "Действительно на всю жизнь";
+"removeads.purchase" = "Купить Сейчас";
+"removeads.restore" = "Восстановить Покупки";
+"removeads.already_purchased" = "Уже Куплено!";
+"removeads.thank_you" = "Спасибо за вашу поддержку";
+"removeads.error.title" = "Ошибка";
+"removeads.restore.success" = "Покупки успешно восстановлены";
+"removeads.restore.not_found" = "Покупки не найдены";
+"removeads.legal" = "Единовременная покупка на всю жизнь. Без подписки.";
+
+/* ThemeManager */
+"theme.title" = "Внешний вид";
+"theme.subtitle" = "Тема приложения";
+"theme.light" = "Светлая";
+"theme.dark" = "Тёмная";
+"theme.system" = "Системная";
+"theme.current" = "Текущая";
+
+/* Alerte mise a jour */
+"update.alert.title" = "🆕 Доступно Обновление";
+"update.alert.message" = "Доступна новая версия Planning Médecine!\n\nТекущая версия: %@\nНовая версия: %@\n\nХотите обновить сейчас?";
+"update.button.update" = "Обновить";
+"update.button.later" = "Позже";
+"update.checking" = "Проверка обновлений...";
+"update.uptodate" = "Приложение обновлено";
+"update.error" = "Ошибка при проверке обновлений";
+
+/* Timer */
+"timer.title" = "Таймер повторения";
+"timer.completed.title" = "⏱️ Время истекло!";
+"timer.completed.message" = "Ваш сеанс повторения завершен.\nХотите добавить время?";
+"timer.completed.finish" = "Завершить";
+"timer.ready" = "Готов к запуску";
+"timer.start" = "Начать";
+"timer.pause" = "Пауза";
+"timer.resume" = "Продолжить";
+"timer.stop" = "Остановить";
+"timer.preset_durations" = "Предустановленные длительности";
+
+/* Месячный календарь */
+"calendar.weekday.mon" = "П";  // Понедельник
+"calendar.sessions_today" = "Повторения сегодня";
+"calendar.no_sessions" = "Нет запланированных повторений";
+"calendar.legend.title" = "Легенда";
+"calendar.legend.none" = "Нет";
+
+/* Относительные даты */
+"date.today" = "Сегодня";
+"date.tomorrow" = "Завтра";
+"date.yesterday" = "Вчера";
+
+/* Дни недели (полные) */
+"weekday.monday" = "Понедельник";
+"weekday.tuesday" = "Вторник";
+"weekday.wednesday" = "Среда";
+"weekday.thursday" = "Четверг";
+"weekday.friday" = "Пятница";
+"weekday.saturday" = "Суббота";
+"weekday.sunday" = "Воскресенье";
+
+/* Месяцы */
+"month.january" = "Январь";
+"month.february" = "Февраль";
+"month.march" = "Март";
+"month.april" = "Апрель";
+"month.may" = "Май";
+"month.june" = "Июнь";
+"month.july" = "Июль";
+"month.august" = "Август";
+"month.september" = "Сентябрь";
+"month.october" = "Октябрь";
+"month.november" = "Ноябрь";
+"month.december" = "Декабрь";
+
+/* Месячный календарь - Навигация */
+"calendar.title" = "Месячный календарь";
+"calendar.month_button" = "Месяц";
+"calendar.previous_month" = "Предыдущий месяц";
+"calendar.next_month" = "Следующий месяц";
+"calendar.today_button" = "Сегодня";
+
+/* Planning */
+"planning.title" = "Планирование";
+"planning.subtitle" = "Ваши повторения на следующие 30 дней";
+"planning.no_sessions" = "Нет запланированных повторений";
+"planning.no_sessions.subtitle" = "Начните с добавления предметов для повторения";
+
+/* Timer */
+"timer.title" = "Таймер повторения";
+"timer.completed.title" = "⏱️ Время истекло!";
+"timer.completed.message" = "Ваш сеанс повторения завершен.\nХотите добавить время?";
+"timer.completed.finish" = "Завершить";
+"timer.completed.add5" = "+ 5 мин";
+"timer.completed.add10" = "+ 10 мин";
+"timer.ready" = "Готов к запуску";
+"timer.start" = "Начать";
+"timer.pause" = "Пауза";
+"timer.resume" = "Продолжить";
+"timer.stop" = "Остановить";
+"timer.add5min" = "+5 мин";
+"timer.add10min" = "+10 мин";
+"timer.remove5min" = "-5 мин";
+"timer.remove10min" = "-10 мин";
+"timer.preset_durations" = "Предустановленные длительности";
+
+/* Относительные даты */
+"date.today" = "Сегодня";
+"date.tomorrow" = "Завтра";
+"date.yesterday" = "Вчера";
+
+/* Месяцы */
+"month.january" = "Январь";
+"month.february" = "Февраль";
+"month.march" = "Март";
+"month.april" = "Апрель";
+"month.may" = "Май";
+"month.june" = "Июнь";
+"month.july" = "Июль";
+"month.august" = "Август";
+"month.september" = "Сентябрь";
+"month.october" = "Октябрь";
+"month.november" = "Ноябрь";
+"month.december" = "Декабрь";
+
+/* Месячный календарь */
+"calendar.title" = "Месячный календарь";
+"calendar.month_button" = "Месяц";
+"calendar.previous_month" = "Предыдущий месяц";
+"calendar.next_month" = "Следующий месяц";
+"calendar.today_button" = "Сегодня";
+
+"calendar.weekday.mon" = "П";
+"calendar.weekday.tue" = "В";
+"calendar.weekday.wed" = "С";
+"calendar.weekday.thu" = "Ч";
+"calendar.weekday.fri" = "П";
+"calendar.weekday.sat" = "С";
+"calendar.weekday.sun" = "В";
+
+"calendar.sessions_today" = "Повторения сегодня";
+"calendar.no_sessions" = "Нет запланированных повторений";
+"calendar.legend.title" = "Легенда";
+"calendar.legend.none" = "Нет";
+"calendar.legend.light" = "1-2";
+"calendar.legend.medium" = "3-4";
+"calendar.legend.heavy" = "5+";
+
+/* Общее */
+"common.unknown_subject" = "Неизвестный предмет";
+
+/* Расширенная статистика */
+"stats.period.week" = "7д";
+"stats.period.month" = "30д";
+"stats.period.all" = "Всё";
+"stats.chart.confidence_title" = "Динамика уверенности";
+"stats.heatmap.title" = "Активность за 12 недель";
+"stats.heatmap.less" = "Меньше";
+"stats.heatmap.more" = "Больше";
+"stats.breakdown.title" = "Распределение по предметам";
+"stats.breakdown.sessions" = "сессий";
+"stats.streak.title" = "Регулярность";
+"stats.streak.current" = "Текущая серия";
+"stats.streak.best" = "Лучшая серия";
+"stats.streak.days_unit" = "д";
+"stats.empty" = "Нет данных\nза этот период";
+
+"pomodoro.toggle" = "Режим Помодоро";
+"pomodoro.phase.work" = "Работа";
+"pomodoro.phase.short_break" = "Короткий перерыв";
+"pomodoro.phase.long_break" = "Длинный перерыв";
+"pomodoro.alert.next" = "Следующая фаза";
+"pomodoro.alert.stop" = "Стоп";
+"pomodoro.alert.work_done.title" = "⏱ Сессия завершена!";
+"pomodoro.alert.break_done.title" = "☕ Перерыв окончен!";
+"pomodoro.alert.work_done.message" = "Цикл %d/%d завершён. Следующее: %@";
+"pomodoro.alert.short_break_done.message" = "Перерыв закончился. Готов продолжить?";
+"pomodoro.alert.long_break_done.message" = "Длинный перерыв завершён. Новая серия!";
+
+"history.title" = "История";
+"history.status.completed" = "Завершено";
+"history.status.in_progress" = "В процессе";
+"history.stats.sessions" = "сессий";
+"history.stats.total_time" = "общее время";
+"history.stats.avg_confidence" = "ср. уверенность";
+"history.sessions_title" = "Выполненные ревизии";
+"history.empty" = "Нет завершённых ревизий\nдля этого предмета.";
+
+"subjects.search.placeholder" = "Поиск предметов...";
+"subjects.search.no_results" = "Предметы не найдены";
+
+"release.whats_new" = "ЧТО НОВОГО";
+"release.version_title" = "Версия";
+"release.features" = "Новые функции";
+"release.improvements" = "Улучшения";
+"release.bugfixes" = "Исправления";
+"release.got_it" = "Поехали!";
+"settings.release_notes" = "Что нового";
+"settings.release_notes.subtitle" = "в этой версии";
+
+// --- Complétion localisation (clés manquantes) ---
+"language.spanish" = "Испанский";
+"language.italian" = "Итальянский";
+"language.russian" = "Русский";
+"help.addSubject.title" = "Добавить предмет";
+"help.addSubject.description" = "Создайте новую тему для повторения. Приложение автоматически создаёт сессии по методу J.";
+"help.advancedStats.title" = "Расширенная статистика";
+"help.advancedStats.description" = "Анализируйте свои результаты: график уверенности, карта активности и разбивка по предметам.";
+"help.category.advanced" = "Расширенные функции";
+"help.category.basics" = "Основы";
+"help.category.planning" = "Планирование";
+"help.category.settings" = "Настройки";
+"help.categoryManager.title" = "Управление категориями";
+"help.categoryManager.description" = "Организуйте предметы по категориям. Можно создавать свои категории.";
+"help.center.subtitle" = "Научитесь пользоваться всеми функциями";
+"help.center.title" = "Центр помощи";
+"help.cloudSync.title" = "Синхронизация iCloud";
+"help.cloudSync.description" = "Автоматически синхронизирует данные между всеми вашими устройствами Apple через iCloud.";
+"help.confidenceChart.title" = "График уверенности";
+"help.confidenceChart.description" = "Показывает изменение вашей уверенности со временем. Помогает выявить предметы, требующие проработки.";
+"help.floatingTimer.title" = "Кнопка таймера";
+"help.floatingTimer.description" = "Запускает таймер повторения для любого предмета. Доступен в обычном режиме или Pomodoro.";
+"help.got_it" = "Понятно!";
+"help.heatmap.title" = "Карта активности";
+"help.heatmap.description" = "Как в GitHub, эта карта показывает вашу активность повторения за 12 недель. Поддерживайте регулярную серию!";
+"help.jMethod.title" = "Метод J";
+"help.jMethod.description" = "Настройте интервалы интервального повторения (J+1, J+7, J+30...). Научная основа приложения.";
+"help.monthlyView.title" = "Месячный обзор";
+"help.monthlyView.description" = "Карта ваших повторений за целый месяц. Чем насыщеннее цвет, тем больше вы повторяли в тот день.";
+"help.notifications.title" = "Уведомления";
+"help.notifications.description" = "Включите ежедневные напоминания, чтобы не забывать о просроченных или сегодняшних повторениях.";
+"help.planningCalendar.title" = "Календарь планирования";
+"help.planningCalendar.description" = "Показывает все ваши сессии на ближайшие 30 дней, сгруппированные по датам.";
+"help.pomodoroMode.title" = "Режим Pomodoro";
+"help.pomodoroMode.description" = "Включает циклы 25 мин работы + 5 мин перерыва. Идеально для концентрации.";
+"help.removeAds.title" = "Убрать рекламу";
+"help.removeAds.description" = "Поддержите разработку приложения и пользуйтесь без рекламы.";
+"help.section.title" = "Помощь";
+"help.sessionCard.title" = "Карточка сессии";
+"help.sessionCard.description" = "Каждая карточка показывает название предмета, день J+ (интервал повторения) и сложность. Нажмите, чтобы повторить.";
+"help.subjectHistory.title" = "История предмета";
+"help.subjectHistory.description" = "Просмотрите все прошлые повторения по этой теме: заметки, уверенность и длительность.";
+"help.timerControls.title" = "Управление таймером";
+"help.timerControls.description" = "Ставьте на паузу, возобновляйте или меняйте время на ходу. Таймер подстраивается под ваш ритм.";
+"help.todayOverview.title" = "Обзор «Сегодня»";
+"help.todayOverview.description" = "Здесь все ваши повторения на сегодня. Нажмите на сессию, чтобы отметить её выполненной.";

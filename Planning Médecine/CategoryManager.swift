@@ -1,139 +1,119 @@
+//
+//  CategoryManager.swift
+//  Planning Médecine
+//
+//  Created by Maurice AZRAK on 18/09/2025.
+//
+
 import Foundation
 
 // MARK: - Category Management System
 struct CategoryManager {
     
-    // Clés constantes pour les catégories par défaut (ne changent jamais)
+    // MARK: - Constants
+    
+    /// Clés constantes pour les catégories par défaut (invariables)
     static let defaultCategoryKeys = [
         "anatomy",
-        "physiology", 
+        "physiology",
         "biochemistry",
         "biophysics",
         "biostatistics"
     ]
     
+    /// Clé pour la catégorie "Autre"
     static let otherCategoryKey = "other"
     
-    // Fonction pour obtenir le nom affiché d'une catégorie
+    // MARK: - Public Methods
+    
+    /// Obtient le nom localisé d'une catégorie à partir de sa clé
+    /// - Parameter categoryKey: La clé de la catégorie
+    /// - Returns: Le nom localisé de la catégorie
     static func displayName(for categoryKey: String) -> String {
         switch categoryKey {
-        case "anatomy": return L("category.anatomy")
-        case "physiology": return L("category.physiology")
-        case "biochemistry": return L("category.biochemistry")
-        case "biophysics": return L("category.biophysics")
-        case "biostatistics": return L("category.biostatistics")
-        case "other": return L("category.other")
-        default: return categoryKey // Catégorie personnalisée, retourne le nom tel quel
+        case "anatomy":
+            return L("category.anatomy")
+        case "physiology":
+            return L("category.physiology")
+        case "biochemistry":
+            return L("category.biochemistry")
+        case "biophysics":
+            return L("category.biophysics")
+        case "biostatistics":
+            return L("category.biostatistics")
+        case "other":
+            return L("category.other")
+        default:
+            // Catégorie personnalisée, retourne le nom tel quel
+            return categoryKey
         }
     }
     
-    // Fonction pour obtenir la clé à partir du nom affiché (pour migration)
+    /// Obtient la clé d'une catégorie à partir de son nom affiché (pour migration et rétrocompatibilité)
+    /// - Parameter displayName: Le nom affiché de la catégorie
+    /// - Returns: La clé correspondante ou le nom original si aucune correspondance
     static func keyForDisplayName(_ displayName: String) -> String {
-        // Vérifier d'abord les traductions françaises
-        if displayName == "Anatomie" { return "anatomy" }
-        if displayName == "Physiologie" { return "physiology" }
-        if displayName == "Biochimie" { return "biochemistry" }
-        if displayName == "Biophysique" { return "biophysics" }
-        if displayName == "Biostatistiques" { return "biostatistics" }
-        if displayName == "Autre" { return "other" }
-        
-        // Vérifier les traductions anglaises
-        if displayName == "Anatomy" { return "anatomy" }
-        if displayName == "Physiology" { return "physiology" }
-        if displayName == "Biochemistry" { return "biochemistry" }
-        if displayName == "Biophysics" { return "biophysics" }
-        if displayName == "Biostatistics" { return "biostatistics" }
-        if displayName == "Other" { return "other" }
-        
-        // Si aucune correspondance, c'est une catégorie personnalisée
-        return displayName
-    }
-}
-
-// MARK: - Modified RevisionManager with Category Keys
-extension RevisionManager {
-    
-    // Catégories par défaut (utilise les clés constantes)
-    var defaultCategories: [String] {
-        return CategoryManager.defaultCategoryKeys
+        // Utilise un dictionnaire pour un mapping efficace
+        return translationMapping[displayName] ?? displayName
     }
     
-    // Obtenir toutes les catégories avec leurs noms affichés
-    func getAllCategoriesWithDisplayNames() -> [(key: String, displayName: String)] {
-        let allKeys = defaultCategories + customCategories
-        return allKeys.map { key in
-            (key: key, displayName: CategoryManager.displayName(for: key))
+    /// Vérifie si une clé correspond à une catégorie par défaut
+    /// - Parameter categoryKey: La clé à vérifier
+    /// - Returns: `true` si c'est une catégorie par défaut
+    static func isDefaultCategory(_ categoryKey: String) -> Bool {
+        return defaultCategoryKeys.contains(categoryKey) || categoryKey == otherCategoryKey
+    }
+    
+    /// Obtient toutes les catégories par défaut avec leurs noms localisés
+    /// - Returns: Array de tuples (clé, nom affiché)
+    static func getDefaultCategoriesWithDisplayNames() -> [(key: String, displayName: String)] {
+        return defaultCategoryKeys.map { key in
+            (key: key, displayName: displayName(for: key))
         }
     }
     
-    // Version modifiée pour l'affichage
-    func getAllCategories() -> [String] {
-        return getAllCategoriesWithDisplayNames().map { $0.displayName }
-    }
+    // MARK: - Private Properties
     
-    // Fonction de migration pour les données existantes
-    func migrateExistingCategories() {
-        var needsSave = false
+    /// Mapping de tous les noms traduits vers leurs clés pour la rétrocompatibilité
+    private static let translationMapping: [String: String] = [
+        // Français
+        "Anatomie": "anatomy",
+        "Physiologie": "physiology",
+        "Biochimie": "biochemistry",
+        "Biophysique": "biophysics",
+        "Biostatistiques": "biostatistics",
+        "Autre": "other",
         
-        // Migrer les subjects
-        for i in subjects.indices {
-            let newKey = CategoryManager.keyForDisplayName(subjects[i].category)
-            if newKey != subjects[i].category {
-                subjects[i].category = newKey
-                needsSave = true
-            }
-        }
+        // Anglais
+        "Anatomy": "anatomy",
+        "Physiology": "physiology",
+        "Biochemistry": "biochemistry",
+        "Biophysics": "biophysics",
+        "Biostatistics": "biostatistics",
+        "Other": "other",
         
-        // Migrer les catégories personnalisées
-        for i in customCategories.indices {
-            let newKey = CategoryManager.keyForDisplayName(customCategories[i])
-            if newKey != customCategories[i] && !CategoryManager.defaultCategoryKeys.contains(newKey) {
-                customCategories[i] = newKey
-                needsSave = true
-            }
-        }
+        // Italien
+        "Anatomia": "anatomy",
+        "Fisiologia": "physiology",
+        "Biochimica": "biochemistry",
+        "Biofisica": "biophysics",
+        "Biostatistica": "biostatistics",
+        "Altro": "other",
         
-        // Nettoyer les catégories personnalisées qui sont maintenant par défaut
-        customCategories.removeAll { categoryKey in
-            CategoryManager.defaultCategoryKeys.contains(CategoryManager.keyForDisplayName(categoryKey))
-        }
+        // Espagnol
+        "Anatomía": "anatomy",
+        "Fisiología": "physiology",
+        "Bioquímica": "biochemistry",
+        "Biofísica": "biophysics",
+        "Bioestadística": "biostatistics",
+        "Otro": "other",
         
-        if needsSave {
-            saveData()
-        }
-    }
-    
-    // Version corrigée de deleteCategory
-    func deleteCategory(_ categoryKey: String) {
-        if !defaultCategories.contains(categoryKey) {
-            customCategories.removeAll { $0 == categoryKey }
-            
-            for i in subjects.indices {
-                if subjects[i].category == categoryKey {
-                    subjects[i].category = CategoryManager.otherCategoryKey
-                }
-            }
-            
-            saveData()
-        }
-    }
-    
-    // Version corrigée de addCategory
-    func addCategory(_ categoryDisplayName: String) {
-        let trimmed = categoryDisplayName.trimmingCharacters(in: .whitespaces)
-        if !trimmed.isEmpty {
-            // Utiliser le nom affiché comme clé pour les catégories personnalisées
-            let categoryKey = trimmed
-            
-            // Vérifier si ce n'est pas déjà une catégorie par défaut
-            let isDefaultCategory = CategoryManager.defaultCategoryKeys.contains { key in
-                CategoryManager.displayName(for: key) == trimmed
-            }
-            
-            if !isDefaultCategory && !customCategories.contains(categoryKey) {
-                customCategories.append(categoryKey)
-                saveData()
-            }
-        }
-    }
+        // Russe
+        "Анатомия": "anatomy",
+        "Физиология": "physiology",
+        "Биохимия": "biochemistry",
+        "Биофизика": "biophysics",
+        "Биостатистика": "biostatistics",
+        "Другое": "other"
+    ]
 }

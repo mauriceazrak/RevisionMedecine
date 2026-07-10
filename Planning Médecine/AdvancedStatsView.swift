@@ -8,12 +8,39 @@ import SwiftUI
 // MARK: - Vue principale des statistiques avancées
 struct AdvancedStatsView: View {
     @EnvironmentObject var revisionManager: RevisionManager
+    @ObservedObject private var languageManager = LanguageManager.shared
+    @ObservedObject private var rewardsManager = RewardsManager.shared
+    @ObservedObject private var adMobManager = AdMobManager.shared
     @State private var selectedPeriod: StatsPeriod = .week
+    @State private var showAdNotReady = false
+
+    /// #2 — Regarder une pub récompensée pour débloquer les stats détaillées 24 h.
+    private func unlockAdvancedStats() {
+        guard let vc = ConsentManager.topViewController() else { return }
+        let shown = adMobManager.showRewardedAd(from: vc) {
+            DispatchQueue.main.async {
+                RewardsManager.shared.grantStats24h()
+            }
+        }
+        if !shown {
+            // Filet de sécurité : aucune pub disponible (app non approuvée, pas de fill…)
+            // → on débloque quand même pour ne JAMAIS bloquer l'accès aux statistiques.
+            RewardsManager.shared.grantStats24h()
+        }
+    }
 
     enum StatsPeriod: String, CaseIterable {
-        case week  = "7j"
-        case month = "30j"
-        case all   = "Tout"
+        case week  = "week"
+        case month = "month"
+        case all   = "all"
+
+        var label: String {
+            switch self {
+            case .week:  return L("stats.period.week")
+            case .month: return L("stats.period.month")
+            case .all:   return L("stats.period.all")
+            }
+        }
     }
 
     // MARK: - Données filtrées
@@ -44,42 +71,77 @@ struct AdvancedStatsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: ModernDesign.Spacing.lg) {
-
-                // Header
                 statsHeader
 
-                // Sélecteur de période
-                periodPicker
-
-                // Cartes résumé (2x2)
-                summaryCards
-
-                // Graphique confiance dans le temps
-                confidenceChartSection
-
-                // Heatmap annuelle
-                heatmapSection
-
-                // Répartition par matière
-                categoryBreakdownSection
-
-                // Streak
-                streakSection
+                // #2 — Accès aux statistiques : débloqué 24 h via pub récompensée
+                //       (ou pour les utilisateurs premium).
+                if rewardsManager.isStatsUnlocked {
+                    periodPicker
+                    summaryCards
+                    confidenceChartSection
+                    heatmapSection
+                    categoryBreakdownSection
+                    streakSection
+                } else {
+                    lockedAdvancedCard
+                }
 
                 Spacer(minLength: 100)
             }
             .padding(.horizontal, ModernDesign.Spacing.lg)
             .padding(.top, ModernDesign.Spacing.lg)
         }
+        // Réagit aux changements de langue comme les autres vues
+        .onReceive(NotificationCenter.default.publisher(for: .languageChanged)) { _ in }
+        .alert(L("reward.ad_not_ready.title"), isPresented: $showAdNotReady) {
+            Button(L("alert.ok"), role: .cancel) {}
+        } message: {
+            Text(L("reward.ad_not_ready.message"))
+        }
+    }
+
+    // MARK: - Carte de déblocage des stats détaillées (#2)
+    private var lockedAdvancedCard: some View {
+        VStack(spacing: ModernDesign.Spacing.md) {
+            Image(systemName: "chart.xyaxis.line")
+                .font(.system(size: 40))
+                .foregroundColor(ModernDesign.Colors.primary)
+
+            Text(L("reward.stats.title"))
+                .font(.system(size: 18, weight: .bold))
+                .multilineTextAlignment(.center)
+
+            Text(L("reward.stats.subtitle"))
+                .font(.system(size: 14, weight: .medium))
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+
+            Button(action: unlockAdvancedStats) {
+                HStack(spacing: 8) {
+                    Image(systemName: "play.rectangle.fill")
+                    Text(L("reward.stats.button"))
+                }
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundColor(.white)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity)
+                .background(ModernDesign.Colors.primary)
+                .cornerRadius(ModernDesign.CornerRadius.sm)
+            }
+        }
+        .padding(ModernDesign.Spacing.lg)
+        .frame(maxWidth: .infinity)
+        .background(ModernDesign.Colors.surfaceBackground)
+        .cornerRadius(ModernDesign.CornerRadius.md)
     }
 
     // MARK: - Header
     private var statsHeader: some View {
         HStack {
             VStack(alignment: .leading) {
-                Text("Statistiques")
+                Text(L("stats.title"))
                     .font(.system(size: 32, weight: .bold, design: .rounded))
-                Text("Analyse de tes révisions")
+                Text(L("stats.subtitle"))
                     .font(.system(size: 16, weight: .medium))
                     .foregroundColor(.secondary)
             }
@@ -93,11 +155,11 @@ struct AdvancedStatsView: View {
     // MARK: - Sélecteur de période
     private var periodPicker: some View {
         HStack(spacing: 0) {
-            ForEach(StatsPeriod.allCases, id: \.self) { period in
+            ForEach(StatsPeriod.allCases, id: \.label) { period in
                 Button {
                     withAnimation(.spring()) { selectedPeriod = period }
                 } label: {
-                    Text(period.rawValue)
+                    Text(period.label)
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundColor(selectedPeriod == period ? .white : .secondary)
                         .padding(.vertical, 8)
@@ -114,29 +176,29 @@ struct AdvancedStatsView: View {
         .cornerRadius(ModernDesign.CornerRadius.sm)
     }
 
-    // MARK: - Cartes résumé
+    // MARK: - Cartes résumé 2x2
     private var summaryCards: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: ModernDesign.Spacing.md) {
             SmallStatCard(
-                title: "Sessions",
+                title: L("stats.completed_sessions"),
                 value: "\(filteredSessions.count)",
                 icon: "checkmark.circle.fill",
                 color: ModernDesign.Colors.success
             )
             SmallStatCard(
-                title: "Temps total",
+                title: L("stats.total_time"),
                 value: formatTime(totalRevisionTime),
                 icon: "clock.fill",
                 color: ModernDesign.Colors.primary
             )
             SmallStatCard(
-                title: "Confiance moy.",
+                title: L("stats.average_confidence"),
                 value: averageConfidence > 0 ? String(format: "%.1f/5", averageConfidence) : "-",
                 icon: "star.fill",
                 color: ModernDesign.Colors.warning
             )
             SmallStatCard(
-                title: "Matières actives",
+                title: L("stats.active_subjects"),
                 value: "\(revisionManager.subjects.filter { !$0.isCompleted }.count)",
                 icon: "book.fill",
                 color: ModernDesign.Colors.accent
@@ -144,16 +206,14 @@ struct AdvancedStatsView: View {
         }
     }
 
-    // MARK: - Graphique confiance dans le temps
+    // MARK: - Graphique confiance
     private var confidenceChartSection: some View {
         ModernCard {
             VStack(alignment: .leading, spacing: ModernDesign.Spacing.md) {
-                sectionTitle("Évolution de la confiance", icon: "waveform.path.ecg")
-
+                sectionTitle(L("stats.chart.confidence_title"), icon: "waveform.path.ecg")
                 let points = confidenceOverTime()
-
                 if points.isEmpty {
-                    emptyState("Pas encore de données\npour cette période")
+                    emptyState(L("stats.empty"))
                 } else {
                     ConfidenceLineChart(dataPoints: points)
                         .frame(height: 160)
@@ -162,30 +222,36 @@ struct AdvancedStatsView: View {
         }
     }
 
-    // MARK: - Heatmap annuelle
+    // MARK: - Heatmap
     private var heatmapSection: some View {
         ModernCard {
             VStack(alignment: .leading, spacing: ModernDesign.Spacing.md) {
-                sectionTitle("Activité des 12 dernières semaines", icon: "calendar.badge.clock")
-                WeeklyHeatmapView(sessions: revisionManager.sessions.filter { $0.completed })
+                sectionTitle(L("stats.heatmap.title"), icon: "calendar.badge.clock")
+                WeeklyHeatmapView(
+                    sessions: revisionManager.sessions.filter { $0.completed },
+                    lessLabel: L("stats.heatmap.less"),
+                    moreLabel: L("stats.heatmap.more")
+                )
             }
         }
     }
 
-    // MARK: - Répartition par matière
+    // MARK: - Répartition par catégorie
     private var categoryBreakdownSection: some View {
         ModernCard {
             VStack(alignment: .leading, spacing: ModernDesign.Spacing.md) {
-                sectionTitle("Répartition par matière", icon: "chart.pie.fill")
-
+                sectionTitle(L("stats.breakdown.title"), icon: "chart.pie.fill")
                 let breakdown = categoryBreakdown()
-
                 if breakdown.isEmpty {
-                    emptyState("Aucune session complétée")
+                    emptyState(L("stats.empty"))
                 } else {
                     VStack(spacing: ModernDesign.Spacing.sm) {
                         ForEach(breakdown, id: \.category) { item in
-                            CategoryBar(item: item, total: filteredSessions.count)
+                            CategoryBar(
+                                item: item,
+                                total: filteredSessions.count,
+                                sessionLabel: L("stats.breakdown.sessions")
+                            )
                         }
                     }
                 }
@@ -197,14 +263,22 @@ struct AdvancedStatsView: View {
     private var streakSection: some View {
         ModernCard {
             VStack(alignment: .leading, spacing: ModernDesign.Spacing.md) {
-                sectionTitle("Régularité", icon: "flame.fill")
-
+                sectionTitle(L("stats.streak.title"), icon: "flame.fill")
                 let (current, best) = computeStreaks()
-
                 HStack(spacing: ModernDesign.Spacing.lg) {
-                    StreakBadge(label: "Streak actuel", days: current, color: .orange)
+                    StreakBadge(
+                        label: L("stats.streak.current"),
+                        days: current,
+                        daysUnit: L("stats.streak.days_unit"),
+                        color: .orange
+                    )
                     Divider().frame(height: 50)
-                    StreakBadge(label: "Meilleur streak", days: best, color: ModernDesign.Colors.primary)
+                    StreakBadge(
+                        label: L("stats.streak.best"),
+                        days: best,
+                        daysUnit: L("stats.streak.days_unit"),
+                        color: ModernDesign.Colors.primary
+                    )
                 }
                 .frame(maxWidth: .infinity)
             }
@@ -233,8 +307,10 @@ struct AdvancedStatsView: View {
     private func formatTime(_ minutes: Int) -> String {
         let hours = minutes / 60
         let mins = minutes % 60
-        if hours > 0 { return "\(hours)h\(mins)m" }
-        return "\(mins)m"
+        if hours > 0 {
+            return String(format: L("time.hours_minutes"), hours, mins)
+        }
+        return String(format: L("time.minutes_only"), mins)
     }
 
     // MARK: - Calculs
@@ -244,7 +320,6 @@ struct AdvancedStatsView: View {
             .filter { $0.confidence != nil }
             .sorted { $0.scheduledDate < $1.scheduledDate }
 
-        // Regrouper par jour
         var grouped: [Date: [Int]] = [:]
         for session in sessionsWithConf {
             let day = calendar.startOfDay(for: session.scheduledDate)
@@ -290,30 +365,30 @@ struct AdvancedStatsView: View {
         let allCompleted = revisionManager.sessions.filter { $0.completed }
         guard !allCompleted.isEmpty else { return (0, 0) }
 
-        // Ensemble des jours avec au moins une révision
         let activeDays = Set(allCompleted.map { calendar.startOfDay(for: $0.scheduledDate) })
         let sorted = activeDays.sorted()
 
         var best = 1
-        var current = 1
+        var tempStreak = 1
         for i in 1..<sorted.count {
             let diff = calendar.dateComponents([.day], from: sorted[i - 1], to: sorted[i]).day ?? 0
             if diff == 1 {
-                current += 1
-                best = max(best, current)
+                tempStreak += 1
+                best = max(best, tempStreak)
             } else {
-                current = 1
+                tempStreak = 1
             }
         }
 
-        // Vérifier si le streak actuel est toujours en cours (aujourd'hui ou hier)
+        // Vérifier si le streak actuel est encore actif
         let today = calendar.startOfDay(for: Date())
         let yesterday = calendar.date(byAdding: .day, value: -1, to: today)!
         let lastDay = sorted.last ?? today
+
+        var current: Int
         if lastDay < yesterday {
-            current = 0 // Streak rompu
+            current = 0
         } else {
-            // Recalculer le streak depuis aujourd'hui en remontant
             current = 1
             var day = lastDay
             while true {
@@ -341,7 +416,7 @@ struct ConfidenceLineChart: View {
             let count = dataPoints.count
 
             ZStack {
-                // Lignes horizontales de référence
+                // Lignes de référence
                 ForEach([1.0, 2.0, 3.0, 4.0, 5.0], id: \.self) { level in
                     let y = h - (level / maxC) * h
                     Path { path in
@@ -352,7 +427,7 @@ struct ConfidenceLineChart: View {
                 }
 
                 if count > 1 {
-                    // Zone remplie sous la courbe
+                    // Zone remplie
                     Path { path in
                         for (i, point) in dataPoints.enumerated() {
                             let x = w * CGFloat(i) / CGFloat(count - 1)
@@ -367,14 +442,12 @@ struct ConfidenceLineChart: View {
                         path.addLine(to: CGPoint(x: w, y: h))
                         path.closeSubpath()
                     }
-                    .fill(
-                        LinearGradient(
-                            colors: [ModernDesign.Colors.primary.opacity(0.3), ModernDesign.Colors.primary.opacity(0.02)],
-                            startPoint: .top, endPoint: .bottom
-                        )
-                    )
+                    .fill(LinearGradient(
+                        colors: [ModernDesign.Colors.primary.opacity(0.3), ModernDesign.Colors.primary.opacity(0.02)],
+                        startPoint: .top, endPoint: .bottom
+                    ))
 
-                    // Courbe principale
+                    // Courbe
                     Path { path in
                         for (i, point) in dataPoints.enumerated() {
                             let x = w * CGFloat(i) / CGFloat(count - 1)
@@ -387,16 +460,15 @@ struct ConfidenceLineChart: View {
 
                     // Points
                     ForEach(0..<count, id: \.self) { i in
-                        let point = dataPoints[i]
                         let x = w * CGFloat(i) / CGFloat(count - 1)
-                        let y = h - (point.confidence / maxC) * h
+                        let y = h - (dataPoints[i].confidence / maxC) * h
                         Circle()
                             .fill(ModernDesign.Colors.primary)
                             .frame(width: 8, height: 8)
                             .position(x: x, y: y)
                     }
+
                 } else if count == 1 {
-                    // Un seul point
                     let y = h - (dataPoints[0].confidence / maxC) * h
                     Circle()
                         .fill(ModernDesign.Colors.primary)
@@ -404,7 +476,7 @@ struct ConfidenceLineChart: View {
                         .position(x: w / 2, y: y)
                 }
 
-                // Labels axe Y (gauche)
+                // Labels axe Y
                 VStack {
                     Text("5").font(.system(size: 9)).foregroundColor(.secondary)
                     Spacer()
@@ -421,27 +493,22 @@ struct ConfidenceLineChart: View {
 // MARK: - Heatmap hebdomadaire (12 semaines)
 struct WeeklyHeatmapView: View {
     let sessions: [RevisionSession]
+    let lessLabel: String
+    let moreLabel: String
 
     private let calendar = Calendar.current
-    private let columns = 12 // semaines
+    private let columns = 12
 
     var body: some View {
         let grid = buildGrid()
+        // Initiales des jours localisées via Calendar
+        let daySymbols = localizedDayInitials()
 
         VStack(alignment: .leading, spacing: 4) {
-            // Jours de la semaine (L M M J V S D)
-            HStack(spacing: 4) {
-                Text("").frame(width: 20)
-                ForEach(0..<columns, id: \.self) { _ in
-                    Spacer()
-                }
-            }
-
-            let days = ["L", "M", "M", "J", "V", "S", "D"]
             HStack(alignment: .top, spacing: 4) {
                 // Labels jours
                 VStack(spacing: 4) {
-                    ForEach(days, id: \.self) { d in
+                    ForEach(daySymbols, id: \.self) { d in
                         Text(d)
                             .font(.system(size: 9))
                             .foregroundColor(.secondary)
@@ -466,7 +533,7 @@ struct WeeklyHeatmapView: View {
 
             // Légende
             HStack(spacing: 6) {
-                Text("Moins")
+                Text(lessLabel)
                     .font(.system(size: 10))
                     .foregroundColor(.secondary)
                 ForEach([0, 1, 2, 3, 4], id: \.self) { level in
@@ -474,7 +541,7 @@ struct WeeklyHeatmapView: View {
                         .fill(heatmapColor(for: level))
                         .frame(width: 12, height: 12)
                 }
-                Text("Plus")
+                Text(moreLabel)
                     .font(.system(size: 10))
                     .foregroundColor(.secondary)
             }
@@ -482,20 +549,26 @@ struct WeeklyHeatmapView: View {
         }
     }
 
+    /// Initiales des jours de la semaine depuis lundi, issues du Calendar système
+    private func localizedDayInitials() -> [String] {
+        var symbols = calendar.shortWeekdaySymbols // dim, lun, mar...
+        // Réordonner pour commencer lundi (index 1) au lieu de dimanche (index 0)
+        let sunday = symbols.removeFirst()
+        symbols.append(sunday)
+        return symbols.map { String($0.prefix(1)).uppercased() }
+    }
+
     private func buildGrid() -> [[Int]] {
-        // On part d'aujourd'hui et on remonte 12 semaines
         let today = calendar.startOfDay(for: Date())
 
-        // Compter les sessions par jour
         var countByDay: [Date: Int] = [:]
         for session in sessions {
             let day = calendar.startOfDay(for: session.scheduledDate)
             countByDay[day, default: 0] += 1
         }
 
-        // Trouver le début (lundi de la semaine il y a 12 semaines)
         let weekday = calendar.component(.weekday, from: today)
-        let daysToMonday = (weekday + 5) % 7 // ISO: lundi = 0
+        let daysToMonday = (weekday + 5) % 7
         let thisMonday = calendar.date(byAdding: .day, value: -daysToMonday, to: today)!
         let startMonday = calendar.date(byAdding: .weekOfYear, value: -(columns - 1), to: thisMonday)!
 
@@ -511,11 +584,11 @@ struct WeeklyHeatmapView: View {
 
     private func heatmapColor(for count: Int) -> Color {
         switch count {
-        case -1: return Color.clear // futur
-        case 0: return Color(.systemGray5)
-        case 1: return ModernDesign.Colors.primary.opacity(0.3)
-        case 2: return ModernDesign.Colors.primary.opacity(0.55)
-        case 3: return ModernDesign.Colors.primary.opacity(0.75)
+        case -1: return Color.clear
+        case 0:  return Color(.systemGray5)
+        case 1:  return ModernDesign.Colors.primary.opacity(0.3)
+        case 2:  return ModernDesign.Colors.primary.opacity(0.55)
+        case 3:  return ModernDesign.Colors.primary.opacity(0.75)
         default: return ModernDesign.Colors.primary
         }
     }
@@ -525,6 +598,7 @@ struct WeeklyHeatmapView: View {
 struct CategoryBar: View {
     let item: AdvancedStatsView.CategoryStat
     let total: Int
+    let sessionLabel: String
 
     private var ratio: CGFloat {
         total > 0 ? CGFloat(item.count) / CGFloat(total) : 0
@@ -536,7 +610,7 @@ struct CategoryBar: View {
                 Text(item.displayName)
                     .font(.system(size: 13, weight: .medium))
                 Spacer()
-                Text("\(item.count) session\(item.count > 1 ? "s" : "")")
+                Text("\(item.count) \(sessionLabel)")
                     .font(.system(size: 12))
                     .foregroundColor(.secondary)
                 if item.avgConfidence > 0 {
@@ -555,13 +629,10 @@ struct CategoryBar: View {
                         .fill(Color(.systemGray5))
                         .frame(height: 8)
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(
-                            LinearGradient(
-                                colors: [ModernDesign.Colors.primary, ModernDesign.Colors.accent],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
+                        .fill(LinearGradient(
+                            colors: [ModernDesign.Colors.primary, ModernDesign.Colors.accent],
+                            startPoint: .leading, endPoint: .trailing
+                        ))
                         .frame(width: geo.size.width * ratio, height: 8)
                 }
             }
@@ -603,6 +674,7 @@ struct SmallStatCard: View {
 struct StreakBadge: View {
     let label: String
     let days: Int
+    let daysUnit: String
     let color: Color
 
     var body: some View {
@@ -611,7 +683,7 @@ struct StreakBadge: View {
                 Text("\(days)")
                     .font(.system(size: 36, weight: .bold, design: .rounded))
                     .foregroundColor(color)
-                Text("j")
+                Text(daysUnit)
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundColor(color.opacity(0.8))
             }

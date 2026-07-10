@@ -1,4 +1,12 @@
 //
+//  HelpManager.swift
+//  Planning Médecine
+//
+//  Created by Maurice AZRAK on 17/02/2026.
+//
+
+
+//
 //  HelpSystem.swift
 //  Planning Médecine
 //
@@ -219,110 +227,116 @@ struct HelpCenterView: View {
     ]
     
     var body: some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: ModernDesign.Spacing.lg) {
-                    
-                    // Header
-                    VStack(spacing: ModernDesign.Spacing.sm) {
-                        ZStack {
-                            Circle()
-                                .fill(LinearGradient(
-                                    colors: [ModernDesign.Colors.primary.opacity(0.2),
-                                            ModernDesign.Colors.primary.opacity(0.1)],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                ))
-                                .frame(width: 80, height: 80)
+        ZStack {
+            NavigationView {
+                ScrollView {
+                    VStack(spacing: ModernDesign.Spacing.lg) {
+                        
+                        // Header
+                        VStack(spacing: ModernDesign.Spacing.sm) {
+                            ZStack {
+                                Circle()
+                                    .fill(LinearGradient(
+                                        colors: [ModernDesign.Colors.primary.opacity(0.2),
+                                                 ModernDesign.Colors.primary.opacity(0.1)],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    ))
+                                    .frame(width: 80, height: 80)
+                                
+                                Image(systemName: "questionmark.circle.fill")
+                                    .font(.system(size: 40))
+                                    .foregroundColor(ModernDesign.Colors.primary)
+                            }
                             
-                            Image(systemName: "questionmark.circle.fill")
-                                .font(.system(size: 40))
-                                .foregroundColor(ModernDesign.Colors.primary)
+                            Text(L("help.center.title"))
+                                .font(.system(size: 24, weight: .bold, design: .rounded))
+                            
+                            Text(L("help.center.subtitle"))
+                                .font(.system(size: 16, weight: .medium))
+                                .foregroundColor(.secondary)
+                                .multilineTextAlignment(.center)
                         }
+                        .padding(.top, ModernDesign.Spacing.lg)
                         
-                        Text(L("help.center.title"))
-                            .font(.system(size: 24, weight: .bold, design: .rounded))
-                        
-                        Text(L("help.center.subtitle"))
-                            .font(.system(size: 16, weight: .medium))
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .padding(.top, ModernDesign.Spacing.lg)
-                    
-                    // Catégories d'aide
-                    ForEach(helpCategories, id: \.0) { category in
-                        VStack(alignment: .leading, spacing: ModernDesign.Spacing.md) {
-                            Text(L(category.0))
-                                .font(.system(size: 18, weight: .bold))
-                                .foregroundColor(.primary)
-                                .padding(.horizontal, ModernDesign.Spacing.lg)
-                            
-                            VStack(spacing: ModernDesign.Spacing.sm) {
-                                ForEach(category.1) { tip in
-                                    HelpItemRow(tip: tip)
+                        // Catégories d'aide
+                        ForEach(helpCategories, id: \.0) { category in
+                            VStack(alignment: .leading, spacing: ModernDesign.Spacing.md) {
+                                Text(L(category.0))
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundColor(.primary)
+                                    .padding(.horizontal, ModernDesign.Spacing.lg)
+                                
+                                VStack(spacing: ModernDesign.Spacing.sm) {
+                                    ForEach(category.1) { tip in
+                                        HelpItemRow(tip: tip)
+                                    }
                                 }
                             }
                         }
+                        
+                        Spacer(minLength: 40)
                     }
-                    
-                    Spacer(minLength: 40)
+                    .padding(.horizontal, ModernDesign.Spacing.lg)
                 }
-                .padding(.horizontal, ModernDesign.Spacing.lg)
-            }
-            .navigationTitle(L("help.center.title"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundColor(.secondary)
+                .navigationTitle(L("help.center.title"))
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        Button {
+                            dismiss()
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundColor(.secondary)
+                        }
                     }
                 }
             }
+            
+            // ✅ AJOUT : Overlay d'aide local pour cette vue
+            HelpOverlayView()
+                .zIndex(999)
         }
         .onReceive(NotificationCenter.default.publisher(for: .languageChanged)) { _ in }
     }
-}
-
-struct HelpItemRow: View {
-    let tip: HelpTip
     
-    var body: some View {
-        Button {
-            HelpManager.shared.showTip(tip)
-        } label: {
-            ModernCard {
-                HStack(spacing: ModernDesign.Spacing.md) {
-                    ZStack {
-                        Circle()
-                            .fill(ModernDesign.Colors.primary.opacity(0.12))
-                            .frame(width: 44, height: 44)
-                        Image(systemName: tip.icon)
-                            .font(.system(size: 18))
-                            .foregroundColor(ModernDesign.Colors.primary)
-                    }
-                    
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(tip.title)
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundColor(.primary)
-                        Text(tip.description)
-                            .font(.system(size: 13))
+    struct HelpItemRow: View {
+        let tip: HelpTip
+        
+        var body: some View {
+            Button {
+                HelpManager.shared.showTip(tip)
+            } label: {
+                ModernCard {
+                    HStack(spacing: ModernDesign.Spacing.md) {
+                        ZStack {
+                            Circle()
+                                .fill(ModernDesign.Colors.primary.opacity(0.12))
+                                .frame(width: 44, height: 44)
+                            Image(systemName: tip.icon)
+                                .font(.system(size: 18))
+                                .foregroundColor(ModernDesign.Colors.primary)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(tip.title)
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundColor(.primary)
+                            Text(tip.description)
+                                .font(.system(size: 13))
+                                .foregroundColor(.secondary)
+                                .lineLimit(2)
+                        }
+                        
+                        Spacer()
+                        
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 12, weight: .semibold))
                             .foregroundColor(.secondary)
-                            .lineLimit(2)
                     }
-                    
-                    Spacer()
-                    
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.secondary)
                 }
             }
+            .buttonStyle(PlainButtonStyle())
         }
-        .buttonStyle(PlainButtonStyle())
     }
 }

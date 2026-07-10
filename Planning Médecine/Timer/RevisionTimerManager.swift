@@ -1,14 +1,9 @@
-//
-//  RevisionTimerManager.swift
-//  Planning Médecine
-//
-//  Created by Maurice AZRAK on 26/11/2025.
-//
-
-
 import Foundation
 import Combine
 import AVFoundation
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// Gestionnaire de timer de révision avec personnalisation par matière
 class RevisionTimerManager: ObservableObject {
@@ -21,6 +16,44 @@ class RevisionTimerManager: ObservableObject {
     @Published var totalTime: TimeInterval = 0
     @Published var currentSubject: Subject?
     @Published var progress: Double = 0
+    
+    // MARK: - Mode Pomodoro
+    @Published var isPomodoroMode: Bool = false
+    @Published var pomodoroPhase: PomodoroPhase = .work
+    @Published var pomodoroCurrentCycle: Int = 0
+    @Published var pomodoroTotalCycles: Int = 4
+
+    // Durées Pomodoro (en minutes)
+    var pomodoroDurations = PomodoroDurations()
+
+    enum PomodoroPhase {
+        case work
+        case shortBreak
+        case longBreak
+
+        func label() -> String {
+            switch self {
+            case .work:       return L("pomodoro.phase.work")
+            case .shortBreak: return L("pomodoro.phase.short_break")
+            case .longBreak:  return L("pomodoro.phase.long_break")
+            }
+        }
+
+        var icon: String {
+            switch self {
+            case .work:       return "brain.head.profile"
+            case .shortBreak: return "cup.and.saucer.fill"
+            case .longBreak:  return "figure.walk"
+            }
+        }
+    }
+
+    struct PomodoroDurations {
+        var work: Int       = 25   // minutes
+        var shortBreak: Int = 5
+        var longBreak: Int  = 15
+        var cyclesBeforeLongBreak: Int = 4
+    }
     
     private var timer: Timer?
     private var startDate: Date?
@@ -50,7 +83,7 @@ class RevisionTimerManager: ObservableObject {
     /// Obtenir la durée personnalisée pour une matière (en minutes)
     func getCustomDuration(for category: String) -> Int {
         let durations = UserDefaults.standard.dictionary(forKey: timerDurationsKey) as? [String: Int] ?? [:]
-        return durations[category] ?? 25 // Par défaut 25 minutes (Pomodoro)
+        return durations[category] ?? 45 // Par défaut 45 minutes
     }
     
     /// Définir une durée personnalisée pour une matière (en minutes)
@@ -78,7 +111,7 @@ class RevisionTimerManager: ObservableObject {
         if let duration = duration {
             totalTime = duration
         } else {
-            let category = subject.category ?? "Autre"
+            let category = subject.category
             let minutes = getCustomDuration(for: category)
             totalTime = TimeInterval(minutes * 60)
         }
@@ -90,7 +123,7 @@ class RevisionTimerManager: ObservableObject {
         
         startTimerLoop()
         
-        print("⏱️ Timer démarré pour \(subject.nom ?? "Unknown"): \(Int(totalTime/60)) minutes")
+        print("⏱️ Timer démarré pour \(subject.name): \(Int(totalTime/60)) minutes")
     }
     
     /// Démarrer un timer personnalisé (sans matière)
@@ -154,7 +187,7 @@ class RevisionTimerManager: ObservableObject {
         print("⏹️ Timer arrêté")
     }
     
-    /// Ajouter du temps (en minutes)
+    // ✅ NOUVELLE FONCTION : Ajouter du temps (en minutes)
     func addTime(_ minutes: Int) {
         guard isRunning else { return }
         
@@ -163,6 +196,34 @@ class RevisionTimerManager: ObservableObject {
         timeRemaining += additionalTime
         
         print("➕ +\(minutes) minutes ajoutées")
+    }
+    
+    // ✅ NOUVELLE FONCTION : Retirer du temps (en minutes)
+    func removeTime(_ minutes: Int) {
+        guard isRunning else { return }
+        
+        let timeToRemove = TimeInterval(minutes * 60)
+        
+        // Ne pas descendre en dessous de 1 minute restante
+        let minTimeRemaining: TimeInterval = 60 // 1 minute
+        
+        if timeRemaining - timeToRemove < minTimeRemaining {
+            // Si on retire trop, on met juste à 1 minute
+            let actualRemoved = timeRemaining - minTimeRemaining
+            totalTime -= actualRemoved
+            timeRemaining = minTimeRemaining
+            print("⚠️ Temps minimum atteint (1 minute)")
+        } else {
+            totalTime -= timeToRemove
+            timeRemaining -= timeToRemove
+            print("➖ -\(minutes) minutes retirées")
+        }
+        
+        // Recalculer le progress
+        if let startDate = startDate {
+            let elapsed = Date().timeIntervalSince(startDate)
+            progress = totalTime > 0 ? min(1.0, elapsed / totalTime) : 0
+        }
     }
     
     // MARK: - Logique du Timer
@@ -187,35 +248,102 @@ class RevisionTimerManager: ObservableObject {
     }
     
     private func timerCompleted() {
-        stopTimer()
+        timer?.invalidate()
+        timer = nil
+        isRunning = false
+        isPaused = false
+        timeRemaining = 0
+        progress = 1.0
+
         playCompletionSound()
-        
-        // Envoyer une notification
-        NotificationCenter.default.post(name: .timerCompleted, object: currentSubject)
-        
-        print("✅ Timer terminé!")
+
+        if isPomodoroMode {
+            // En mode Pomodoro : notifier la vue pour afficher l'alerte de transition
+            NotificationCenter.default.post(name: .pomodoroPhaseCompleted, object: pomodoroPhase)
+            print("🍅 Phase Pomodoro terminée: \(pomodoroPhase.label())")
+        } else {
+            NotificationCenter.default.post(name: .timerCompleted, object: currentSubject)
+            print("✅ Timer terminé!")
+        }
+    }
+    
+    // MARK: - Mode Pomodoro
+
+    /// Démarre le mode Pomodoro (réinitialise les cycles)
+    func startPomodoro(for subject: Subject? = nil) {
+        stopTimer()
+        isPomodoroMode = true
+        pomodoroPhase = .work
+        pomodoroCurrentCycle = 0
+        currentSubject = subject
+
+        let duration = TimeInterval(pomodoroDurations.work * 60)
+        totalTime = duration
+        timeRemaining = duration
+        startDate = Date()
+        isRunning = true
+        isPaused = false
+
+        startTimerLoop()
+        print("🍅 Pomodoro démarré — Cycle 1/\(pomodoroDurations.cyclesBeforeLongBreak) — Travail")
+    }
+
+    /// Passe à la phase suivante du Pomodoro
+    func advancePomodoroPhase() {
+        guard isPomodoroMode else { return }
+
+        switch pomodoroPhase {
+        case .work:
+            pomodoroCurrentCycle += 1
+            if pomodoroCurrentCycle >= pomodoroDurations.cyclesBeforeLongBreak {
+                pomodoroPhase = .longBreak
+                totalTime = TimeInterval(pomodoroDurations.longBreak * 60)
+                print("🍅 Longue pause après \(pomodoroCurrentCycle) cycles")
+            } else {
+                pomodoroPhase = .shortBreak
+                totalTime = TimeInterval(pomodoroDurations.shortBreak * 60)
+                print("🍅 Courte pause — Cycle \(pomodoroCurrentCycle)/\(pomodoroDurations.cyclesBeforeLongBreak)")
+            }
+
+        case .shortBreak:
+            pomodoroPhase = .work
+            totalTime = TimeInterval(pomodoroDurations.work * 60)
+            print("🍅 Reprise travail — Cycle \(pomodoroCurrentCycle + 1)/\(pomodoroDurations.cyclesBeforeLongBreak)")
+
+        case .longBreak:
+            // Série complète terminée
+            pomodoroCurrentCycle = 0
+            pomodoroPhase = .work
+            totalTime = TimeInterval(pomodoroDurations.work * 60)
+            print("🍅 Nouvelle série Pomodoro")
+        }
+
+        timeRemaining = totalTime
+        startDate = Date()
+        progress = 0
+        isPaused = false
+        startTimerLoop()
+    }
+
+    /// Arrêter le Pomodoro et réinitialiser
+    func stopPomodoro() {
+        stopTimer()
+        isPomodoroMode = false
+        pomodoroPhase = .work
+        pomodoroCurrentCycle = 0
     }
     
     // MARK: - Son de Fin
     
     private func playCompletionSound() {
-        // Vibration
+        #if canImport(UIKit)
+        // Vibration (seulement sur iOS)
         let generator = UINotificationFeedbackGenerator()
         generator.notificationOccurred(.success)
         
-        // Son système
-        AudioServicesPlaySystemSound(1057) // Anticipate sound
-        
-        // Son personnalisé (optionnel)
-        // Ajoute un fichier "timer_complete.mp3" dans ton projet
-        if let soundURL = Bundle.main.url(forResource: "timer_complete", withExtension: "mp3") {
-            do {
-                audioPlayer = try AVAudioPlayer(contentsOf: soundURL)
-                audioPlayer?.play()
-            } catch {
-                print("❌ Erreur lecture son: \(error)")
-            }
-        }
+        // ✅ Son système "Tilt" (ID: 1057)
+        AudioServicesPlaySystemSound(1057)
+        #endif
     }
     
     // MARK: - Helpers
@@ -237,4 +365,6 @@ class RevisionTimerManager: ObservableObject {
 
 extension Notification.Name {
     static let timerCompleted = Notification.Name("timerCompleted")
+    static let pomodoroPhaseCompleted = Notification.Name("pomodoroPhaseCompleted")
+
 }

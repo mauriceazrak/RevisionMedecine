@@ -1,0 +1,77 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "6255111A",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "6754517697",
+      "localizations" : [
+        {
+          "description" : "Наслаждайтесь приложением без рекламы.",
+          "displayName" : "Уберите рекламу.",
+          "locale" : "ru"
+        },
+        {
+          "description" : "Profitez de l'application sans publicités",
+          "displayName" : "Supprimer les publicités",
+          "locale" : "fr"
+        },
+        {
+          "description" : "Goditi l'app senza pubblicità.",
+          "displayName" : "Rimuovi la pubblicità.",
+          "locale" : "it"
+        },
+        {
+          "description" : "Disfruta de la app sin anuncios.",
+          "displayName" : "Elimina los anuncios.",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "Enjoy the app without ads.",
+          "displayName" : "remove ads",
+          "locale" : "en_GB"
+        }
+      ],
+      "productID" : "com.mauriceazrak.revisionmedecine.removeads",
+      "referenceName" : "Supprimer les publicités",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6752375689",
+    "_askToBuyEnabled" : false,
+    "_billingGracePeriodEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_developerTeamID" : "PWQ89W8B7D",
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 783126598.76515496,
+    "_locale" : "en_US",
+    "_renewalBillingIssuesEnabled" : false,
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ],
+    "_timeRate" : 0
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

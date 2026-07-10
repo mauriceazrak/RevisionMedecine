@@ -1,101 +1,58 @@
+//
+//  SplashScreenView.swift
+//  Planning Médecine
+//
+
 import SwiftUI
 
-// MARK: - Splash Screen View
 struct SplashScreenView: View {
-    @State private var isAnimating = false
-    @State private var showContent = false
-    @Binding var isShowingSplash: Bool
-    
+    var onComplete: () -> Void
+
     var body: some View {
         ZStack {
-            // Background gradient
-            LinearGradient(
-                colors: [
-                    Color(red: 0.2, green: 0.6, blue: 1.0),
-                    Color(red: 1.0, green: 0.4, blue: 0.6)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
-            
-            VStack(spacing: 30) {
-                // Logo/Image
-                Image("splashscreen")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: 200, height: 200)
-                    .cornerRadius(20)
-                    .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
-                    .scaleEffect(isAnimating ? 1.0 : 0.8)
-                    .opacity(isAnimating ? 1.0 : 0.7)
-                
-                // App title
-                VStack(spacing: 10) {
-                    Text("Planning Médecine")
-                        .font(.system(size: 32, weight: .bold, design: .rounded))
-                        .foregroundColor(.white)
-                        .shadow(color: .black.opacity(0.3), radius: 5, x: 0, y: 2)
-                    
-                    Text("Révisions optimisées")
-                        .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(.white.opacity(0.9))
-                        .shadow(color: .black.opacity(0.3), radius: 5, x: 0, y: 2)
-                }
-                .offset(y: isAnimating ? 0 : 20)
-                .opacity(isAnimating ? 1.0 : 0.0)
-                
-                // Loading indicator
-                ProgressView()
-                    .progressViewStyle(CircularProgressViewStyle(tint: .white))
-                    .scaleEffect(1.2)
-                    .opacity(isAnimating ? 1.0 : 0.0)
-            }
+            // Fond clair (au cas où) pour épouser le fond de l'image
+            Color.white
+                .ignoresSafeArea()
+
+            // Image de lancement en plein écran (asset "SplashLogo")
+            Image("SplashLogo")
+                .resizable()
+                .scaledToFill()
+                .ignoresSafeArea()
         }
         .onAppear {
-            startAnimations()
-        }
-    }
-    
-    private func startAnimations() {
-        // Animation d'entrée
-        withAnimation(.easeOut(duration: 1.0)) {
-            isAnimating = true
-        }
-        
-        // Transition vers l'app principale après 2.5 secondes
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
-            withAnimation(.easeInOut(duration: 0.5)) {
-                isShowingSplash = false
+            // Fermer le splash après 3 secondes
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                onComplete()
             }
         }
     }
 }
 
-// MARK: - App Main avec Splash Screen
-struct AppMainView: View {
-    @State private var isShowingSplash = true
-    
-    var body: some View {
-        ZStack {
-            if isShowingSplash {
-                SplashScreenView(isShowingSplash: $isShowingSplash)
-                    .transition(.opacity)
-            } else {
-                ContentView()
-                    .transition(.opacity)
-            }
+// MARK: - Extension pour les couleurs hex
+extension Color {
+    init(hex: String) {
+        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        var int: UInt64 = 0
+        Scanner(string: hex).scanHexInt64(&int)
+        let a, r, g, b: UInt64
+        switch hex.count {
+        case 3: // RGB (12-bit)
+            (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
+        case 6: // RGB (24-bit)
+            (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
+        case 8: // ARGB (32-bit)
+            (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
+        default:
+            (a, r, g, b) = (1, 1, 1, 0)
         }
-        .animation(.easeInOut(duration: 0.5), value: isShowingSplash)
+
+        self.init(
+            .sRGB,
+            red: Double(r) / 255,
+            green: Double(g) / 255,
+            blue:  Double(b) / 255,
+            opacity: Double(a) / 255
+        )
     }
 }
-
-// MARK: - Modification du App.swift (à ajouter dans votre fichier App.swift)
-/*
-Remplacez votre WindowGroup dans App.swift par :
-
-WindowGroup {
-    AppMainView()
-        .environment(\.managedObjectContext, persistenceController.container.viewContext)
-}
-*/

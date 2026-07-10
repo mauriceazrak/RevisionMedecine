@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Vue calendrier mensuelle avec heatmap de densité de révisions
+/// Vue calendrier mensuelle avec heatmap de densité de révisions - LOCALISÉE
 struct MonthlyCalendarView: View {
     @State private var currentMonth = Date()
     @State private var selectedDate: Date?
@@ -37,6 +37,7 @@ struct MonthlyCalendarView: View {
     
     private var monthNavigationHeader: some View {
         HStack {
+            // ✅ Bouton mois précédent
             Button {
                 changeMonth(by: -1)
             } label: {
@@ -44,15 +45,18 @@ struct MonthlyCalendarView: View {
                     .font(.title3)
                     .foregroundColor(.blue)
             }
+            .accessibilityLabel(L("calendar.previous_month"))
             
             Spacer()
             
-            Text(monthYearString)
+            // ✅ Mois et année localisés
+            Text(localizedMonthYear)
                 .font(.title2)
                 .fontWeight(.bold)
             
             Spacer()
             
+            // ✅ Bouton mois suivant
             Button {
                 changeMonth(by: 1)
             } label: {
@@ -60,7 +64,9 @@ struct MonthlyCalendarView: View {
                     .font(.title3)
                     .foregroundColor(.blue)
             }
+            .accessibilityLabel(L("calendar.next_month"))
             
+            // ✅ Bouton aujourd'hui
             Button {
                 currentMonth = Date()
             } label: {
@@ -68,6 +74,7 @@ struct MonthlyCalendarView: View {
                     .font(.title3)
                     .foregroundColor(.blue)
             }
+            .accessibilityLabel(L("calendar.today_button"))
             .padding(.leading, 8)
         }
         .padding(.vertical, 12)
@@ -75,7 +82,8 @@ struct MonthlyCalendarView: View {
     
     private var weekdayHeader: some View {
         LazyVGrid(columns: columns, spacing: 8) {
-            ForEach(weekdaySymbols, id: \.self) { weekday in
+            // ✅ Jours de la semaine localisés
+            ForEach(localizedWeekdaySymbols, id: \.self) { weekday in
                 Text(weekday)
                     .font(.caption)
                     .fontWeight(.semibold)
@@ -141,7 +149,8 @@ struct MonthlyCalendarView: View {
         
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(dateString(for: date))
+                // ✅ Date localisée
+                Text(localizedDateString(for: date))
                     .font(.headline)
                 
                 Spacer()
@@ -155,7 +164,8 @@ struct MonthlyCalendarView: View {
             }
             
             if sessions.isEmpty {
-                Text("Aucune révision prévue")
+                // ✅ Message localisé
+                Text(L("calendar.no_sessions"))
                     .font(.subheadline)
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -184,11 +194,11 @@ struct MonthlyCalendarView: View {
                 .frame(width: 8, height: 8)
             
             VStack(alignment: .leading, spacing: 4) {
-                Text(session.subject?.nom ?? "Cours inconnu")
+                Text(getSubjectName(for: session))
                     .font(.subheadline)
                     .fontWeight(.medium)
                 
-                if let category = session.subject?.category {
+                if let category = getSubjectCategory(for: session) {
                     Text(category)
                         .font(.caption)
                         .foregroundColor(.secondary)
@@ -197,23 +207,13 @@ struct MonthlyCalendarView: View {
             
             Spacer()
             
-            if let daysOverdue = session.daysOverdue, daysOverdue > 0 {
-                Text("Retard: \(daysOverdue)j")
-                    .font(.caption)
-                    .foregroundColor(.red)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.red.opacity(0.1))
-                    .cornerRadius(8)
-            } else {
-                Text("J+\(session.dayNumber)")
-                    .font(.caption)
-                    .foregroundColor(.blue)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.blue.opacity(0.1))
-                    .cornerRadius(8)
-            }
+            Text("J+\(session.jDay)")
+                .font(.caption)
+                .foregroundColor(.blue)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(Color.blue.opacity(0.1))
+                .cornerRadius(8)
         }
         .padding(.vertical, 8)
         .padding(.horizontal, 12)
@@ -223,7 +223,8 @@ struct MonthlyCalendarView: View {
     
     private var heatmapLegend: some View {
         HStack(spacing: 4) {
-            Text("Moins")
+            // ✅ Légende localisée
+            Text(L("calendar.legend.none"))
                 .font(.caption2)
                 .foregroundColor(.secondary)
             
@@ -233,7 +234,7 @@ struct MonthlyCalendarView: View {
                     .frame(width: 20, height: 20)
             }
             
-            Text("Plus")
+            Text(L("calendar.legend.heavy"))
                 .font(.caption2)
                 .foregroundColor(.secondary)
         }
@@ -242,24 +243,72 @@ struct MonthlyCalendarView: View {
     
     // MARK: - Helper Functions
     
-    private var weekdaySymbols: [String] {
-        let formatter = DateFormatter()
-        formatter.locale = Locale.current
-        return formatter.veryShortWeekdaySymbols
+    // ✅ Nom du cours localisé
+    private func getSubjectName(for session: RevisionSession) -> String {
+        if let subject = revisionManager.subjects.first(where: { $0.id == session.subjectId }) {
+            return subject.name
+        }
+        return L("common.unknown_subject")
     }
     
-    private var monthYearString: String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "fr_FR")
-        formatter.dateFormat = "MMMM yyyy"
-        return formatter.string(from: currentMonth).capitalized
+    private func getSubjectCategory(for session: RevisionSession) -> String? {
+        if let subject = revisionManager.subjects.first(where: { $0.id == session.subjectId }) {
+            return subject.category
+        }
+        return nil
     }
     
-    private func dateString(for date: Date) -> String {
+    // ✅ JOURS DE LA SEMAINE LOCALISÉS
+    private var localizedWeekdaySymbols: [String] {
+        return [
+            L("calendar.weekday.mon"),
+            L("calendar.weekday.tue"),
+            L("calendar.weekday.wed"),
+            L("calendar.weekday.thu"),
+            L("calendar.weekday.fri"),
+            L("calendar.weekday.sat"),
+            L("calendar.weekday.sun")
+        ]
+    }
+    
+    // ✅ MOIS ET ANNÉE LOCALISÉS
+    private var localizedMonthYear: String {
+        let monthComponent = calendar.component(.month, from: currentMonth)
+        let year = calendar.component(.year, from: currentMonth)
+        
+        // Obtenir le nom du mois localisé
+        let monthKey = "month.\(monthName(for: monthComponent))"
+        let localizedMonth = L(monthKey)
+        
+        return "\(localizedMonth) \(year)"
+    }
+    
+    // ✅ DATE COMPLÈTE LOCALISÉE (pour les détails)
+    private func localizedDateString(for date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "fr_FR")
+        formatter.locale = Locale.current  // ✅ Utilise la locale actuelle (pas fr_FR en dur)
         formatter.dateStyle = .full
-        return formatter.string(from: date).capitalized
+        let dateString = formatter.string(from: date)
+        return dateString.prefix(1).uppercased() + dateString.dropFirst()
+    }
+    
+    /// Obtenir le nom de clé du mois (january, february, etc.)
+    private func monthName(for month: Int) -> String {
+        switch month {
+        case 1: return "january"
+        case 2: return "february"
+        case 3: return "march"
+        case 4: return "april"
+        case 5: return "may"
+        case 6: return "june"
+        case 7: return "july"
+        case 8: return "august"
+        case 9: return "september"
+        case 10: return "october"
+        case 11: return "november"
+        case 12: return "december"
+        default: return "january"
+        }
     }
     
     private var daysInMonth: [Date?] {

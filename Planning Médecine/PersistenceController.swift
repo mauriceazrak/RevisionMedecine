@@ -1,39 +1,26 @@
-import CoreData
-import CloudKit
+//
+//  PersistenceController.swift
+//  Planning Médecine
+//
+//  Created by Maurice AZRAK on 11/09/2025.
+//
 
-class PersistenceController: ObservableObject {
+import CoreData
+
+struct PersistenceController {
     static let shared = PersistenceController()
     
-    lazy var container: NSPersistentCloudKitContainer = {
-        let container = NSPersistentCloudKitContainer(name: "RevisionModel")
-        
-        // Configuration CloudKit
-        let storeDescription = container.persistentStoreDescriptions.first
-        storeDescription?.setOption(true as NSNumber, forKey: NSPersistentHistoryTrackingKey)
-        storeDescription?.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
+    let container: NSPersistentContainer
+    
+    init() {
+        container = NSPersistentContainer(name: "RevisionModel")
         
         container.loadPersistentStores { _, error in
             if let error = error {
-                fatalError("Core Data error: \\(error.localizedDescription)")
+                fatalError("Core Data error: \(error)")
             }
         }
         
         container.viewContext.automaticallyMergesChangesFromParent = true
-        
-        return container
-    }()
-    
-    var context: NSManagedObjectContext {
-        container.viewContext
-    }
-    
-    func save() {
-        if context.hasChanges {
-            do {
-                try context.save()
-            } catch {
-                print("Save error: \\(error)")
-            }
-        }
     }
 }

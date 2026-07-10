@@ -1,7 +1,560 @@
-/* 
-  Localizable.strings
-  Planning Médecine
+/* App General */
+"app.title" = "Medical Revision";
+"app.subtitle" = "Optimized Planning";
 
-  Created by Maurice AZRAK on 19/09/2025.
-  
-*/
+/* Language Settings */
+"language.system" = "System";
+"language.french" = "Français";
+"language.english" = "English";
+
+/* Tab Bar */
+"tab.today" = "Today";
+"tab.planning" = "Planning";
+"tab.subjects" = "Courses";
+"tab.stats" = "Stats";
+"tab.settings" = "Settings";
+
+/* Today View */
+"today.title" = "Hello!";
+"today.greeting" = "Hello!";
+"today.subtitle" = "Your revisions for today";
+"today.all_done" = "All your revisions are completed!";
+"today.all_done.subtitle" = "Enjoy your free time or add new courses to review";
+"today.revise_button" = "Review";
+
+/* Planning View */
+"planning.title" = "Planning";
+"planning.subtitle" = "Your revisions for the next 30 days";
+"planning.sessions" = "sessions";
+"planning.session" = "revision";
+"planning.sessions_plural" = "revisions";
+"planning.no_sessions" = "No revisions scheduled";
+"planning.no_sessions.subtitle" = "Add new courses to plan your revisions";
+
+/* Subjects View */
+"subjects.title" = "Courses";
+"subjects.subtitle" = "Manage your course library";
+"subjects.add_button" = "Add";
+"subjects.categories_button" = "Subjects";
+"subjects.stats.total" = "Total";
+"subjects.stats.completed" = "Completed";
+"subjects.stats.in_progress" = "In Progress";
+
+/* Stats View */
+"stats.title" = "Statistics";
+"stats.subtitle" = "Track your progress";
+"stats.completed_sessions" = "Completed sessions";
+"stats.total_time" = "Total revision time";
+"stats.average_confidence" = "Average confidence";
+"stats.active_subjects" = "Active courses";
+
+/* Settings View */
+"settings.title" = "Settings";
+"settings.subtitle" = "Customize your experience";
+"settings.configuration" = "Configuration";
+"settings.actions" = "Actions";
+"settings.information" = "Information";
+"settings.j_method" = "J-Method";
+"settings.j_method.subtitle" = "Customize revision intervals";
+"settings.categories" = "Subjects";
+"settings.categories.subtitle" = "Manage course categories";
+"settings.reset" = "Reset";
+"settings.reset.subtitle" = "Delete all data";
+"settings.language" = "Language";
+"settings.language.subtitle" = "Change application language";
+"settings.version" = "Version";
+"settings.privacy" = "Manage privacy";
+"settings.privacy.subtitle" = "Change your ad consent choices";
+
+/* Add/Edit Subject */
+"subject.add.title" = "New Course";
+"subject.add.subtitle" = "Add a new course to review";
+"subject.edit.title" = "Edit Course";
+"subject.edit.subtitle" = "Edit the information for this course";
+"subject.status" = "status";
+"subject.name.placeholder" = "Course/chapter name";
+"subject.category" = "Subject";
+"subject.category.select" = "Select a subject";
+"subject.category.new" = "New";
+"subject.category.new.placeholder" = "New subject";
+"subject.general_info" = "General Information";
+"subject.planning" = "Planning";
+"subject.details" = "Details";
+"subject.difficulty" = "Difficulty";
+"subject.duration.placeholder" = "Estimated duration (minutes)";
+"subject.first_revision" = "First revision date";
+"subject.completed" = "Course completed";
+"subject.danger_zone" = "Danger Zone";
+"subject.delete" = "Delete this course";
+"subject.create" = "Create course";
+"subject.save" = "Save changes";
+
+/* Difficulty Levels */
+"difficulty.very_easy" = "Very Easy";
+"difficulty.easy" = "Easy";
+"difficulty.medium" = "Medium";
+"difficulty.hard" = "Hard";
+"difficulty.very_hard" = "Very Hard";
+
+/* Confidence Levels */
+"confidence.very_low" = "Very Low";
+"confidence.low" = "Low";
+"confidence.medium" = "Medium";
+"confidence.good" = "Good";
+"confidence.excellent" = "Excellent";
+
+/* Session Completion */
+"completion.title" = "Complete Revision";
+"completion.subtitle" = "How did this session go?";
+"completion.duration" = "Revision Duration";
+"completion.duration.placeholder" = "Enter duration in minutes";
+"completion.confidence" = "Confidence Level";
+"completion.notes" = "Personal Notes";
+"completion.complete" = "Complete revision";
+
+/* Categories Manager */
+"categories.title" = "Subject Management";
+"categories.subtitle" = "Organize your study subjects";
+"categories.add" = "Add a subject";
+"categories.add.placeholder" = "New subject name";
+"categories.default" = "Default Subjects";
+"categories.custom" = "Custom Subjects";
+"categories.default_badge" = "Default";
+"categories.edit" = "Edit";
+"categories.edit.placeholder" = "Subject name";
+"categories.delete" = "Delete";
+"categories.save" = "Save";
+"categories.count.singular" = "subject";
+"categories.count.plural" = "subjects";
+
+/* J-Method Configuration */
+"jmethod.title" = "J-Method Configuration";
+"jmethod.subtitle" = "Define your revision intervals";
+"jmethod.current" = "Current intervals:";
+"jmethod.presets" = "Preset templates:";
+"jmethod.classic" = "Classic (1, 7, 30, 90, 365)";
+"jmethod.close" = "Close (1, 3, 7, 14, 30, 60)";
+"jmethod.simple" = "Simple (1, 7, 30)";
+"jmethod.intensive" = "Intensive (1, 2, 4, 7, 14, 21, 30)";
+"jmethod.add_interval" = "Add";
+"jmethod.days_placeholder" = "Days";
+"jmethod.remove" = "Remove";
+"jmethod.save" = "Save";
+"jmethod.configuration" = "Configuration";
+"jmethod.saved_success" = "Configuration saved!";
+"jmethod.error.invalid_number" = "Please enter a valid number (greater than 0)";
+"jmethod.error.already_exists" = "This interval already exists";
+"jmethod.interval.singular" = "interval";
+"jmethod.interval.plural" = "intervals";
+
+/* Alerts */
+"alert.delete_subject.title" = "Delete Course";
+"alert.delete_subject.message" = "Are you sure you want to delete this course? All associated revision sessions will also be deleted.";
+"alert.reset_data.title" = "Reset Data";
+"alert.reset_data.message" = "This action will permanently delete all your courses and revision sessions. This action is irreversible.";
+"alert.reset" = "Reset";
+"alert.delete" = "Delete";
+"alert.cancel" = "Cancel";
+"alert.ok" = "OK";
+"alert.close" = "Close";
+
+/* Common */
+"common.add" = "Add";
+"common.edit" = "Edit";
+"common.delete" = "Delete";
+"common.save" = "Save";
+"common.cancel" = "Cancel";
+"common.close" = "Close";
+"common.done" = "Done";
+"common.minutes" = "min";
+"common.days" = "d";
+"common.unknown_subject" = "Unknown course";
+
+/* Time Formatting */
+"time.after_days" = "After %d day";
+"time.after_days_plural" = "After %d days";
+"time.delay" = "Delay: %dd";
+"time.hours_minutes" = "%dh %dmin";
+"time.minutes_only" = "%d min";
+
+/* Additional Session */
+"session.additional_low_confidence" = "Additional review (low confidence)";
+
+/* Default Categories */
+"category.anatomy" = "Anatomy";
+"category.physiology" = "Physiology";
+"category.biochemistry" = "Biochemistry";
+"category.biophysics" = "Biophysics";
+"category.biostatistics" = "Biostatistics";
+"category.other" = "Other";
+
+/* Notifications */
+"notification.overdue.title" = "Overdue Revisions";
+"notification.overdue.single" = "You have an overdue revision: %@";
+"notification.overdue.single_unknown" = "You have an overdue revision";
+"notification.overdue.multiple" = "You have %d overdue revisions";
+"notification.daily.title" = "Medical Revision";
+"notification.daily.body" = "Don't forget to check your daily revisions";
+"notification.session.title" = "Scheduled Revision";
+"notification.session.body" = "Time to revise: %@";
+
+/* Notifications */
+"notification.overdue.title" = "Overdue Revisions";
+"notification.overdue.single" = "You have an overdue revision: %@";
+"notification.overdue.single_unknown" = "You have an overdue revision";
+"notification.overdue.multiple" = "You have %d overdue revisions";
+"notification.daily.title" = "Medical Revision";
+"notification.daily.body" = "Don't forget to check your daily revisions";
+"notification.session.title" = "Scheduled Revision";
+"notification.session.body" = "Time to revise: %@";
+
+/* Notification Settings */
+"settings.notifications" = "Notifications";
+"settings.notifications.enable" = "Enable notifications";
+"settings.notifications.subtitle" = "Receive reminders for revisions";
+"settings.notifications.permission" = "Allow notifications";
+"settings.notifications.permission.subtitle" = "Configure system permissions";
+
+/* Daily Check Notifications */
+"notification.check.overdue.title" = "Daily Check";
+"notification.check.overdue.body" = "Checking for overdue revisions...";
+"notification.check.today.title" = "Today's Revisions";
+"notification.check.today.body" = "Checking your today's revisions...";
+
+/* Alert Notifications */
+"notification.overdue.alert.title" = "⚠️ Overdue Revisions";
+"notification.overdue.alert.single" = "%@ is %d day(s) overdue";
+"notification.overdue.alert.single_unknown" = "A revision is overdue";
+"notification.overdue.alert.multiple" = "%d revisions are overdue";
+"notification.today.alert.title" = "📚 Today's Revisions";
+"notification.today.alert.single" = "Scheduled revision: %@";
+"notification.today.alert.single_unknown" = "A revision is scheduled";
+"notification.today.alert.multiple" = "%d revisions are scheduled today";
+
+/* Background */
+
+"background.default" = "Default";
+"reward.unlock" = "Watch ad";
+"reward.adfree.title" = "24h without ads";
+"reward.adfree.subtitle" = "Watch an ad to remove all ads for 24 hours.";
+"reward.adfree.active" = "Active — no ads for now.";
+"reward.stats.title" = "Detailed statistics";
+"reward.stats.subtitle" = "Progress curve, activity heatmap and per-subject breakdown.";
+"reward.stats.button" = "Watch an ad (24h)";
+"reward.ad_not_ready.title" = "Ad unavailable";
+"reward.ad_not_ready.message" = "No ad is available right now. Please try again in a moment.";
+"background.ocean_breeze" = "Ocean Breeze";
+"background.soft_pink" = "Soft Pink";
+"background.lavender_mist" = "Lavender Mist";
+"background.mint_fresh" = "Mint Fresh";
+"background.sunset_glow" = "Sunset Glow";
+"background.peach_dream" = "Peach Dream";
+"background.sunset_vibes" = "Sunset Vibes";
+"background.night_sky" = "Night Sky";
+"settings.background" = "Background";
+"settings.background.subtitle" = "Customize appearance";
+
+/* iCloud Settings */
+"settings.icloud" = "iCloud Backup";
+"settings.icloud" = "iCloud Backup";
+"settings.icloud.subtitle" = "Sync your data across devices";
+"icloud.status" = "iCloud Status";
+"icloud.connected" = "Connected to iCloud";
+"icloud.not_connected" = "Not connected to iCloud";
+"icloud.last_sync" = "Last sync: %@";
+"icloud.syncing" = "Syncing in progress...";
+"icloud.sync_error" = "Sync error";
+"icloud.sync_now" = "Sync now";
+"icloud.open_settings" = "Open iCloud Settings";
+"icloud.about" = "About backup";
+"icloud.features" = "• Your data is encrypted and secure\n• Sync is automatic\n• Works on all your Apple devices\n• No additional cost";
+"icloud.error.no_account" = "No iCloud account connected";
+"icloud.error.restricted" = "iCloud account restricted";
+"icloud.error.cannot_determine" = "Cannot verify iCloud status";
+"icloud.error.no_connection" = "No iCloud connection";
+
+/* AdMobs */
+"settings.remove_ads" = "Remove Ads";
+"settings.remove_ads.subtitle" = "Support the app";
+"removeads.purchased" = "Purchased";
+"removeads.title" = "Remove Ads";
+"removeads.subtitle" = "Enjoy an uninterrupted experience";
+"removeads.benefit.no_ads" = "Zero Ads";
+"removeads.benefit.no_ads.subtitle" = "No banner or interruptions";
+"removeads.benefit.faster" = "Faster Application";
+"removeads.benefit.faster.subtitle" = "Optimal performance";
+"removeads.benefit.support" = "Support Development";
+"removeads.benefit.support.subtitle" = "Help improve the app";
+"removeads.benefit.lifetime" = "One-Time Purchase";
+"removeads.benefit.lifetime.subtitle" = "Valid for life";
+"removeads.purchase" = "Buy Now";
+"removeads.restore" = "Restore Purchases";
+"removeads.already_purchased" = "Already Purchased!";
+"removeads.thank_you" = "Thank you for your support";
+"removeads.error.title" = "Error";
+"removeads.restore.success" = "Purchases successfully restored";
+"removeads.restore.not_found" = "No purchases found";
+"removeads.legal" = "One-time lifetime purchase. No subscription.";
+
+/* ThemeManager */
+"theme.title" = "Appearance";
+"theme.subtitle" = "Application theme";
+"theme.light" = "Light";
+"theme.dark" = "Dark";
+"theme.system" = "System";
+"theme.current" = "Current";
+
+/* App Update Alert */
+"update.alert.title" = "🆕 Update Available";
+"update.alert.message" = "A new version of Planning Médecine is available!\n\nCurrent version: %@\nNew version: %@\n\nWould you like to update now?";
+"update.button.update" = "Update";
+"update.button.later" = "Later";
+"update.checking" = "Checking for updates...";
+"update.uptodate" = "App is up to date";
+"update.error" = "Error checking for updates";
+
+/* Timer */
+"timer.title" = "Revision Timer";
+"timer.completed.title" = "⏱️ Time's Up!";
+"timer.completed.message" = "Your revision session is complete.\nWould you like to add more time?";
+"timer.completed.finish" = "Finish";
+"timer.ready" = "Ready to start";
+"timer.start" = "Start";
+"timer.pause" = "Pause";
+"timer.resume" = "Resume";
+"timer.stop" = "Stop";
+"timer.preset_durations" = "Preset durations";
+
+/* Monthly Calendar */
+"calendar.weekday.mon" = "M";
+"calendar.weekday.tue" = "T";
+"calendar.weekday.wed" = "W";
+"calendar.weekday.thu" = "T";
+"calendar.weekday.fri" = "F";
+"calendar.weekday.sat" = "S";
+"calendar.weekday.sun" = "S";
+
+"calendar.sessions_today" = "Revisions today";
+"calendar.no_sessions" = "No revisions scheduled";
+"calendar.legend.title" = "Legend";
+"calendar.legend.none" = "None";
+
+/* Relative dates */
+"date.today" = "Today";
+"date.tomorrow" = "Tomorrow";
+"date.yesterday" = "Yesterday";
+
+/* Weekdays (full) */
+"weekday.monday" = "Monday";
+"weekday.tuesday" = "Tuesday";
+"weekday.wednesday" = "Wednesday";
+"weekday.thursday" = "Thursday";
+"weekday.friday" = "Friday";
+"weekday.saturday" = "Saturday";
+"weekday.sunday" = "Sunday";
+
+/* Months */
+"month.january" = "January";
+"month.february" = "February";
+"month.march" = "March";
+"month.april" = "April";
+"month.may" = "May";
+"month.june" = "June";
+"month.july" = "July";
+"month.august" = "August";
+"month.september" = "September";
+"month.october" = "October";
+"month.november" = "November";
+"month.december" = "December";
+
+/* Monthly Calendar - Navigation */
+"calendar.title" = "Monthly Calendar";
+"calendar.month_button" = "Month";
+"calendar.previous_month" = "Previous month";
+"calendar.next_month" = "Next month";
+"calendar.today_button" = "Today";
+
+/* Planning */
+"planning.title" = "Planning";
+"planning.subtitle" = "Your revisions for the next 30 days";
+"planning.no_sessions" = "No revisions scheduled";
+"planning.no_sessions.subtitle" = "Start by adding subjects to review";
+
+/* Timer */
+"timer.title" = "Revision Timer";
+"timer.completed.title" = "⏱️ Time's Up!";
+"timer.completed.message" = "Your revision session is complete.\nWould you like to add more time?";
+"timer.completed.finish" = "Finish";
+"timer.completed.add5" = "+ 5 min";
+"timer.completed.add10" = "+ 10 min";
+"timer.ready" = "Ready to start";
+"timer.start" = "Start";
+"timer.pause" = "Pause";
+"timer.resume" = "Resume";
+"timer.stop" = "Stop";
+"timer.add5min" = "+5 min";
+"timer.add10min" = "+10 min";
+"timer.remove5min" = "-5 min";
+"timer.remove10min" = "-10 min";
+"timer.preset_durations" = "Preset durations";
+
+/* Relative dates */
+"date.today" = "Today";
+"date.tomorrow" = "Tomorrow";
+"date.yesterday" = "Yesterday";
+
+/* Months */
+"month.january" = "January";
+"month.february" = "February";
+"month.march" = "March";
+"month.april" = "April";
+"month.may" = "May";
+"month.june" = "June";
+"month.july" = "July";
+"month.august" = "August";
+"month.september" = "September";
+"month.october" = "October";
+"month.november" = "November";
+"month.december" = "December";
+
+/* Monthly Calendar */
+"calendar.title" = "Monthly Calendar";
+"calendar.month_button" = "Month";
+"calendar.previous_month" = "Previous month";
+"calendar.next_month" = "Next month";
+"calendar.today_button" = "Today";
+
+"calendar.weekday.mon" = "M";
+"calendar.weekday.tue" = "T";
+"calendar.weekday.wed" = "W";
+"calendar.weekday.thu" = "T";
+"calendar.weekday.fri" = "F";
+"calendar.weekday.sat" = "S";
+"calendar.weekday.sun" = "S";
+
+"calendar.sessions_today" = "Revisions today";
+"calendar.no_sessions" = "No revisions scheduled";
+"calendar.legend.title" = "Legend";
+"calendar.legend.none" = "None";
+"calendar.legend.light" = "1-2";
+"calendar.legend.medium" = "3-4";
+"calendar.legend.heavy" = "5+";
+
+/* Common */
+"common.unknown_subject" = "Unknown subject";
+
+/* Advanced Stats */
+"stats.period.week" = "7d";
+"stats.period.month" = "30d";
+"stats.period.all" = "All";
+"stats.chart.confidence_title" = "Confidence over time";
+"stats.heatmap.title" = "Activity over 12 weeks";
+"stats.heatmap.less" = "Less";
+"stats.heatmap.more" = "More";
+"stats.breakdown.title" = "Breakdown by subject";
+"stats.breakdown.sessions" = "sessions";
+"stats.streak.title" = "Consistency";
+"stats.streak.current" = "Current streak";
+"stats.streak.best" = "Best streak";
+"stats.streak.days_unit" = "d";
+"stats.empty" = "No data yet\nfor this period";
+
+"pomodoro.toggle" = "Pomodoro Mode";
+"pomodoro.phase.work" = "Work";
+"pomodoro.phase.short_break" = "Short Break";
+"pomodoro.phase.long_break" = "Long Break";
+"pomodoro.alert.next" = "Next Phase";
+"pomodoro.alert.stop" = "Stop";
+"pomodoro.alert.work_done.title" = "⏱ Work session done!";
+"pomodoro.alert.break_done.title" = "☕ Break over!";
+"pomodoro.alert.work_done.message" = "Cycle %d/%d done. Next: %@";
+"pomodoro.alert.short_break_done.message" = "Break is over. Ready to focus?";
+"pomodoro.alert.long_break_done.message" = "Long break done. Start a new series!";
+
+"history.title" = "History";
+"history.status.completed" = "Completed";
+"history.status.in_progress" = "In progress";
+"history.stats.sessions" = "sessions";
+"history.stats.total_time" = "total time";
+"history.stats.avg_confidence" = "avg confidence";
+"history.sessions_title" = "Completed revisions";
+"history.empty" = "No revisions completed\nfor this subject yet.";
+
+"subjects.search.placeholder" = "Search subjects...";
+"subjects.search.no_results" = "No subjects found";
+
+"help.section.title" = "Help";
+"help.center.title" = "Help Center";
+"help.center.subtitle" = "Learn how to use all features";
+"help.got_it" = "Got it!";
+
+"help.category.basics" = "Basics";
+"help.category.planning" = "Planning";
+"help.category.advanced" = "Advanced";
+"help.category.settings" = "Settings";
+
+"help.todayOverview.title" = "Today View";
+"help.todayOverview.description" = "See all your scheduled revisions for today. Tap a session to mark it as completed.";
+
+"help.sessionCard.title" = "Session Card";
+"help.sessionCard.description" = "Each card shows the subject name, J+ day (spaced repetition interval), and difficulty. Tap to review.";
+
+"help.floatingTimer.title" = "Timer Button";
+"help.floatingTimer.description" = "Start a revision timer for any subject. Available in normal or Pomodoro mode.";
+
+"help.planningCalendar.title" = "Planning Calendar";
+"help.planningCalendar.description" = "View all your sessions for the next 30 days, grouped by date.";
+
+"help.monthlyView.title" = "Monthly View";
+"help.monthlyView.description" = "Heatmap of your revisions over a full month. Darker colors mean more study time that day.";
+
+"help.addSubject.title" = "Add Subject";
+"help.addSubject.description" = "Create a new revision subject. The app auto-generates sessions using the J-method.";
+
+"help.subjectHistory.title" = "Subject History";
+"help.subjectHistory.description" = "Review all past revisions for this subject: notes, confidence, and durations.";
+
+"help.categoryManager.title" = "Category Manager";
+"help.categoryManager.description" = "Organize subjects by category. You can create custom categories.";
+
+"help.advancedStats.title" = "Advanced Stats";
+"help.advancedStats.description" = "Analyze your performance: confidence chart, activity heatmap, and breakdown by subject.";
+
+"help.confidenceChart.title" = "Confidence Chart";
+"help.confidenceChart.description" = "Visualize how your confidence evolves over time. Spot subjects that need more work.";
+
+"help.heatmap.title" = "Activity Heatmap";
+"help.heatmap.description" = "Like GitHub, this shows your study activity over 12 weeks. Maintain a consistent streak!";
+
+"help.jMethod.title" = "J-Method";
+"help.jMethod.description" = "Configure your spaced repetition intervals (J+1, J+7, J+30...). Scientific foundation of the app.";
+
+"help.notifications.title" = "Notifications";
+"help.notifications.description" = "Enable daily reminders so you never forget overdue or today's revisions.";
+
+"help.cloudSync.title" = "iCloud Sync";
+"help.cloudSync.description" = "Automatically sync your data across all your Apple devices via iCloud.";
+
+"help.removeAds.title" = "Remove Ads";
+"help.removeAds.description" = "Support app development and enjoy an ad-free experience.";
+
+"help.pomodoroMode.title" = "Pomodoro Mode";
+"help.pomodoroMode.description" = "Activate 25-min work cycles + 5-min breaks. Perfect for staying focused.";
+
+"help.timerControls.title" = "Timer Controls";
+"help.timerControls.description" = "Pause, resume, or adjust time on the fly. The timer adapts to your pace.";
+
+"release.whats_new" = "WHAT'S NEW";
+"release.version_title" = "Version";
+"release.features" = "New Features";
+"release.improvements" = "Improvements";
+"release.bugfixes" = "Bug Fixes";
+"release.got_it" = "Let's go!";
+"settings.release_notes" = "What's New";
+"settings.release_notes.subtitle" = "in this version";
+
+// --- Complétion localisation (clés manquantes) ---
+"common.and" = "and";
+"language.spanish" = "Spanish";
+"language.italian" = "Italian";
+"language.russian" = "Russian";

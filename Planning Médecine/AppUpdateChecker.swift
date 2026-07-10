@@ -1,189 +1,108 @@
+//
+//  AppUpdateChecker.swift
+//  Planning Médecine
+//
+
 import Foundation
 import UIKit
 
 class AppUpdateChecker {
     static let shared = AppUpdateChecker()
     
-    // ⚠️ REMPLACE PAR TON APP STORE ID
-    private let appStoreID = "VOTRE_APP_STORE_ID"  // ← Change ici !
-    
-    private let lastCheckKey = "lastUpdateCheckDate"
-    private let lastVersionKey = "lastKnownVersion"
-    private let minimumCheckInterval: TimeInterval = 3600 // 1 heure
+    private let appStoreURL = "https://apps.apple.com/app/6752375689" // ✅ À REMPLACER
+    private let lookupURL = "https://itunes.apple.com/lookup?bundleId="
     
     private init() {}
     
-    // MARK: - Vérification automatique
-    
-    /// Vérifie les mises à jour en arrière-plan (respecte l'intervalle minimum)
+    /// Vérifie les mises à jour en arrière-plan
     func checkForUpdatesInBackground() {
-        let lastCheck = UserDefaults.standard.double(forKey: lastCheckKey)
-        let now = Date().timeIntervalSinceReferenceDate
-        
-        // Vérifier seulement si ça fait > 1 heure
-        guard now - lastCheck > minimumCheckInterval else {
-            let nextCheck = Date(timeIntervalSinceReferenceDate: lastCheck + minimumCheckInterval)
-            print("⏭️ Prochaine vérification update prévue: \(DateFormatter.localizedString(from: nextCheck, dateStyle: .short, timeStyle: .short))")
-            return
-        }
-        
-        print("🔍 Vérification des mises à jour en arrière-plan...")
-        checkForUpdates { isUpdateAvailable, newVersion in
-            if isUpdateAvailable {
-                print("✅ Mise à jour disponible: \(newVersion ?? "?")")
-                
-                // Envoyer une notification
-                DispatchQueue.main.async {
-                    NotificationCenter.default.post(
-                        name: Notification.Name("UpdateAvailable"),
-                        object: newVersion
-                    )
-                }
-            } else {
-                print("✅ Application à jour")
-            }
-            
-            // Enregistrer la date de vérification
-            UserDefaults.standard.set(now, forKey: self.lastCheckKey)
+        Task {
+            await checkForUpdate()
         }
     }
     
-    /// Force une vérification immédiate (ignore l'intervalle)
-    func forceCheckNow(completion: @escaping (Bool, String?) -> Void) {
-        print("🔍 Vérification forcée des mises à jour...")
-        checkForUpdates(completion: completion)
-        
-        // Enregistrer la date
-        UserDefaults.standard.set(Date().timeIntervalSinceReferenceDate, forKey: lastCheckKey)
-    }
-    
-    // MARK: - Logique de vérification
-    
-    private func checkForUpdates(completion: @escaping (Bool, String?) -> Void) {
-        guard let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String else {
-            print("❌ Impossible de lire la version actuelle")
-            completion(false, nil)
+    /// Vérifie si une mise à jour est disponible sur l'App Store
+    @MainActor
+    private func checkForUpdate() async {
+        guard let bundleId = Bundle.main.bundleIdentifier,
+              let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String else {
+            print("❌ Impossible de récupérer les infos de l'app")
             return
         }
         
-        let urlString = "https://itunes.apple.com/lookup?id=\(appStoreID)"
+        print("🔍 Vérification des mises à jour...")
+        print("📱 Version actuelle: \(currentVersion)")
+        print("📦 Bundle ID: \(bundleId)")
+        
+        // URL de l'API iTunes
+        let urlString = lookupURL + bundleId
+        
         guard let url = URL(string: urlString) else {
             print("❌ URL invalide")
-            completion(false, nil)
             return
         }
         
-        let task = URLSession.shared.dataTask(with: url) { data, response, error in
-            if let error = error {
-                print("❌ Erreur réseau: \(error.localizedDescription)")
-                completion(false, nil)
-                return
-            }
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
             
-            guard let data = data else {
-                print("❌ Pas de données reçues")
-                completion(false, nil)
-                return
-            }
-            
-            do {
-                if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-                   let results = json["results"] as? [[String: Any]],
-                   let firstResult = results.first,
-                   let appStoreVersion = firstResult["version"] as? String {
+            if let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let results = json["results"] as? [[String: Any]],
+               let firstResult = results.first,
+               let appStoreVersion = firstResult["version"] as? String {
+                
+                print("🏪 Version App Store: \(appStoreVersion)")
+                
+                // Comparer les versions
+                if isNewerVersion(appStoreVersion, than: currentVersion) {
+                    print("✅ Nouvelle version disponible: \(appStoreVersion)")
                     
-                    print("📱 Version actuelle: \(currentVersion)")
-                    print("🌐 Version App Store: \(appStoreVersion)")
-                    
-                    // Comparer les versions
-                    let isUpdateAvailable = self.isVersion(appStoreVersion, greaterThan: currentVersion)
-                    
-                    if isUpdateAvailable {
-                        // Sauvegarder la nouvelle version
-                        UserDefaults.standard.set(appStoreVersion, forKey: self.lastVersionKey)
-                    }
-                    
-                    completion(isUpdateAvailable, appStoreVersion)
+                    // Envoyer une notification
+                    NotificationCenter.default.post(
+                        name: Notification.Name("UpdateAvailable"),
+                        object: appStoreVersion
+                    )
                 } else {
-                    print("❌ Format JSON invalide")
-                    completion(false, nil)
+                    print("ℹ️ App à jour (version \(currentVersion))")
                 }
-            } catch {
-                print("❌ Erreur parsing JSON: \(error)")
-                completion(false, nil)
+            } else {
+                print("⚠️ Aucune info trouvée sur l'App Store (app pas encore publiée ?)")
             }
-        }
-        
-        task.resume()
-    }
-    
-    // MARK: - Comparaison de versions
-    
-    private func isVersion(_ version1: String, greaterThan version2: String) -> Bool {
-        let v1Components = version1.split(separator: ".").compactMap { Int($0) }
-        let v2Components = version2.split(separator: ".").compactMap { Int($0) }
-        
-        let maxLength = max(v1Components.count, v2Components.count)
-        
-        for i in 0..<maxLength {
-            let v1Value = i < v1Components.count ? v1Components[i] : 0
-            let v2Value = i < v2Components.count ? v2Components[i] : 0
             
-            if v1Value > v2Value {
-                return true
-            } else if v1Value < v2Value {
-                return false
-            }
+        } catch {
+            print("❌ Erreur lors de la vérification: \(error.localizedDescription)")
         }
-        
-        return false
     }
     
-    // MARK: - Utilitaires
+    /// Compare deux versions (ex: "1.2.0" vs "1.1.0")
+    private func isNewerVersion(_ appStoreVersion: String, than currentVersion: String) -> Bool {
+        let appStoreComponents = appStoreVersion.split(separator: ".").compactMap { Int($0) }
+        let currentComponents = currentVersion.split(separator: ".").compactMap { Int($0) }
+        
+        // Comparer chaque composant (majeur.mineur.patch)
+        for i in 0..<max(appStoreComponents.count, currentComponents.count) {
+            let appStoreNum = i < appStoreComponents.count ? appStoreComponents[i] : 0
+            let currentNum = i < currentComponents.count ? currentComponents[i] : 0
+            
+            if appStoreNum > currentNum {
+                return true // Version App Store plus récente
+            } else if appStoreNum < currentNum {
+                return false // Version actuelle plus récente (cas rare)
+            }
+            // Si égaux, continue avec le composant suivant
+        }
+        
+        return false // Versions identiques
+    }
     
     /// Ouvre l'App Store sur la page de l'app
     func openAppStore() {
-        let urlString = "https://apps.apple.com/app/id\(appStoreID)"
-        guard let url = URL(string: urlString) else {
+        guard let url = URL(string: appStoreURL) else {
             print("❌ URL App Store invalide")
             return
         }
         
-        UIApplication.shared.open(url, options: [:]) { success in
-            if success {
-                print("✅ App Store ouvert")
-            } else {
-                print("❌ Échec ouverture App Store")
-            }
+        if UIApplication.shared.canOpenURL(url) {
+            UIApplication.shared.open(url)
         }
-    }
-    
-    /// Reset le cache de vérification (pour debug)
-    func resetCheckCache() {
-        UserDefaults.standard.removeObject(forKey: lastCheckKey)
-        UserDefaults.standard.removeObject(forKey: lastVersionKey)
-        print("🔄 Cache de vérification réinitialisé")
-    }
-    
-    /// Obtenir des infos de debug
-    func getDebugInfo() -> String {
-        let lastCheck = UserDefaults.standard.double(forKey: lastCheckKey)
-        let lastVersion = UserDefaults.standard.string(forKey: lastVersionKey) ?? "N/A"
-        let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
-        
-        var info = """
-        📊 État vérification mises à jour:
-        • Version actuelle: \(currentVersion)
-        • Dernière version connue: \(lastVersion)
-        """
-        
-        if lastCheck > 0 {
-            let lastCheckDate = Date(timeIntervalSinceReferenceDate: lastCheck)
-            info += "\n• Dernière vérification: \(DateFormatter.localizedString(from: lastCheckDate, dateStyle: .short, timeStyle: .short))"
-        } else {
-            info += "\n• Aucune vérification effectuée"
-        }
-        
-        return info
     }
 }

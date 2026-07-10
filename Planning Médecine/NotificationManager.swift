@@ -1,3 +1,11 @@
+//
+//  NotificationManager.swift
+//  Planning Médecine
+//
+//  Created by Maurice AZRAK on 19/09/2025.
+//
+
+
 import Foundation
 import UserNotifications
 import SwiftUI
@@ -204,9 +212,20 @@ class NotificationManager: ObservableObject {
     
     /// Annule toutes les notifications
     func cancelAllNotifications() {
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
-        UNUserNotificationCenter.current().removeAllDeliveredNotifications()
-        UIApplication.shared.applicationIconBadgeNumber = 0
+        let center = UNUserNotificationCenter.current()
+        center.removeAllPendingNotificationRequests()
+        center.removeAllDeliveredNotifications()
+        
+        // iOS 17+ : Utiliser setBadgeCount au lieu de applicationIconBadgeNumber
+        if #available(iOS 17.0, *) {
+            center.setBadgeCount(0) { error in
+                if let error = error {
+                    print("Erreur lors de la réinitialisation du badge: \(error.localizedDescription)")
+                }
+            }
+        } else {
+            UIApplication.shared.applicationIconBadgeNumber = 0
+        }
     }
     
     /// Annule les notifications avec un identifiant spécifique
@@ -225,7 +244,182 @@ class NotificationManager: ObservableObject {
     /// Met à jour le badge de l'app avec le nombre de sessions en retard
     func updateAppBadge(overdueCount: Int) {
         DispatchQueue.main.async {
-            UIApplication.shared.applicationIconBadgeNumber = overdueCount
+            UNUserNotificationCenter.current().setBadgeCount(overdueCount)
+        }
+    }
+}
+// MARK: - Daily Notifications
+extension NotificationManager {
+    
+    /// Programme les vérifications quotidiennes automatiques
+    func scheduleDailyChecks(revisionManager: RevisionManager) {
+        guard notificationsEnabled && isAuthorized else { return }
+        
+        // Annule les vérifications existantes
+        cancelNotifications(withIdentifier: "daily_overdue_check")
+        cancelNotifications(withIdentifier: "daily_today_check")
+        
+        // Vérification des retards - tous les jours à 9h00
+        scheduleOverdueCheck()
+        
+        // Vérification des révisions du jour - tous les jours à 8h00
+        scheduleTodayCheck()
+    }
+    
+    /// Vérification quotidienne des révisions en retard (9h00)
+    private func scheduleOverdueCheck() {
+        let content = UNMutableNotificationContent()
+        content.title = L("notification.check.overdue.title")
+        content.body = L("notification.check.overdue.body")
+        content.sound = .default
+        content.categoryIdentifier = "OVERDUE_CHECK"
+        content.userInfo = ["type": "overdue_check"]
+        
+        // Tous les jours à 9h00
+        var dateComponents = DateComponents()
+        dateComponents.hour = 9
+        dateComponents.minute = 0
+        
+        let trigger = UNCalendarNotificationTrigger(
+            dateMatching: dateComponents,
+            repeats: true
+        )
+        
+        let request = UNNotificationRequest(
+            identifier: "daily_overdue_check",
+            content: content,
+            trigger: trigger
+        )
+        
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("❌ Failed to schedule overdue check: \(error)")
+            } else {
+                print("✅ Scheduled daily overdue check at 9:00 AM")
+            }
+        }
+    }
+    
+    /// Vérification quotidienne des révisions du jour (8h00)
+    private func scheduleTodayCheck() {
+        let content = UNMutableNotificationContent()
+        content.title = L("notification.check.today.title")
+        content.body = L("notification.check.today.body")
+        content.sound = .default
+        content.categoryIdentifier = "TODAY_CHECK"
+        content.userInfo = ["type": "today_check"]
+        
+        // Tous les jours à 8h00
+        var dateComponents = DateComponents()
+        dateComponents.hour = 8
+        dateComponents.minute = 0
+        
+        let trigger = UNCalendarNotificationTrigger(
+            dateMatching: dateComponents,
+            repeats: true
+        )
+        
+        let request = UNNotificationRequest(
+            identifier: "daily_today_check",
+            content: content,
+            trigger: trigger
+        )
+        
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("❌ Failed to schedule today check: \(error)")
+            } else {
+                print("✅ Scheduled daily today check at 8:00 AM")
+            }
+        }
+    }
+    
+    /// Programme une notification immédiate pour les révisions en retard
+    func showOverdueNotification(sessions: [RevisionSession], revisionManager: RevisionManager) {
+        guard notificationsEnabled && isAuthorized else { return }
+        guard !sessions.isEmpty else { return }
+        
+        // Filtrer les sessions vraiment en retard (1+ jour)
+        let reallyOverdueSessions = sessions.filter { session in
+            let daysOverdue = revisionManager.getDaysOverdue(for: session)
+            return daysOverdue >= 1
+        }
+        
+        guard !reallyOverdueSessions.isEmpty else { return }
+        
+        let content = UNMutableNotificationContent()
+        content.title = L("notification.overdue.alert.title")
+        
+        if reallyOverdueSessions.count == 1 {
+            if let subject = revisionManager.subjects.first(where: { $0.id == reallyOverdueSessions[0].subjectId }) {
+                let daysLate = revisionManager.getDaysOverdue(for: reallyOverdueSessions[0])
+                content.body = String(format: L("notification.overdue.alert.single"), subject.name, daysLate)
+            } else {
+                content.body = L("notification.overdue.alert.single_unknown")
+            }
+        } else {
+            content.body = String(format: L("notification.overdue.alert.multiple"), reallyOverdueSessions.count)
+        }
+        
+        content.badge = NSNumber(value: reallyOverdueSessions.count)
+        content.sound = .default
+        content.categoryIdentifier = "OVERDUE_ALERT"
+        
+        // Notification immédiate
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
+        
+        let request = UNNotificationRequest(
+            identifier: "overdue_alert_\(Date().timeIntervalSince1970)",
+            content: content,
+            trigger: trigger
+        )
+        
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("❌ Failed to show overdue notification: \(error)")
+            } else {
+                print("✅ Showed overdue notification for \(reallyOverdueSessions.count) sessions")
+            }
+        }
+    }
+    
+    /// Programme une notification immédiate pour les révisions du jour
+    func showTodayNotification(sessions: [RevisionSession], revisionManager: RevisionManager) {
+        guard notificationsEnabled && isAuthorized else { return }
+        guard !sessions.isEmpty else { return }
+        
+        let content = UNMutableNotificationContent()
+        content.title = L("notification.today.alert.title")
+        
+        if sessions.count == 1 {
+            if let subject = revisionManager.subjects.first(where: { $0.id == sessions[0].subjectId }) {
+                content.body = String(format: L("notification.today.alert.single"), subject.name)
+            } else {
+                content.body = L("notification.today.alert.single_unknown")
+            }
+        } else {
+            content.body = String(format: L("notification.today.alert.multiple"), sessions.count)
+        }
+        
+        content.badge = NSNumber(value: sessions.count)
+        content.sound = .default
+        content.categoryIdentifier = "TODAY_ALERT"
+        
+        // Notification immédiate
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
+        
+        let request = UNNotificationRequest(
+            identifier: "today_alert_\(Date().timeIntervalSince1970)",
+            content: content,
+            trigger: trigger
+        )
+        
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("❌ Failed to show today notification: \(error)")
+            } else {
+                print("✅ Showed today notification for \(sessions.count) sessions")
+            }
         }
     }
 }

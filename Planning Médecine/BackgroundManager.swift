@@ -1,3 +1,11 @@
+//
+//  BackgroundManager.swift
+//  Planning Médecine
+//
+//  Created by Maurice AZRAK on 19/09/2025.
+//
+
+
 import Foundation
 import SwiftUI
 
@@ -19,6 +27,8 @@ class BackgroundManager: ObservableObject {
         case mintFresh = "mint_fresh"
         case sunsetGlow = "sunset_glow"
         case peachDream = "peach_dream"
+        case sunsetVibes = "sunset_vibes"  // Nouveau fond coucher de soleil
+        case nightSky = "night_sky"  // Nouveau fond nuit étoilée
         
         var displayName: String {
             switch self {
@@ -29,6 +39,8 @@ class BackgroundManager: ObservableObject {
             case .mintFresh: return L("background.mint_fresh")
             case .sunsetGlow: return L("background.sunset_glow")
             case .peachDream: return L("background.peach_dream")
+            case .sunsetVibes: return L("background.sunset_vibes")
+            case .nightSky: return L("background.night_sky")
             }
         }
         
@@ -104,6 +116,30 @@ class BackgroundManager: ObservableObject {
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
+            case .sunsetVibes:
+                return LinearGradient(
+                    colors: [
+                        Color(red: 0.20, green: 0.40, blue: 0.80),  // Bleu profond
+                        Color(red: 0.40, green: 0.60, blue: 0.90),  // Bleu clair
+                        Color(red: 0.90, green: 0.70, blue: 0.40),  // Orange doré
+                        Color(red: 1.0, green: 0.80, blue: 0.20),   // Jaune orangé
+                        Color(red: 1.0, green: 0.60, blue: 0.70),   // Rose orangé
+                        Color(red: 0.95, green: 0.45, blue: 0.60)   // Rose profond
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            case .nightSky:
+                return LinearGradient(
+                    colors: [
+                        Color(red: 0.05, green: 0.05, blue: 0.20),  // Bleu nuit très profond
+                        Color(red: 0.10, green: 0.10, blue: 0.35),  // Bleu nuit moyen
+                        Color(red: 0.15, green: 0.15, blue: 0.45),  // Bleu nuit plus clair
+                        Color(red: 0.08, green: 0.08, blue: 0.30)   // Retour vers foncé
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
             }
         }
         
@@ -116,8 +152,25 @@ class BackgroundManager: ObservableObject {
             case .mintFresh: return Color(red: 0.90, green: 0.98, blue: 0.93)
             case .sunsetGlow: return Color(red: 0.98, green: 0.93, blue: 0.88)
             case .peachDream: return Color(red: 0.98, green: 0.91, blue: 0.88)
+            case .sunsetVibes: return Color(red: 0.90, green: 0.70, blue: 0.60)
+            case .nightSky: return Color(red: 0.10, green: 0.10, blue: 0.35)
             }
         }
+
+        /// Fonds gratuits d'office ; les autres se débloquent (pub récompensée ou premium).
+        var isPremium: Bool {
+            switch self {
+            case .default, .oceanBreeze, .softPink: return false
+            default: return true
+            }
+        }
+    }
+
+    /// Un fond premium exige de regarder une pub récompensée à CHAQUE sélection
+    /// (il n'y a pas de déblocage permanent). Les utilisateurs premium qui ont
+    /// retiré les pubs y accèdent librement.
+    func requiresAd(for background: BackgroundType) -> Bool {
+        background.isPremium && !PurchaseManager.shared.hasRemovedAds
     }
     
     func setBackground(_ background: BackgroundType) {
@@ -137,13 +190,73 @@ class BackgroundManager: ObservableObject {
     }
 }
 
+// MARK: - Stars View Component
+struct StarsView: View {
+    @State private var animationOffset: CGFloat = 0
+    
+    let stars = Array(0..<150).map { _ in
+        Star(
+            x: CGFloat.random(in: 0...1),
+            y: CGFloat.random(in: 0...1),
+            size: CGFloat.random(in: 0.5...2.5),
+            opacity: Double.random(in: 0.3...1.0),
+            twinkleSpeed: Double.random(in: 2...6)
+        )
+    }
+    
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                ForEach(stars.indices, id: \.self) { index in
+                    let star = stars[index]
+                    Circle()
+                        .fill(Color.white)
+                        .frame(width: star.size, height: star.size)
+                        .opacity(star.opacity)
+                        .position(
+                            x: star.x * geometry.size.width,
+                            y: star.y * geometry.size.height
+                        )
+                        .animation(
+                            Animation.easeInOut(duration: star.twinkleSpeed)
+                                .repeatForever(autoreverses: true),
+                            value: animationOffset
+                        )
+                }
+            }
+        }
+        .onAppear {
+            withAnimation {
+                animationOffset = 1.0
+            }
+        }
+    }
+}
+
+struct Star {
+    let x: CGFloat
+    let y: CGFloat
+    let size: CGFloat
+    let opacity: Double
+    let twinkleSpeed: Double
+}
+
 // MARK: - Background View Component
 struct AppBackground: View {
     @EnvironmentObject var backgroundManager: BackgroundManager
     
     var body: some View {
-        backgroundManager.currentBackground.gradient
-            .ignoresSafeArea()
-            .animation(.easeInOut(duration: 0.5), value: backgroundManager.currentBackground)
+        ZStack {
+            backgroundManager.currentBackground.gradient
+                .ignoresSafeArea()
+                .animation(.easeInOut(duration: 0.5), value: backgroundManager.currentBackground)
+            
+            // Ajouter les étoiles pour le fond nuit
+            if backgroundManager.currentBackground == .nightSky {
+                StarsView()
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+            }
+        }
     }
 }

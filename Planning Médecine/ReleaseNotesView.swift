@@ -1,5 +1,13 @@
 //
 //  ReleaseNotesView.swift
+//  Planning Médecine
+//
+//  Created by Maurice AZRAK on 18/02/2026.
+//
+
+
+//
+//  ReleaseNotesView.swift
 //  Planning Médecine
 //
 
