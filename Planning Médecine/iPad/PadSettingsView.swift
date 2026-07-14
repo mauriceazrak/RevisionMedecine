@@ -18,6 +18,9 @@ struct PadSettingsView: View {
     @ObservedObject private var purchaseManager = PurchaseManager.shared
     @ObservedObject private var rewardsManager = RewardsManager.shared
     @ObservedObject private var adMobManager = AdMobManager.shared
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
 
     @State private var showingJMethodConfig = false
     @State private var showingCategoriesManager = false
@@ -43,7 +46,7 @@ struct PadSettingsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing) {
+            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing(isCompact)) {
                 header
 
                 studySection
@@ -53,10 +56,10 @@ struct PadSettingsView: View {
 
                 resetButton
             }
-            .frame(maxWidth: 900, alignment: .leading)
+            .frame(maxWidth: isCompact ? .infinity : 900, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .center)
-            .padding(.horizontal, PadTheme.pageMargin)
-            .padding(.vertical, PadTheme.pageMargin)
+            .padding(.horizontal, PadTheme.pageMargin(isCompact))
+            .padding(.vertical, PadTheme.pageMargin(isCompact))
         }
         .sheet(isPresented: $showingJMethodConfig) { ModernJMethodConfigView() }
         .sheet(isPresented: $showingCategoriesManager) { ModernCategoriesManagerView() }
@@ -86,7 +89,7 @@ struct PadSettingsView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(L("settings.title"))
-                .font(.system(size: 34, weight: .bold, design: .rounded))
+                .font(.system(size: isCompact ? 30 : 34, weight: .bold, design: .rounded))
                 .foregroundColor(.primary)
 
             Text(L("settings.subtitle"))

@@ -52,15 +52,19 @@ struct LanguageSelectorView: View {
                     }
                     .padding(.horizontal, ModernDesign.Spacing.lg)
                     
-                    // Close button
-                    GradientButton(L("alert.close"), icon: "xmark.circle.fill") {
+                }
+                .padding(.bottom, ModernDesign.Spacing.lg)
+            }
+            .navigationTitle(L("settings.language"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alert.close")) {
                         presentationMode.wrappedValue.dismiss()
                     }
-                    .padding(.horizontal, ModernDesign.Spacing.lg)
-                    .padding(.top, ModernDesign.Spacing.lg)
+                    .fontWeight(.semibold)
                 }
             }
-            .navigationBarHidden(true)
         }
     }
 }

@@ -14,22 +14,60 @@ struct PadStatsView: View {
     @EnvironmentObject var revisionManager: RevisionManager
     @ObservedObject private var rewardsManager = RewardsManager.shared
     @ObservedObject private var adMobManager = AdMobManager.shared
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.padAvailableWidth) private var availableWidth
 
     @State private var selectedPeriod: AdvancedStatsView.StatsPeriod = .week
     @State private var showAdNotReady = false
 
+    private var isCompact: Bool { horizontalSizeClass == .compact }
+
+    private var contentWidth: CGFloat {
+        let usable = availableWidth - 2 * PadTheme.pageMargin(isCompact)
+        return isCompact ? usable : min(usable, PadTheme.contentMaxWidth)
+    }
+
+    /// L'anneau et sa légende ne tiennent pas à côté de la série en portrait.
+    private var stacksPairs: Bool {
+        isCompact || contentWidth < PadTheme.stackingThreshold
+    }
+
+    private var kpiColumns: Int {
+        PadTheme.columnCount(
+            width: contentWidth,
+            minimum: 165,
+            gutter: PadTheme.gutter(isCompact),
+            maximum: 4
+        )
+    }
+
+    /// Assiduité : révisions validées sur celles déjà échues. « — » tant qu'aucune
+    /// révision n'est arrivée à échéance.
+    private var upToDateText: String {
+        guard let ratio = revisionManager.upToDateRatio else { return "—" }
+        return "\(Int((ratio * 100).rounded()))%"
+    }
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing) {
+            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing(isCompact)) {
                 header
 
                 if rewardsManager.isStatsUnlocked {
                     summaryCards
                     progressChartCard
 
-                    HStack(alignment: .top, spacing: PadTheme.gutter) {
-                        breakdownCard
-                        streakCard
+                    // Côte à côte si la largeur le permet, empilées sinon.
+                    if stacksPairs {
+                        VStack(spacing: PadTheme.gutter(isCompact)) {
+                            breakdownCard
+                            streakCard
+                        }
+                    } else {
+                        HStack(alignment: .top, spacing: PadTheme.gutter) {
+                            breakdownCard
+                            streakCard
+                        }
                     }
 
                     heatmapCard
@@ -39,10 +77,7 @@ struct PadStatsView: View {
                     lockedCard
                 }
             }
-            .frame(maxWidth: PadTheme.contentMaxWidth, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .center)
-            .padding(.horizontal, PadTheme.pageMargin)
-            .padding(.vertical, PadTheme.pageMargin)
+            .padPage(compact: isCompact)
         }
         .onReceive(NotificationCenter.default.publisher(for: .languageChanged)) { _ in }
         .alert(L("reward.ad_not_ready.title"), isPresented: $showAdNotReady) {
@@ -55,20 +90,26 @@ struct PadStatsView: View {
     // MARK: - En-tête et sélecteur de période
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(L("stats.title"))
-                    .font(.system(size: 34, weight: .bold, design: .rounded))
-                    .foregroundColor(.primary)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("stats.title"))
+                        .font(.system(size: isCompact ? 30 : 34, weight: .bold, design: .rounded))
+                        .foregroundColor(.primary)
 
-                Text(L("stats.subtitle"))
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(.secondary)
+                    Text(L("stats.subtitle"))
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundColor(.secondary)
+                }
+
+                Spacer()
+
+                if rewardsManager.isStatsUnlocked && !isCompact {
+                    periodMenu
+                }
             }
 
-            Spacer()
-
-            if rewardsManager.isStatsUnlocked {
+            if rewardsManager.isStatsUnlocked && isCompact {
                 periodMenu
             }
         }
@@ -165,8 +206,11 @@ struct PadStatsView: View {
 
     private var summaryCards: some View {
         LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), spacing: PadTheme.gutter), count: 4),
-            spacing: PadTheme.gutter
+            columns: Array(
+                repeating: GridItem(.flexible(), spacing: PadTheme.gutter(isCompact)),
+                count: kpiColumns
+            ),
+            spacing: PadTheme.gutter(isCompact)
         ) {
             PadKPICard(
                 icon: "book.fill",
@@ -187,8 +231,8 @@ struct PadStatsView: View {
             PadKPICard(
                 icon: "target",
                 color: SubjectStyle.color(for: "physiology"),
-                value: "\(Int((revisionManager.averageProgressRatio * 100).rounded()))%",
-                title: L("pad.today.average_progress"),
+                value: upToDateText,
+                title: L("pad.stats.up_to_date"),
                 delta: nil
             )
 
@@ -219,17 +263,33 @@ struct PadStatsView: View {
                         .foregroundColor(.secondary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 40)
+                } else if isCompact {
+                    // Le pourcentage passe au-dessus : le graphique garde toute la largeur.
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 8) {
+                            Text(upToDateText)
+                                .font(.system(size: 26, weight: .bold, design: .rounded))
+                                .foregroundColor(PadTheme.accent)
+
+                            Text(L("pad.stats.up_to_date"))
+                                .font(.system(size: 12))
+                                .foregroundColor(.secondary)
+                        }
+
+                        PadPercentChart(series: series)
+                            .frame(height: 170)
+                    }
                 } else {
                     HStack(alignment: .center, spacing: 24) {
                         PadPercentChart(series: series)
                             .frame(height: 190)
 
                         VStack(spacing: 2) {
-                            Text("\(Int((revisionManager.averageProgressRatio * 100).rounded()))%")
+                            Text(upToDateText)
                                 .font(.system(size: 30, weight: .bold, design: .rounded))
                                 .foregroundColor(PadTheme.accent)
 
-                            Text(L("pad.today.average_progress"))
+                            Text(L("pad.stats.up_to_date"))
                                 .font(.system(size: 12))
                                 .foregroundColor(.secondary)
                                 .multilineTextAlignment(.center)
@@ -259,9 +319,9 @@ struct PadStatsView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 40)
                 } else {
-                    HStack(spacing: 24) {
+                    HStack(spacing: isCompact ? 16 : 24) {
                         PadDonutChart(slices: slices)
-                            .frame(width: 150, height: 150)
+                            .frame(width: isCompact ? 120 : 150, height: isCompact ? 120 : 150)
 
                         VStack(alignment: .leading, spacing: 10) {
                             ForEach(slices) { slice in
@@ -611,11 +671,15 @@ struct PadPercentChart: View {
                             style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round)
                         )
 
-                        ForEach(Array(points.enumerated()), id: \.offset) { _, point in
-                            Circle()
-                                .fill(PadTheme.accent)
-                                .frame(width: 7, height: 7)
-                                .position(point)
+                        // Au-delà d'une dizaine de points (période 30 j), les pastilles
+                        // se chevauchent et brouillent la courbe.
+                        if points.count <= 10 {
+                            ForEach(Array(points.enumerated()), id: \.offset) { _, point in
+                                Circle()
+                                    .fill(PadTheme.accent)
+                                    .frame(width: 7, height: 7)
+                                    .position(point)
+                            }
                         }
                     }
                 }

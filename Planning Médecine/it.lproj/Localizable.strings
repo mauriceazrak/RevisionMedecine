@@ -90,7 +90,6 @@
 "subject.danger_zone" = "Zona Pericolosa";
 "subject.delete" = "Elimina questo corso";
 "subject.create" = "Crea corso";
-"subject.save" = "Salva modifiche";
 
 /* Difficulty Levels */
 "difficulty.very_easy" = "Molto Facile";
@@ -113,7 +112,6 @@
 "completion.duration.placeholder" = "Inserisci durata in minuti";
 "completion.confidence" = "Livello di Confidenza";
 "completion.notes" = "Note Personali";
-"completion.complete" = "Completa revisione";
 
 /* Categories Manager */
 "categories.title" = "Gestione Materie";
@@ -142,7 +140,6 @@
 "jmethod.add_interval" = "Aggiungi";
 "jmethod.days_placeholder" = "Giorni";
 "jmethod.remove" = "Rimuovi";
-"jmethod.save" = "Salva";
 "jmethod.configuration" = "Configurazione";
 "jmethod.saved_success" = "Configurazione salvata!";
 "jmethod.error.invalid_number" = "Inserisci un numero valido (maggiore di 0)";
@@ -539,7 +536,6 @@
 "pad.today.no_reminders" = "Nessun promemoria per oggi.";
 "pad.today.continue_title" = "Continua a imparare";
 "pad.today.streak_days" = "giorni di fila";
-"pad.today.average_progress" = "Progresso medio";
 "pad.today.see_planning" = "Vedi tutta la pianificazione";
 "pad.today.add_subject" = "Aggiungi una materia";
 "pad.today.revisions_count" = "%d/%d ripassi";
@@ -579,3 +575,6 @@
 /* MARK: - Paramètres iPad */
 "pad.settings.appearance" = "Aspetto";
 "pad.settings.general" = "Generale";
+
+"pad.today.this_week" = "questa settimana";
+"pad.stats.up_to_date" = "Ripassi in pari";

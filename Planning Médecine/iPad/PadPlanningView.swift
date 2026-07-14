@@ -11,6 +11,9 @@ import SwiftUI
 
 struct PadPlanningView: View {
     @EnvironmentObject var revisionManager: RevisionManager
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
 
     @State private var weekStart: Date = PadPlanningView.startOfWeek(for: Date())
     @State private var selectedDay: Date = Calendar.current.startOfDay(for: Date())
@@ -39,7 +42,7 @@ struct PadPlanningView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing) {
+            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing(isCompact)) {
                 header
 
                 weekNavigator
@@ -54,10 +57,7 @@ struct PadPlanningView: View {
 
                 PadDailyTipCard()
             }
-            .frame(maxWidth: PadTheme.contentMaxWidth, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .center)
-            .padding(.horizontal, PadTheme.pageMargin)
-            .padding(.vertical, PadTheme.pageMargin)
+            .padPage(compact: isCompact)
         }
         .sheet(isPresented: $showMonthlyCalendar) {
             NavigationView {
@@ -88,67 +88,100 @@ struct PadPlanningView: View {
     // MARK: - En-tête
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(L("planning.title"))
-                    .font(.system(size: 34, weight: .bold, design: .rounded))
-                    .foregroundColor(.primary)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("planning.title"))
+                        .font(.system(size: isCompact ? 30 : 34, weight: .bold, design: .rounded))
+                        .foregroundColor(.primary)
 
-                Text(L("planning.subtitle"))
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(.secondary)
+                    Text(L("planning.subtitle"))
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundColor(.secondary)
+                }
+
+                Spacer()
+
+                if !isCompact {
+                    PadStreakCard()
+                }
             }
 
-            Spacer()
-
-            PadStreakCard()
+            if isCompact {
+                PadStreakCard()
+                    .frame(maxWidth: .infinity)
+            }
         }
     }
 
     // MARK: - Navigation de semaine
 
     private var weekNavigator: some View {
-        HStack(spacing: 16) {
-            circleButton("chevron.left") { shiftWeek(by: -1) }
+        VStack(spacing: 12) {
+            HStack(spacing: 16) {
+                circleButton("chevron.left") { shiftWeek(by: -1) }
 
-            Text(weekRangeLabel)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundColor(.primary)
-
-            circleButton("chevron.right") { shiftWeek(by: 1) }
-
-            Spacer()
-
-            // Bouton vue mensuelle, conservé depuis l'accueil iPhone.
-            Button {
-                showMonthlyCalendar = true
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "calendar")
-                    Text(L("calendar.month_button"))
-                }
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundColor(PadTheme.accent)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .background(Capsule().fill(PadTheme.accentSoft))
-            }
-            .buttonStyle(.plain)
-
-            Button(action: goToToday) {
-                Text(L("date.today"))
-                    .font(.system(size: 14, weight: .semibold))
+                Text(weekRangeLabel)
+                    .font(.system(size: isCompact ? 14 : 16, weight: .semibold))
                     .foregroundColor(.primary)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(
-                        Capsule()
-                            .fill(PadTheme.card)
-                            .overlay(Capsule().stroke(PadTheme.hairline, lineWidth: 1))
-                    )
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+
+                circleButton("chevron.right") { shiftWeek(by: 1) }
+
+                Spacer()
+
+                // Sur iPad les deux boutons tiennent sur la même ligne.
+                if !isCompact {
+                    monthButton
+                    todayButton
+                }
             }
-            .buttonStyle(.plain)
+
+            // Sur iPhone ils passent sur une seconde ligne, à parts égales.
+            if isCompact {
+                HStack(spacing: 10) {
+                    monthButton.frame(maxWidth: .infinity)
+                    todayButton.frame(maxWidth: .infinity)
+                }
+            }
         }
+    }
+
+    /// Vue mensuelle, conservée depuis la vue Planning iPhone.
+    private var monthButton: some View {
+        Button {
+            showMonthlyCalendar = true
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "calendar")
+                Text(L("calendar.month_button"))
+            }
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundColor(PadTheme.accent)
+            .frame(maxWidth: isCompact ? .infinity : nil)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
+            .background(Capsule().fill(PadTheme.accentSoft))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var todayButton: some View {
+        Button(action: goToToday) {
+            Text(L("date.today"))
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundColor(.primary)
+                .frame(maxWidth: isCompact ? .infinity : nil)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 9)
+                .background(
+                    Capsule()
+                        .fill(PadTheme.card)
+                        .overlay(Capsule().stroke(PadTheme.hairline, lineWidth: 1))
+                )
+        }
+        .buttonStyle(.plain)
     }
 
     private func circleButton(_ icon: String, action: @escaping () -> Void) -> some View {
@@ -184,7 +217,7 @@ struct PadPlanningView: View {
     // MARK: - Sessions du jour
 
     private var daySessionsSection: some View {
-        VStack(spacing: PadTheme.gutter) {
+        VStack(spacing: PadTheme.gutter(isCompact)) {
             if sessionsOfSelectedDay.isEmpty {
                 PadCard(padding: 32) {
                     VStack(spacing: 10) {
@@ -257,6 +290,9 @@ struct PadWeekStrip: View {
     @Binding var selectedDay: Date
     let hasSessions: (Date) -> Bool
 
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
     private let calendar = Calendar.current
 
     var body: some View {
@@ -265,7 +301,8 @@ struct PadWeekStrip: View {
                 ForEach(Array(days.enumerated()), id: \.offset) { index, day in
                     dayCell(day)
 
-                    if index < days.count - 1 {
+                    // Les séparateurs sautent sur iPhone : 7 colonnes y sont déjà serrées.
+                    if index < days.count - 1 && !isCompact {
                         Rectangle()
                             .fill(PadTheme.hairline)
                             .frame(width: 1, height: 44)
@@ -286,11 +323,12 @@ struct PadWeekStrip: View {
         } label: {
             VStack(spacing: 4) {
                 Text(weekdayLabel(day))
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.system(size: isCompact ? 10 : 12, weight: .medium))
                     .foregroundColor(.secondary)
+                    .lineLimit(1)
 
                 Text(dayNumber(day))
-                    .font(.system(size: 19, weight: .bold, design: .rounded))
+                    .font(.system(size: isCompact ? 16 : 19, weight: .bold, design: .rounded))
                     .foregroundColor(isToday ? PadTheme.accent : .primary)
 
                 Circle()
@@ -298,7 +336,7 @@ struct PadWeekStrip: View {
                     .frame(width: 5, height: 5)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
+            .padding(.vertical, isCompact ? 10 : 14)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(isSelected ? PadTheme.accentSoft : .clear)
@@ -306,7 +344,7 @@ struct PadWeekStrip: View {
                         RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .stroke(isSelected ? PadTheme.accent.opacity(0.5) : .clear, lineWidth: 1)
                     )
-                    .padding(4)
+                    .padding(isCompact ? 2 : 4)
             )
             .contentShape(Rectangle())
         }
@@ -316,7 +354,8 @@ struct PadWeekStrip: View {
     private func weekdayLabel(_ day: Date) -> String {
         let formatter = DateFormatter()
         formatter.locale = Locale.current
-        formatter.dateFormat = "EEE"
+        // Une seule lettre sur iPhone, sinon les 7 colonnes ne tiennent pas.
+        formatter.dateFormat = isCompact ? "EEEEE" : "EEE"
         return formatter.string(from: day).capitalized
     }
 
@@ -336,6 +375,9 @@ struct PadPlanningRow: View {
     let onOpen: () -> Void
 
     @EnvironmentObject var revisionManager: RevisionManager
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
 
     private var subject: Subject? {
         revisionManager.subject(for: session)
@@ -363,39 +405,52 @@ struct PadPlanningRow: View {
 
     var body: some View {
         PadCard {
-            HStack(spacing: 18) {
-                VStack(spacing: 2) {
-                    Text(timeRange.start)
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(.primary)
+            HStack(spacing: isCompact ? 12 : 18) {
+                // Sur iPad l'horaire occupe sa propre colonne à gauche ; sur iPhone
+                // il repasse au-dessus du nom, faute de largeur.
+                if !isCompact {
+                    VStack(spacing: 2) {
+                        Text(timeRange.start)
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundColor(.primary)
 
-                    Text("–")
-                        .font(.system(size: 12))
-                        .foregroundColor(.secondary)
+                        Text("–")
+                            .font(.system(size: 12))
+                            .foregroundColor(.secondary)
 
-                    Text(timeRange.end)
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundColor(.primary)
+                        Text(timeRange.end)
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundColor(.primary)
+                    }
+                    .frame(width: 58)
                 }
-                .frame(width: 58)
 
                 Image(systemName: SubjectStyle.icon(for: subject?.category ?? ""))
-                    .font(.system(size: 22, weight: .medium))
+                    .font(.system(size: isCompact ? 18 : 22, weight: .medium))
                     .foregroundColor(accent)
-                    .frame(width: 52, height: 52)
+                    .frame(width: isCompact ? 44 : 52, height: isCompact ? 44 : 52)
                     .background(
                         RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .fill(accent.opacity(0.12))
                     )
 
                 VStack(alignment: .leading, spacing: 5) {
+                    if isCompact {
+                        Text("\(timeRange.start) – \(timeRange.end)")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(.secondary)
+                    }
+
                     Text(subject?.name ?? L("common.unknown_subject"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(.primary)
+                        .lineLimit(1)
 
-                    Text(CategoryManager.displayName(for: subject?.category ?? ""))
-                        .font(.system(size: 14))
-                        .foregroundColor(.secondary)
+                    if !isCompact {
+                        Text(CategoryManager.displayName(for: subject?.category ?? ""))
+                            .font(.system(size: 14))
+                            .foregroundColor(.secondary)
+                    }
 
                     // Le badge porte l'étape de la méthode des J, l'info utile ici.
                     Text("J+\(session.jDay)")
@@ -409,18 +464,24 @@ struct PadPlanningRow: View {
                 Spacer(minLength: 0)
 
                 if session.completed {
-                    HStack(spacing: 6) {
+                    if isCompact {
                         Image(systemName: "checkmark.circle.fill")
-                        Text(L("pad.planning.done"))
+                            .font(.system(size: 22))
+                            .foregroundColor(ModernDesign.Colors.success)
+                    } else {
+                        HStack(spacing: 6) {
+                            Image(systemName: "checkmark.circle.fill")
+                            Text(L("pad.planning.done"))
+                        }
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(ModernDesign.Colors.success)
                     }
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(ModernDesign.Colors.success)
                 } else {
                     Button(action: onStart) {
                         Text(L("pad.planning.start"))
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(accent)
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal, isCompact ? 14 : 20)
                             .padding(.vertical, 10)
                             .background(
                                 RoundedRectangle(cornerRadius: 10, style: .continuous)

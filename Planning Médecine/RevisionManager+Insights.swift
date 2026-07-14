@@ -81,11 +81,45 @@ extension RevisionManager {
         return Double(progress.done) / Double(progress.total)
     }
 
-    /// Progression moyenne sur l'ensemble des cours, entre 0 et 1.
-    var averageProgressRatio: Double {
-        guard !subjects.isEmpty else { return 0 }
-        let total = subjects.reduce(0.0) { $0 + progressRatio(for: $1) }
-        return total / Double(subjects.count)
+    // MARK: - Progression de la semaine (accueil)
+
+    /// Révisions planifiées sur la semaine en cours, du lundi au dimanche.
+    var weekSessions: [RevisionSession] {
+        var calendar = Calendar.current
+        calendar.firstWeekday = 2 // Lundi
+
+        let today = calendar.startOfDay(for: Date())
+        guard let week = calendar.dateInterval(of: .weekOfYear, for: today) else { return [] }
+
+        return sessions.filter { week.contains($0.scheduledDate) }
+    }
+
+    /// Révisions faites / à faire cette semaine.
+    var weekProgress: (done: Int, total: Int) {
+        let week = weekSessions
+        return (week.filter { $0.completed }.count, week.count)
+    }
+
+    /// Avancement de la semaine, entre 0 et 1.
+    /// `nil` quand aucune révision n'était prévue : afficher 0 % laisserait croire
+    /// à un échec alors qu'il n'y avait rien à faire.
+    var weekProgressRatio: Double? {
+        let progress = weekProgress
+        guard progress.total > 0 else { return nil }
+        return Double(progress.done) / Double(progress.total)
+    }
+
+    // MARK: - Assiduité globale (statistiques)
+
+    /// Révisions validées rapportées à celles déjà échues, tous cours confondus.
+    /// On ignore volontairement les révisions à venir : sinon un cours créé hier
+    /// plafonnerait à 20 % (J1 sur J1/J7/J30/J90/J365) alors qu'il est à jour.
+    var upToDateRatio: Double? {
+        let today = Calendar.current.startOfDay(for: Date())
+        let due = sessions.filter { Calendar.current.startOfDay(for: $0.scheduledDate) <= today }
+
+        guard !due.isEmpty else { return nil }
+        return Double(due.filter { $0.completed }.count) / Double(due.count)
     }
 
     // MARK: - Progression hebdomadaire (graphique)

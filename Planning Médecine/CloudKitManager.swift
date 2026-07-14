@@ -644,6 +644,7 @@ extension RevisionManager {
 struct CloudKitSettingsView: View {
     @EnvironmentObject var revisionManager: RevisionManager
     @StateObject private var cloudManager = CloudKitManager.shared
+    @Environment(\.dismiss) private var dismiss
     
     private var isSyncing: Bool {
         if case .syncing = cloudManager.syncStatus {
@@ -776,7 +777,14 @@ struct CloudKitSettingsView: View {
                     .padding(.horizontal, ModernDesign.Spacing.lg)
                 }
             }
-            .navigationBarHidden(true)
+            .navigationTitle(L("settings.icloud"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alert.close")) { dismiss() }
+                        .fontWeight(.semibold)
+                }
+            }
         }
         .onAppear {
             cloudManager.checkiCloudAccountStatus()

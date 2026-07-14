@@ -87,7 +87,6 @@
 "subject.danger_zone" = "Опасная зона";
 "subject.delete" = "Удалить этот курс";
 "subject.create" = "Создать курс";
-"subject.save" = "Сохранить изменения";
 
 /* Difficulty Levels */
 "difficulty.very_easy" = "Очень легко";
@@ -110,7 +109,6 @@
 "completion.duration.placeholder" = "Введите длительность в минутах";
 "completion.confidence" = "Уровень уверенности";
 "completion.notes" = "Личные заметки";
-"completion.complete" = "Завершить повторение";
 
 /* Categories Manager */
 "categories.title" = "Управление предметами";
@@ -139,7 +137,6 @@
 "jmethod.add_interval" = "Добавить";
 "jmethod.days_placeholder" = "Дни";
 "jmethod.remove" = "Удалить";
-"jmethod.save" = "Сохранить";
 "jmethod.configuration" = "Конфигурация";
 "jmethod.saved_success" = "Конфигурация сохранена!";
 "jmethod.error.invalid_number" = "Пожалуйста, введите правильное число (больше 0)";
@@ -527,7 +524,6 @@
 "pad.today.no_reminders" = "На сегодня напоминаний нет.";
 "pad.today.continue_title" = "Продолжайте обучение";
 "pad.today.streak_days" = "дней подряд";
-"pad.today.average_progress" = "Средний прогресс";
 "pad.today.see_planning" = "Открыть планирование";
 "pad.today.add_subject" = "Добавить предмет";
 "pad.today.revisions_count" = "%d/%d повторений";
@@ -567,3 +563,6 @@
 /* MARK: - Paramètres iPad */
 "pad.settings.appearance" = "Оформление";
 "pad.settings.general" = "Основные";
+
+"pad.today.this_week" = "на этой неделе";
+"pad.stats.up_to_date" = "Повторения без долгов";

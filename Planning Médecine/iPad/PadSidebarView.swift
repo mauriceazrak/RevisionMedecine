@@ -37,12 +37,17 @@ struct PadSidebarView: View {
         }
         .padding(.top, 24)
         .frame(width: PadTheme.sidebarWidth)
-        .background(.ultraThinMaterial)
+        // Fond opaque + ombre, et non un matériau translucide : sur le fond clair
+        // de l'app, le rail se confondait avec la page et devenait invisible.
+        .background(Color(.systemBackground))
         .overlay(alignment: .trailing) {
             Rectangle()
-                .fill(PadTheme.hairline)
+                .fill(Color.primary.opacity(0.12))
                 .frame(width: 1)
         }
+        .shadow(color: .black.opacity(0.08), radius: 8, x: 2, y: 0)
+        .ignoresSafeArea(edges: .bottom)
+        .zIndex(1)
     }
 }
 

@@ -27,6 +27,11 @@ struct PadRootView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // La largeur restante, une fois le rail déduit, pilote le nombre
+                // de colonnes des grilles. Mesurée en arrière-plan pour ne pas
+                // contraindre la mise en page pendant les rotations.
+                .padMeasuredWidth()
+                .padSwipeNavigation(selectedTab: $selectedTab)
 
                 // Bannière AdMob conservée, comme sur iPhone.
                 ConditionalBannerView()

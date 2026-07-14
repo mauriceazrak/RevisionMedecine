@@ -12,6 +12,9 @@ import SwiftUI
 
 struct PadSubjectsView: View {
     @EnvironmentObject var revisionManager: RevisionManager
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
 
     @State private var searchText = ""
     @State private var selectedCategory: String?   // nil = toutes les matières
@@ -47,7 +50,7 @@ struct PadSubjectsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing) {
+            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing(isCompact)) {
                 header
 
                 searchAndFilters
@@ -61,10 +64,7 @@ struct PadSubjectsView: View {
                     illustration: "lightbulb.fill"
                 )
             }
-            .frame(maxWidth: PadTheme.contentMaxWidth, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .center)
-            .padding(.horizontal, PadTheme.pageMargin)
-            .padding(.vertical, PadTheme.pageMargin)
+            .padPage(compact: isCompact)
         }
         .sheet(isPresented: $showingAddSubject) {
             ModernAddSubjectView()
@@ -82,24 +82,32 @@ struct PadSubjectsView: View {
     // MARK: - En-tête
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 10) {
-                    Text(L("subjects.title"))
-                        .font(.system(size: 34, weight: .bold, design: .rounded))
-                        .foregroundColor(.primary)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 10) {
+                        Text(L("subjects.title"))
+                            .font(.system(size: isCompact ? 30 : 34, weight: .bold, design: .rounded))
+                            .foregroundColor(.primary)
 
-                    HelpButton(tip: .todayOverview, size: 22)
+                        HelpButton(tip: .todayOverview, size: 22)
+                    }
+
+                    Text(L("subjects.subtitle"))
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundColor(.secondary)
                 }
 
-                Text(L("subjects.subtitle"))
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(.secondary)
+                Spacer()
+
+                if !isCompact {
+                    inProgressCard
+                }
             }
 
-            Spacer()
-
-            inProgressCard
+            if isCompact {
+                inProgressCard
+            }
         }
     }
 
@@ -129,13 +137,15 @@ struct PadSubjectsView: View {
                             .foregroundColor(.secondary)
                     }
 
+                    if isCompact { Spacer(minLength: 8) }
+
                     Image(systemName: "chevron.right")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(.secondary)
                         .padding(.leading, 8)
                 }
             }
-            .fixedSize()
+            .fixedSize(horizontal: !isCompact, vertical: false)
         }
         .buttonStyle(.plain)
     }
@@ -144,72 +154,20 @@ struct PadSubjectsView: View {
 
     private var searchAndFilters: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 12) {
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass")
-                        .font(.system(size: 14))
-                        .foregroundColor(.secondary)
-
-                    TextField(L("subjects.search.placeholder"), text: $searchText)
-                        .textFieldStyle(.plain)
-                        .font(.system(size: 15))
-
-                    if !searchText.isEmpty {
-                        Button {
-                            searchText = ""
-                        } label: {
-                            Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 14))
-                                .foregroundColor(.secondary)
-                        }
-                        .buttonStyle(.plain)
-                    }
+            // Sur iPhone : recherche sur une ligne, les deux boutons en dessous.
+            if isCompact {
+                searchField
+                HStack(spacing: 10) {
+                    categoriesButton.frame(maxWidth: .infinity)
+                    addButton.frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .background(
-                    Capsule()
-                        .fill(PadTheme.card)
-                        .overlay(Capsule().stroke(PadTheme.hairline, lineWidth: 1))
-                )
-                .frame(maxWidth: 340)
-
-                Spacer()
-
-                // Gestion des matières, conservée depuis la vue iPhone.
-                Button {
-                    showingCategoriesManager = true
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "folder.fill")
-                        Text(L("subjects.categories_button"))
-                    }
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 9)
-                    .background(
-                        Capsule()
-                            .fill(PadTheme.card)
-                            .overlay(Capsule().stroke(PadTheme.hairline, lineWidth: 1))
-                    )
+            } else {
+                HStack(spacing: 12) {
+                    searchField.frame(maxWidth: 340)
+                    Spacer()
+                    categoriesButton
+                    addButton
                 }
-                .buttonStyle(.plain)
-
-                Button {
-                    showingAddSubject = true
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "plus")
-                        Text(L("subjects.add_button"))
-                    }
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 9)
-                    .background(Capsule().fill(PadTheme.accent))
-                }
-                .buttonStyle(.plain)
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -223,6 +181,77 @@ struct PadSubjectsView: View {
                 .padding(.vertical, 2)
             }
         }
+    }
+
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 14))
+                .foregroundColor(.secondary)
+
+            TextField(L("subjects.search.placeholder"), text: $searchText)
+                .textFieldStyle(.plain)
+                .font(.system(size: 15))
+
+            if !searchText.isEmpty {
+                Button {
+                    searchText = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 14))
+                        .foregroundColor(.secondary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(
+            Capsule()
+                .fill(PadTheme.card)
+                .overlay(Capsule().stroke(PadTheme.hairline, lineWidth: 1))
+        )
+    }
+
+    /// Gestion des matières, conservée depuis la vue iPhone.
+    private var categoriesButton: some View {
+        Button {
+            showingCategoriesManager = true
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "folder.fill")
+                Text(L("subjects.categories_button"))
+            }
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundColor(.secondary)
+            .frame(maxWidth: isCompact ? .infinity : nil)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
+            .background(
+                Capsule()
+                    .fill(PadTheme.card)
+                    .overlay(Capsule().stroke(PadTheme.hairline, lineWidth: 1))
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var addButton: some View {
+        Button {
+            showingAddSubject = true
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "plus")
+                Text(L("subjects.add_button"))
+            }
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundColor(.white)
+            .frame(maxWidth: isCompact ? .infinity : nil)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 9)
+            .background(Capsule().fill(PadTheme.accent))
+        }
+        .buttonStyle(.plain)
     }
 
     private func filterChip(title: String, key: String?) -> some View {
@@ -252,7 +281,7 @@ struct PadSubjectsView: View {
     // MARK: - Liste des cours
 
     private var subjectsList: some View {
-        VStack(spacing: PadTheme.gutter) {
+        VStack(spacing: PadTheme.gutter(isCompact)) {
             if filteredSubjects.isEmpty {
                 PadCard(padding: 32) {
                     VStack(spacing: 10) {
@@ -287,8 +316,11 @@ struct PadSubjectRow: View {
     let onContinue: () -> Void
 
     @EnvironmentObject var revisionManager: RevisionManager
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var showingEdit = false
     @State private var showingHistory = false
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
 
     private var accent: Color {
         SubjectStyle.color(for: subject.category)
@@ -299,56 +331,48 @@ struct PadSubjectRow: View {
         let ratio = revisionManager.progressRatio(for: subject)
 
         PadCard {
-            HStack(spacing: 18) {
-                Image(systemName: SubjectStyle.icon(for: subject.category))
-                    .font(.system(size: 22, weight: .medium))
-                    .foregroundColor(accent)
-                    .frame(width: 56, height: 56)
-                    .background(Circle().fill(accent.opacity(0.12)))
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(subject.name)
-                        .font(.system(size: 17, weight: .semibold))
-                        .strikethrough(subject.isCompleted)
-                        .foregroundColor(subject.isCompleted ? .secondary : .primary)
-
-                    Text(CategoryManager.displayName(for: subject.category))
-                        .font(.system(size: 14))
-                        .foregroundColor(.secondary)
-
-                    HStack(spacing: 12) {
-                        PadProgressBar(ratio: ratio, color: accent)
-                            .frame(maxWidth: 280)
-
-                        Text("\(Int((ratio * 100).rounded()))%")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundColor(accent)
-                    }
-                }
-
-                Spacer(minLength: 0)
-
-                VStack(spacing: 6) {
-                    Button(action: onContinue) {
-                        Text(L("pad.subjects.continue"))
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundColor(.white)
-                            .frame(width: 110)
-                            .padding(.vertical, 9)
-                            .background(
-                                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                    .fill(accent)
-                            )
-                    }
-                    .buttonStyle(.plain)
-
-                    // Étape atteinte dans la méthode des J, à la place du « Chapitre X ».
-                    Text(String(format: L("pad.today.revisions_count"), progress.done, progress.total))
-                        .font(.system(size: 12, weight: .medium))
+            VStack(spacing: 14) {
+                HStack(spacing: isCompact ? 14 : 18) {
+                    Image(systemName: SubjectStyle.icon(for: subject.category))
+                        .font(.system(size: isCompact ? 18 : 22, weight: .medium))
                         .foregroundColor(accent)
+                        .frame(width: isCompact ? 46 : 56, height: isCompact ? 46 : 56)
+                        .background(Circle().fill(accent.opacity(0.12)))
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(subject.name)
+                            .font(.system(size: isCompact ? 16 : 17, weight: .semibold))
+                            .strikethrough(subject.isCompleted)
+                            .foregroundColor(subject.isCompleted ? .secondary : .primary)
+                            .lineLimit(1)
+
+                        Text(CategoryManager.displayName(for: subject.category))
+                            .font(.system(size: 14))
+                            .foregroundColor(.secondary)
+
+                        HStack(spacing: 12) {
+                            PadProgressBar(ratio: ratio, color: accent)
+                                .frame(maxWidth: isCompact ? .infinity : 280)
+
+                            Text("\(Int((ratio * 100).rounded()))%")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundColor(accent)
+                        }
+                    }
+
+                    Spacer(minLength: 0)
+
+                    // Sur iPad le bouton tient à droite ; sur iPhone il passe en dessous.
+                    if !isCompact {
+                        continueButton(progress: progress)
+                    }
+
+                    menu
                 }
 
-                menu
+                if isCompact {
+                    continueButton(progress: progress)
+                }
             }
         }
         .opacity(subject.isCompleted ? 0.7 : 1.0)
@@ -359,6 +383,30 @@ struct PadSubjectRow: View {
         .sheet(isPresented: $showingHistory) {
             SubjectHistoryView(subject: subject)
                 .environmentObject(revisionManager)
+        }
+    }
+
+    /// Bouton « Continuer » et étape atteinte dans la méthode des J
+    /// (à la place du « Chapitre X » de la maquette).
+    private func continueButton(progress: (done: Int, total: Int)) -> some View {
+        VStack(spacing: 6) {
+            Button(action: onContinue) {
+                Text(L("pad.subjects.continue"))
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(.white)
+                    .frame(maxWidth: isCompact ? .infinity : nil)
+                    .frame(width: isCompact ? nil : 110)
+                    .padding(.vertical, 9)
+                    .background(
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
+                            .fill(accent)
+                    )
+            }
+            .buttonStyle(.plain)
+
+            Text(String(format: L("pad.today.revisions_count"), progress.done, progress.total))
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(accent)
         }
     }
 

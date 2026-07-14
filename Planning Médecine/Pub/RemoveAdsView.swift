@@ -141,11 +141,6 @@ struct RemoveAdsView: View {
                             .background(.quaternary, in: RoundedRectangle(cornerRadius: ModernDesign.CornerRadius.md))
                         }
                         .disabled(purchaseManager.isLoading)
-                        
-                        Button(L("alert.close")) {
-                            presentationMode.wrappedValue.dismiss()
-                        }
-                        .foregroundColor(.secondary)
                     }
                     .padding(.horizontal, ModernDesign.Spacing.lg)
                     
@@ -158,7 +153,16 @@ struct RemoveAdsView: View {
                 }
                 .padding(.bottom, ModernDesign.Spacing.xl)
             }
-            .navigationBarHidden(true)
+            .navigationTitle(L("settings.remove_ads"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alert.close")) {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                    .fontWeight(.semibold)
+                }
+            }
         }
         .alert(L("removeads.error.title"), isPresented: $showError) {
             Button(L("alert.ok"), role: .cancel) { }

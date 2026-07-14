@@ -87,7 +87,6 @@
 "subject.danger_zone" = "Danger Zone";
 "subject.delete" = "Delete this course";
 "subject.create" = "Create course";
-"subject.save" = "Save changes";
 
 /* Difficulty Levels */
 "difficulty.very_easy" = "Very Easy";
@@ -110,7 +109,6 @@
 "completion.duration.placeholder" = "Enter duration in minutes";
 "completion.confidence" = "Confidence Level";
 "completion.notes" = "Personal Notes";
-"completion.complete" = "Complete revision";
 
 /* Categories Manager */
 "categories.title" = "Subject Management";
@@ -139,7 +137,6 @@
 "jmethod.add_interval" = "Add";
 "jmethod.days_placeholder" = "Days";
 "jmethod.remove" = "Remove";
-"jmethod.save" = "Save";
 "jmethod.configuration" = "Configuration";
 "jmethod.saved_success" = "Configuration saved!";
 "jmethod.error.invalid_number" = "Please enter a valid number (greater than 0)";
@@ -566,7 +563,6 @@
 "pad.today.no_reminders" = "No reminders for today.";
 "pad.today.continue_title" = "Continue learning";
 "pad.today.streak_days" = "day streak";
-"pad.today.average_progress" = "Average progress";
 "pad.today.see_planning" = "See full planning";
 "pad.today.add_subject" = "Add a subject";
 "pad.today.revisions_count" = "%d/%d revisions";
@@ -606,3 +602,6 @@
 /* MARK: - Paramètres iPad */
 "pad.settings.appearance" = "Appearance";
 "pad.settings.general" = "General";
+
+"pad.today.this_week" = "this week";
+"pad.stats.up_to_date" = "Revisions up to date";

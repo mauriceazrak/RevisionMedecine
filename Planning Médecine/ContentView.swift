@@ -705,20 +705,25 @@ struct ContentView: View {
         }
     }
 
-    // Mise en page iPhone d'origine, inchangée.
+    // Mise en page iPhone : mêmes vues que l'iPad, resserrées sur une colonne,
+    // avec la barre d'onglets du bas au lieu du rail latéral.
     private var phoneContent: some View {
         VStack(spacing: 0) {
             Group {
                 switch selectedTab {
-                case 0: ModernTodayView()
-                case 1: ModernPlanningView()
-                case 2: ModernSubjectsView()
-                case 3: ModernStatsView()
-                case 4: ModernSettingsView()
-                default: ModernTodayView()
+                case 0: PadTodayView(selectedTab: $selectedTab)
+                case 1: PadPlanningView()
+                case 2: PadSubjectsView()
+                case 3: PadStatsView()
+                case 4: PadSettingsView()
+                default: PadTodayView(selectedTab: $selectedTab)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Mesure en arrière-plan : ne contraint pas la mise en page, donc ne
+            // peut pas la figer sur la largeur de l'orientation précédente.
+            .padMeasuredWidth()
+            .padSwipeNavigation(selectedTab: $selectedTab)
 
             // AdMob
             ConditionalBannerView()
@@ -937,14 +942,19 @@ struct BackgroundSettingsView: View {
                     }
                     .padding(.horizontal, ModernDesign.Spacing.lg)
                     
-                    GradientButton(L("alert.close"), icon: "xmark.circle.fill") {
+                }
+                .padding(.bottom, ModernDesign.Spacing.lg)
+            }
+            .navigationTitle(L("settings.background"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alert.close")) {
                         presentationMode.wrappedValue.dismiss()
                     }
-                    .padding(.horizontal, ModernDesign.Spacing.lg)
-                    .padding(.top, ModernDesign.Spacing.lg)
+                    .fontWeight(.semibold)
                 }
             }
-            .navigationBarHidden(true)
         }
         .alert(L("reward.ad_not_ready.title"), isPresented: $showAdNotReadyAlert) {
             Button(L("alert.ok"), role: .cancel) {}
@@ -1360,28 +1370,39 @@ struct ModernCompletionView: View {
                             }
                         }
                         
-                        VStack(spacing: ModernDesign.Spacing.sm) {
-                            GradientButton(L("completion.complete"), icon: "checkmark") {
-                                revisionManager.completeSession(
-                                    session,
-                                    duration: Int(duration) ?? 0,
-                                    confidence: confidence,
-                                    notes: notes
-                                )
-                                presentationMode.wrappedValue.dismiss()
-                            }
-                            
-                            Button(L("alert.cancel")) {
-                                presentationMode.wrappedValue.dismiss()
-                            }
-                            .foregroundColor(.secondary)
-                        }
                     }
                     .padding(.horizontal, ModernDesign.Spacing.lg)
+                    .padding(.bottom, ModernDesign.Spacing.lg)
                 }
             }
-            .navigationBarHidden(true)
+            // Le clavier numérique n'a pas de touche de retour : sans ça, il recouvre
+            // le bas de la vue et l'enregistrement devient inatteignable.
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(L("completion.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("alert.cancel")) {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                }
+                // Épinglé en haut : toujours visible, sans avoir à faire défiler.
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("common.done")) { save() }
+                        .fontWeight(.semibold)
+                }
+            }
         }
+    }
+
+    private func save() {
+        revisionManager.completeSession(
+            session,
+            duration: Int(duration) ?? 0,
+            confidence: confidence,
+            notes: notes
+        )
+        presentationMode.wrappedValue.dismiss()
     }
     
     private var confidenceText: String {
@@ -2495,33 +2516,47 @@ struct ModernAddSubjectView: View {
                             }
                         }
                         
-                        VStack(spacing: ModernDesign.Spacing.sm) {
-                            GradientButton(L("subject.create"), icon: "plus.circle.fill") {
-                                let subject = Subject(
-                                    name: name,
-                                    category: selectedCategory.isEmpty ? CategoryManager.otherCategoryKey : selectedCategory,
-                                    difficulty: difficulty,
-                                    estimatedDuration: Int(duration) ?? 60,
-                                    createdDate: Date(),
-                                    firstRevisionDate: firstRevisionDate,
-                                    isCompleted: false
-                                )
-                                revisionManager.addSubject(subject)
-                                presentationMode.wrappedValue.dismiss()
-                            }
-                            
-                            Button(L("alert.cancel")) {
-                                presentationMode.wrappedValue.dismiss()
-                            }
-                            .foregroundColor(.secondary)
-                        }
-                        .disabled(name.isEmpty || selectedCategory.isEmpty)
                     }
                     .padding(.horizontal, ModernDesign.Spacing.lg)
+                    .padding(.bottom, ModernDesign.Spacing.lg)
                 }
             }
-            .navigationBarHidden(true)
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(L("subject.create"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("alert.cancel")) {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("common.save")) { save() }
+                        .fontWeight(.semibold)
+                        .disabled(!canSave)
+                }
+            }
         }
+    }
+
+    private var canSave: Bool {
+        !name.isEmpty && !selectedCategory.isEmpty
+    }
+
+    private func save() {
+        guard canSave else { return }
+
+        let subject = Subject(
+            name: name,
+            category: selectedCategory.isEmpty ? CategoryManager.otherCategoryKey : selectedCategory,
+            difficulty: difficulty,
+            estimatedDuration: Int(duration) ?? 60,
+            createdDate: Date(),
+            firstRevisionDate: firstRevisionDate,
+            isCompleted: false
+        )
+        revisionManager.addSubject(subject)
+        presentationMode.wrappedValue.dismiss()
     }
     
     private var difficultyText: String {
@@ -2731,35 +2766,26 @@ struct ModernEditSubjectView: View {
                             }
                         }
                         
-                        VStack(spacing: ModernDesign.Spacing.sm) {
-                            GradientButton(L("subject.save"), icon: "checkmark.circle.fill") {
-                                let updatedSubject = Subject(
-                                    id: subject.id,
-                                    name: name,
-                                    category: selectedCategory,
-                                    difficulty: difficulty,
-                                    estimatedDuration: Int(duration) ?? subject.estimatedDuration,
-                                    createdDate: subject.createdDate,
-                                    firstRevisionDate: firstRevisionDate,
-                                    isCompleted: isCompleted,
-                                    completionDate: isCompleted ? (subject.completionDate ?? Date()) : nil
-                                )
-                                
-                                revisionManager.updateSubject(updatedSubject)
-                                presentationMode.wrappedValue.dismiss()
-                            }
-                            
-                            Button(L("alert.cancel")) {
-                                presentationMode.wrappedValue.dismiss()
-                            }
-                            .foregroundColor(.secondary)
-                        }
-                        .disabled(name.isEmpty || selectedCategory.isEmpty)
                     }
                     .padding(.horizontal, ModernDesign.Spacing.lg)
+                    .padding(.bottom, ModernDesign.Spacing.lg)
                 }
             }
-            .navigationBarHidden(true)
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(L("common.edit"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("alert.cancel")) {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("common.save")) { save() }
+                        .fontWeight(.semibold)
+                        .disabled(!canSave)
+                }
+            }
         }
         .onAppear {
             LanguageManager.shared.debugAvailableBundles()
@@ -2783,6 +2809,29 @@ struct ModernEditSubjectView: View {
         }
     }
     
+    private var canSave: Bool {
+        !name.isEmpty && !selectedCategory.isEmpty
+    }
+
+    private func save() {
+        guard canSave else { return }
+
+        let updatedSubject = Subject(
+            id: subject.id,
+            name: name,
+            category: selectedCategory,
+            difficulty: difficulty,
+            estimatedDuration: Int(duration) ?? subject.estimatedDuration,
+            createdDate: subject.createdDate,
+            firstRevisionDate: firstRevisionDate,
+            isCompleted: isCompleted,
+            completionDate: isCompleted ? (subject.completionDate ?? Date()) : nil
+        )
+
+        revisionManager.updateSubject(updatedSubject)
+        presentationMode.wrappedValue.dismiss()
+    }
+
     private var difficultyText: String {
         switch difficulty {
         case 1: return L("difficulty.very_easy")
@@ -2955,14 +3004,22 @@ struct ModernCategoriesManagerView: View {
                             }
                         }
                         
-                        GradientButton(L("alert.close"), icon: "xmark.circle.fill") {
-                            presentationMode.wrappedValue.dismiss()
-                        }
                     }
                     .padding(.horizontal, ModernDesign.Spacing.lg)
+                    .padding(.bottom, ModernDesign.Spacing.lg)
                 }
             }
-            .navigationBarHidden(true)
+            .scrollDismissesKeyboard(.interactively)
+            .navigationTitle(L("categories.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alert.close")) {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                    .fontWeight(.semibold)
+                }
+            }
         }
     }
 }
@@ -2976,6 +3033,7 @@ struct ModernJMethodConfigView: View {
     @State private var alertMessage = ""
     
     var body: some View {
+        NavigationStack {
         VStack(spacing: 20) {
             Text(L("jmethod.title"))
                 .font(.title)
@@ -3064,25 +3122,21 @@ struct ModernJMethodConfigView: View {
             .padding(.horizontal)
             
             Spacer()
-            
-            VStack(spacing: 10) {
-                Button(L("jmethod.save")) {
-                    saveIntervals()
-                }
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.blue)
-                .foregroundColor(.white)
-                .cornerRadius(10)
-                .disabled(intervals.isEmpty)
-                
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
                 Button(L("alert.cancel")) {
                     presentationMode.wrappedValue.dismiss()
                 }
-                .foregroundColor(.secondary)
             }
-            .padding(.horizontal)
-            .padding(.bottom)
+            ToolbarItem(placement: .confirmationAction) {
+                Button(L("common.save")) { saveIntervals() }
+                    .fontWeight(.semibold)
+                    .disabled(intervals.isEmpty)
+            }
+        }
         }
         .onAppear {
             intervals = revisionManager.jMethodIntervals

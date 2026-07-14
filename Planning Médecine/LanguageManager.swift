@@ -234,17 +234,19 @@ struct ThemeSelectorView: View {
                         }
                     }
                     .padding(.horizontal, ModernDesign.Spacing.lg)
-                    
-                    // Bouton fermer
-                    GradientButton(L("alert.close"), icon: "xmark.circle.fill") {
-                        presentationMode.wrappedValue.dismiss()
-                    }
-                    .padding(.horizontal, ModernDesign.Spacing.lg)
-                    .padding(.top, ModernDesign.Spacing.lg)
                 }
                 .padding(.bottom, ModernDesign.Spacing.xl)
             }
-            .navigationBarHidden(true)
+            .navigationTitle(L("theme.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alert.close")) {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                    .fontWeight(.semibold)
+                }
+            }
         }
     }
 }

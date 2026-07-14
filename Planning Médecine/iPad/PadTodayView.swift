@@ -12,37 +12,74 @@ import SwiftUI
 struct PadTodayView: View {
     @Binding var selectedTab: Int
     @EnvironmentObject var revisionManager: RevisionManager
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.padAvailableWidth) private var availableWidth
 
     @State private var showTimer = false
     @State private var timerSubject: Subject?
     @State private var completionSession: RevisionSession?
     @State private var showingAddSubject = false
 
+    private var isCompact: Bool { horizontalSizeClass == .compact }
+
+    /// Largeur réellement offerte au contenu, marges déduites.
+    private var contentWidth: CGFloat {
+        let usable = availableWidth - 2 * PadTheme.pageMargin(isCompact)
+        return isCompact ? usable : min(usable, PadTheme.contentMaxWidth)
+    }
+
+    /// En portrait sur iPad, les deux cartes côte à côte ne tiennent plus.
+    private var stacksPairs: Bool {
+        isCompact || contentWidth < PadTheme.stackingThreshold
+    }
+
     private var todaysSessions: [RevisionSession] {
         revisionManager.getTodaysSessions()
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: PadTheme.sectionSpacing) {
-                header
+        ZStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: PadTheme.sectionSpacing(isCompact)) {
+                    header
 
-                sessionsSection
+                    sessionsSection
 
-                HStack(alignment: .top, spacing: PadTheme.gutter) {
-                    PadProgressCard()
-                        .frame(maxWidth: .infinity)
+                    // Côte à côte si la largeur le permet, empilées sinon
+                    // (iPhone, et iPad en portrait).
+                    if stacksPairs {
+                        VStack(spacing: PadTheme.gutter(isCompact)) {
+                            PadProgressCard()
+                            PadRemindersCard(onSeePlanning: { selectedTab = 1 })
+                        }
+                    } else {
+                        HStack(alignment: .top, spacing: PadTheme.gutter) {
+                            PadProgressCard()
+                                .frame(maxWidth: .infinity)
 
-                    PadRemindersCard(onSeePlanning: { selectedTab = 1 })
-                        .frame(width: 300)
+                            PadRemindersCard(onSeePlanning: { selectedTab = 1 })
+                                .frame(width: 300)
+                        }
+                    }
+
+                    continueLearningSection
                 }
-
-                continueLearningSection
+                .padPage(compact: isCompact)
+                .padding(.bottom, isCompact ? 70 : 0) // place pour le bouton flottant
             }
-            .frame(maxWidth: PadTheme.contentMaxWidth, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .center)
-            .padding(.horizontal, PadTheme.pageMargin)
-            .padding(.vertical, PadTheme.pageMargin)
+
+            // Bouton timer flottant, conservé depuis l'accueil iPhone d'origine.
+            if isCompact {
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        FloatingTimerButton(action: startFreeTimer)
+                            .padding(.trailing, 20)
+                            .padding(.bottom, 20)
+                    }
+                }
+            }
         }
         .sheet(isPresented: $showTimer) {
             RevisionTimerView(subject: timerSubject)
@@ -60,26 +97,36 @@ struct PadTodayView: View {
     // MARK: - En-tête
 
     private var header: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 10) {
-                    Text(L("today.greeting"))
-                        .font(.system(size: 34, weight: .bold, design: .rounded))
-                        .foregroundColor(.primary)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 10) {
+                        Text(L("today.greeting"))
+                            .font(.system(size: isCompact ? 30 : 34, weight: .bold, design: .rounded))
+                            .foregroundColor(.primary)
 
-                    HelpButton(tip: .todayOverview, size: 22)
+                        HelpButton(tip: .todayOverview, size: 22)
+                    }
+
+                    // Clé propre à ces vues : `today.subtitle` vaut « Vos révisions
+                    // du jour » et ferait doublon avec le titre de section juste en dessous.
+                    Text(L("pad.today.greeting_subtitle"))
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundColor(.secondary)
                 }
 
-                // Clé propre à l'iPad : `today.subtitle` vaut « Vos révisions du jour »
-                // et ferait doublon avec le titre de la section juste en dessous.
-                Text(L("pad.today.greeting_subtitle"))
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(.secondary)
+                Spacer()
+
+                // Sur iPhone la carte de série passe sous le titre, faute de largeur.
+                if !isCompact {
+                    PadStreakCard()
+                }
             }
 
-            Spacer()
-
-            PadStreakCard()
+            if isCompact {
+                PadStreakCard()
+                    .frame(maxWidth: .infinity)
+            }
         }
     }
 
@@ -95,8 +142,11 @@ struct PadTodayView: View {
                 PadAllDoneCard(onFreeTimer: startFreeTimer)
             } else {
                 LazyVGrid(
-                    columns: Array(repeating: GridItem(.flexible(), spacing: PadTheme.gutter), count: 3),
-                    spacing: PadTheme.gutter
+                    columns: Array(
+                        repeating: GridItem(.flexible(), spacing: PadTheme.gutter(isCompact)),
+                        count: sessionColumns
+                    ),
+                    spacing: PadTheme.gutter(isCompact)
                 ) {
                     ForEach(todaysSessions) { session in
                         PadSessionCard(
@@ -119,8 +169,11 @@ struct PadTodayView: View {
                 .foregroundColor(.primary)
 
             LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: PadTheme.gutter), count: 4),
-                spacing: PadTheme.gutter
+                columns: Array(
+                    repeating: GridItem(.flexible(), spacing: PadTheme.gutter(isCompact)),
+                    count: tileColumns
+                ),
+                spacing: PadTheme.gutter(isCompact)
             ) {
                 ForEach(activeSubjects) { subject in
                     PadSubjectTile(subject: subject)
@@ -129,6 +182,25 @@ struct PadTodayView: View {
                 PadAddSubjectTile { showingAddSubject = true }
             }
         }
+    }
+
+    /// Une carte de révision a besoin d'environ 250 pt pour afficher son nom en entier.
+    private var sessionColumns: Int {
+        PadTheme.columnCount(
+            width: contentWidth,
+            minimum: 250,
+            gutter: PadTheme.gutter(isCompact),
+            maximum: 3
+        )
+    }
+
+    private var tileColumns: Int {
+        PadTheme.columnCount(
+            width: contentWidth,
+            minimum: 165,
+            gutter: PadTheme.gutter(isCompact),
+            maximum: 4
+        )
     }
 
     /// Cours non terminés, les moins avancés en premier : ce sont ceux à reprendre.
@@ -157,6 +229,9 @@ struct PadTodayView: View {
 
 struct PadStreakCard: View {
     @EnvironmentObject var revisionManager: RevisionManager
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
 
     /// Initiales des jours, localisées, commençant au lundi.
     private var weekdayInitials: [String] {
@@ -184,6 +259,8 @@ struct PadStreakCard: View {
                     }
                 }
 
+                if isCompact { Spacer(minLength: 8) }
+
                 HStack(spacing: 8) {
                     ForEach(Array(weekdayInitials.enumerated()), id: \.offset) { index, initial in
                         VStack(spacing: 6) {
@@ -199,7 +276,9 @@ struct PadStreakCard: View {
                 }
             }
         }
-        .fixedSize()
+        // Sur iPad la carte se dimensionne à son contenu ; sur iPhone elle
+        // occupe toute la largeur disponible.
+        .fixedSize(horizontal: !isCompact, vertical: false)
     }
 
     private func isActive(_ index: Int) -> Bool {
@@ -249,17 +328,20 @@ struct PadSessionCard: View {
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundColor(.primary)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.75)
 
                         Text("\(subject?.estimatedDuration ?? 0) \(L("common.minutes"))")
                             .font(.system(size: 13))
                             .foregroundColor(.secondary)
                     }
 
-                    Spacer(minLength: 0)
+                    Spacer(minLength: 4)
 
                     Text("J+\(session.jDay)")
                         .font(.system(size: 11, weight: .bold))
                         .foregroundColor(accent)
+                        .lineLimit(1)
+                        .fixedSize()
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(Capsule().fill(accent.opacity(0.12)))
@@ -352,9 +434,15 @@ struct PadAllDoneCard: View {
 
 struct PadProgressCard: View {
     @EnvironmentObject var revisionManager: RevisionManager
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    private var isCompact: Bool { horizontalSizeClass == .compact }
 
     private var weekdayInitials: [String] {
-        let symbols = Calendar.current.shortWeekdaySymbols
+        // Initiales seules sur iPhone : « lun. mar. » ne tient pas en largeur.
+        let symbols = isCompact
+            ? Calendar.current.veryShortWeekdaySymbols
+            : Calendar.current.shortWeekdaySymbols
         guard symbols.count == 7 else { return [] }
         return Array(symbols[1...6]) + [symbols[0]]
     }
@@ -362,9 +450,18 @@ struct PadProgressCard: View {
     var body: some View {
         PadCard {
             VStack(alignment: .leading, spacing: 16) {
-                Text(L("pad.today.progress_title"))
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.primary)
+                // Sur iPhone, le pourcentage remonte à côté du titre pour libérer
+                // toute la largeur au graphique.
+                HStack {
+                    Text(L("pad.today.progress_title"))
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(.primary)
+
+                    if isCompact {
+                        Spacer()
+                        averageProgress
+                    }
+                }
 
                 HStack(alignment: .center, spacing: 20) {
                     VStack(spacing: 8) {
@@ -381,19 +478,38 @@ struct PadProgressCard: View {
                         }
                     }
 
-                    VStack(spacing: 2) {
-                        Text("\(Int((revisionManager.averageProgressRatio * 100).rounded()))%")
-                            .font(.system(size: 26, weight: .bold, design: .rounded))
-                            .foregroundColor(PadTheme.accent)
-
-                        Text(L("pad.today.average_progress"))
-                            .font(.system(size: 11))
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
+                    if !isCompact {
+                        averageProgress
+                            .frame(width: 90)
                     }
-                    .frame(width: 90)
                 }
             }
+        }
+    }
+
+    /// Avancement de la semaine : révisions faites sur révisions prévues du lundi
+    /// au dimanche. Même échelle de temps que le graphique juste à côté.
+    private var averageProgress: some View {
+        let progress = revisionManager.weekProgress
+        let ratio = revisionManager.weekProgressRatio
+
+        return VStack(spacing: 2) {
+            Text(ratio.map { "\(Int(($0 * 100).rounded()))%" } ?? "—")
+                .font(.system(size: isCompact ? 20 : 26, weight: .bold, design: .rounded))
+                .foregroundColor(ratio == nil ? .secondary : PadTheme.accent)
+
+            if ratio != nil {
+                Text(String(format: L("pad.today.revisions_count"), progress.done, progress.total))
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+
+            Text(L("pad.today.this_week"))
+                .font(.system(size: 11))
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
         }
     }
 }
@@ -581,10 +697,13 @@ struct PadSubjectTile: View {
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(.primary)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.7)
 
                         Text(String(format: L("pad.today.revisions_count"), progress.done, progress.total))
                             .font(.system(size: 11))
                             .foregroundColor(.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
 
                     Spacer(minLength: 0)

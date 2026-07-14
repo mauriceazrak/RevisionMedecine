@@ -21,8 +21,14 @@ class AdMobManager: NSObject, ObservableObject {
     @Published var isRewardedReady = false   // ✅ NOUVEAU - pub récompensée
     @Published var isInitialized = false  // ✅ NOUVEAU
 
-    // REMPLACE avec tes vrais IDs depuis AdMob ou laisse les IDs de test
-    private let bannerAdUnitID = "ca-app-pub-5843765497544811/4282283566"
+    // Blocs AdMob de production (compte éditeur 5843765497544811).
+    // Le SDK force de toute façon des pubs de test sur simulateur.
+
+    /// Source unique du bloc bannière : `ConditionalBannerView` s'y réfère.
+    /// Deux copies de cet identifiant existaient, et seule celle de la vue
+    /// servait — de quoi diffuser sur le mauvais bloc après une modification.
+    static let bannerAdUnitID = "ca-app-pub-5843765497544811/4282283566"
+
     private let interstitialAdUnitID = "ca-app-pub-5843765497544811/2969201895"
     // Bloc Rewarded « Débloquer contenu » (AdMob)
     private let rewardedAdUnitID = "ca-app-pub-5843765497544811/4334213822"
@@ -326,15 +332,12 @@ struct ConditionalBannerView: View {
     @ObservedObject var adMobManager = AdMobManager.shared  // ✅ NOUVEAU
     @ObservedObject var rewardsManager = RewardsManager.shared  // ✅ 24 h sans pub
 
-    // REMPLACE avec ton vrai Banner ID
-    let bannerAdUnitID = "ca-app-pub-5843765497544811/4282283566"
-
     var body: some View {
         // Masquée si premium, non initialisé, ou pendant la période « 24 h sans pub »
         if !purchaseManager.hasRemovedAds
             && adMobManager.isInitialized
             && !rewardsManager.isAdFreeActive {
-            AdMobBannerView(adUnitID: bannerAdUnitID)
+            AdMobBannerView(adUnitID: AdMobManager.bannerAdUnitID)
                 .frame(height: 50)
                 .background(Color(.systemBackground))
         }
