@@ -8,7 +8,12 @@ class PurchaseManager: ObservableObject {
     @Published var hasRemovedAds = false
     @Published var isLoading = false
     @Published var removeAdsProduct: Product?
-    @Published var productPrice: String = "0,99 €"
+
+    /// Prix affiché, tel que l'App Store le renvoie (devise et format du pays
+    /// de l'utilisateur). Vide tant que le produit n'est pas chargé : on ne
+    /// fabrique jamais de prix, sous peine d'en afficher un faux si le
+    /// chargement échoue ou si le tarif change dans App Store Connect.
+    @Published var productPrice: String = ""
     
     // Ton vrai Product ID depuis App Store Connect
     private let removeAdsProductID = "com.mauriceazrak.revisionmedecine.removeads"
@@ -35,13 +40,13 @@ class PurchaseManager: ObservableObject {
                 print("✅ Produit chargé: \(product.displayName) - \(product.displayPrice)")
             } else {
                 print("❌ Aucun produit trouvé avec l'ID: \(removeAdsProductID)")
-                // Utilise un prix par défaut pour les tests
-                productPrice = "0,99 €"
+                removeAdsProduct = nil
+                productPrice = ""
             }
         } catch {
             print("❌ Erreur chargement produit: \(error.localizedDescription)")
-            // Utilise un prix par défaut pour les tests
-            productPrice = "0,99 €"
+            removeAdsProduct = nil
+            productPrice = ""
         }
     }
     

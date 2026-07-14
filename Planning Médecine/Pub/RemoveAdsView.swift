@@ -97,7 +97,12 @@ struct RemoveAdsView: View {
                                             .progressViewStyle(CircularProgressViewStyle(tint: .white))
                                     } else {
                                         Image(systemName: "cart.fill")
-                                        Text(L("removeads.purchase") + " - \(purchaseManager.productPrice)")
+                                        // Le prix n'apparaît qu'une fois renvoyé par l'App Store.
+                                        Text(
+                                            purchaseManager.productPrice.isEmpty
+                                                ? L("removeads.purchase")
+                                                : L("removeads.purchase") + " - \(purchaseManager.productPrice)"
+                                        )
                                     }
                                 }
                                 .font(.system(size: 18, weight: .bold))
