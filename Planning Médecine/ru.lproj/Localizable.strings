@@ -566,3 +566,22 @@
 
 "pad.today.this_week" = "на этой неделе";
 "pad.stats.up_to_date" = "Повторения без долгов";
+
+/* MARK: - Nouveautés (version courante) */
+"release.current.date" = "Июль 2026";
+"release.current.f1.title" = "Обновлённый интерфейс";
+"release.current.f1.desc" = "Более понятная и просторная подача — и на iPhone, и на iPad.";
+"release.current.f2.title" = "Создан для iPad";
+"release.current.f2.desc" = "Боковая панель, широкий экран и повторения дня рядом друг с другом.";
+"release.current.f3.title" = "Переключение вкладок жестом";
+"release.current.f3.desc" = "Проведите пальцем по горизонтали, чтобы сменить вкладку.";
+"release.current.f4.title" = "Планирование по неделям";
+"release.current.f4.desc" = "Выберите день и посмотрите свои интервалы повторения с точностью до часа.";
+"release.current.f5.title" = "Прогресс недели";
+"release.current.f5.desc" = "С одного взгляда: сделано из запланированного на эту неделю.";
+"release.current.i1.title" = "Сохранение под рукой";
+"release.current.i1.desc" = "Кнопки «Сохранить» и «Отменить» теперь вверху каждого окна.";
+"release.current.i2.title" = "Более честная статистика";
+"release.current.i2.desc" = "В регулярность засчитываются только повторения, срок которых наступил.";
+"release.current.b1.title" = "Отображение и поворот";
+"release.current.b1.desc" = "Исправлены обрезанный текст и вёрстка при смене ориентации.";

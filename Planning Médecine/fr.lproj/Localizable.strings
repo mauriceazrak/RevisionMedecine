@@ -611,3 +611,22 @@
 
 "pad.today.this_week" = "cette semaine";
 "pad.stats.up_to_date" = "Révisions à jour";
+
+/* MARK: - Nouveautés (version courante) */
+"release.current.date" = "Juillet 2026";
+"release.current.f1.title" = "Interface repensée";
+"release.current.f1.desc" = "Une présentation plus claire et plus aérée, sur iPhone comme sur iPad.";
+"release.current.f2.title" = "Pensée pour l'iPad";
+"release.current.f2.desc" = "Barre latérale, écran large, et vos révisions du jour côte à côte.";
+"release.current.f3.title" = "Changement d'onglet au doigt";
+"release.current.f3.desc" = "Glissez horizontalement pour passer d'un onglet à l'autre.";
+"release.current.f4.title" = "Planning semaine par semaine";
+"release.current.f4.desc" = "Choisissez un jour et retrouvez vos créneaux de révision à l'heure près.";
+"release.current.f5.title" = "Progression de la semaine";
+"release.current.f5.desc" = "En un coup d'œil : les révisions faites sur celles prévues cette semaine.";
+"release.current.i1.title" = "Enregistrer sans chercher";
+"release.current.i1.desc" = "Les boutons Enregistrer et Annuler sont désormais en haut des fenêtres.";
+"release.current.i2.title" = "Statistiques plus justes";
+"release.current.i2.desc" = "Votre assiduité ne compte que les révisions déjà arrivées à échéance.";
+"release.current.b1.title" = "Affichage et rotation";
+"release.current.b1.desc" = "Correction des textes tronqués et de l'affichage au passage portrait / paysage.";

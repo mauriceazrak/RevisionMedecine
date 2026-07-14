@@ -578,3 +578,22 @@
 
 "pad.today.this_week" = "questa settimana";
 "pad.stats.up_to_date" = "Ripassi in pari";
+
+/* MARK: - Nouveautés (version courante) */
+"release.current.date" = "Luglio 2026";
+"release.current.f1.title" = "Interfaccia ripensata";
+"release.current.f1.desc" = "Una presentazione più chiara e ariosa, su iPhone come su iPad.";
+"release.current.f2.title" = "Pensata per iPad";
+"release.current.f2.desc" = "Barra laterale, schermo ampio e i ripassi di oggi affiancati.";
+"release.current.f3.title" = "Cambia scheda con un gesto";
+"release.current.f3.desc" = "Scorri in orizzontale per passare da una scheda all'altra.";
+"release.current.f4.title" = "Pianificazione settimana per settimana";
+"release.current.f4.desc" = "Scegli un giorno e ritrova i tuoi orari di ripasso al minuto.";
+"release.current.f5.title" = "Progresso della settimana";
+"release.current.f5.desc" = "A colpo d'occhio: i ripassi fatti su quelli previsti questa settimana.";
+"release.current.i1.title" = "Salvare senza cercare";
+"release.current.i1.desc" = "I pulsanti Salva e Annulla sono ora in alto in ogni finestra.";
+"release.current.i2.title" = "Statistiche più giuste";
+"release.current.i2.desc" = "La tua costanza conta solo i ripassi già scaduti.";
+"release.current.b1.title" = "Visualizzazione e rotazione";
+"release.current.b1.desc" = "Corretti i testi troncati e la vista passando da verticale a orizzontale.";

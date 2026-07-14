@@ -78,57 +78,61 @@ struct ReleaseItem: Identifiable {
 
 // MARK: - Données des versions
 extension ReleaseNotesManager {
-    
-    /// Retourne les notes de la version actuelle
+
+    /// Notes affichées au premier lancement suivant une mise à jour.
+    ///
+    /// ✅ À CHAQUE VERSION : il suffit de réécrire les chaînes `release.current.*`
+    /// dans les cinq fichiers Localizable.strings (et d'ajuster la liste ci-dessous
+    /// si le nombre de points change). Le numéro de version est lu depuis le bundle,
+    /// il ne peut donc pas se désynchroniser.
     var currentReleaseNotes: ReleaseNote {
-        // ✅ À MODIFIER À CHAQUE MISE À JOUR
         ReleaseNote(
-            version: "1.1.0",
-            date: "Février 2026",
+            version: AppVersion.shortVersion,
+            date: L("release.current.date"),
             features: [
                 ReleaseItem(
-                    icon: "brain.head.profile",
-                    title: "Mode Pomodoro",
-                    description: "Cycles de 25 min de travail + 5 min de pause pour rester concentré"
+                    icon: "sparkles",
+                    title: L("release.current.f1.title"),
+                    description: L("release.current.f1.desc")
                 ),
                 ReleaseItem(
-                    icon: "clock.arrow.circlepath",
-                    title: "Historique par sujet",
-                    description: "Consulte toutes tes révisions passées avec notes et confiance"
+                    icon: "ipad.landscape",
+                    title: L("release.current.f2.title"),
+                    description: L("release.current.f2.desc")
                 ),
                 ReleaseItem(
-                    icon: "chart.bar.fill",
-                    title: "Statistiques avancées",
-                    description: "Graphiques de confiance, heatmap d'activité et streaks"
+                    icon: "hand.draw.fill",
+                    title: L("release.current.f3.title"),
+                    description: L("release.current.f3.desc")
                 ),
                 ReleaseItem(
-                    icon: "questionmark.circle.fill",
-                    title: "Centre d'aide",
-                    description: "Guide complet de toutes les fonctionnalités de l'app"
+                    icon: "calendar",
+                    title: L("release.current.f4.title"),
+                    description: L("release.current.f4.desc")
                 ),
                 ReleaseItem(
-                    icon: "magnifyingglass",
-                    title: "Recherche de sujets",
-                    description: "Trouve rapidement tes matières par nom ou catégorie"
+                    icon: "chart.line.uptrend.xyaxis",
+                    title: L("release.current.f5.title"),
+                    description: L("release.current.f5.desc")
                 )
             ],
             improvements: [
                 ReleaseItem(
-                    icon: "sparkles",
-                    title: "Interface modernisée",
-                    description: "Nouveau splash screen animé et design amélioré"
+                    icon: "checkmark.circle.fill",
+                    title: L("release.current.i1.title"),
+                    description: L("release.current.i1.desc")
                 ),
                 ReleaseItem(
-                    icon: "globe",
-                    title: "Localisations complètes",
-                    description: "Toutes les nouvelles fonctionnalités sont traduites en 5 langues"
+                    icon: "target",
+                    title: L("release.current.i2.title"),
+                    description: L("release.current.i2.desc")
                 )
             ],
             bugFixes: [
                 ReleaseItem(
                     icon: "wrench.and.screwdriver.fill",
-                    title: "Corrections de bugs",
-                    description: "Stabilité améliorée et corrections diverses"
+                    title: L("release.current.b1.title"),
+                    description: L("release.current.b1.desc")
                 )
             ]
         )

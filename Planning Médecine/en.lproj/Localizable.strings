@@ -605,3 +605,22 @@
 
 "pad.today.this_week" = "this week";
 "pad.stats.up_to_date" = "Revisions up to date";
+
+/* MARK: - Nouveautés (version courante) */
+"release.current.date" = "July 2026";
+"release.current.f1.title" = "Redesigned interface";
+"release.current.f1.desc" = "A clearer, more spacious layout, on iPhone and iPad alike.";
+"release.current.f2.title" = "Built for iPad";
+"release.current.f2.desc" = "Sidebar, full-width layout, and today's revisions side by side.";
+"release.current.f3.title" = "Swipe between tabs";
+"release.current.f3.desc" = "Swipe horizontally to move from one tab to the next.";
+"release.current.f4.title" = "Week-by-week planning";
+"release.current.f4.desc" = "Pick a day and see your revision slots down to the hour.";
+"release.current.f5.title" = "This week's progress";
+"release.current.f5.desc" = "At a glance: revisions done out of those planned this week.";
+"release.current.i1.title" = "Save without hunting";
+"release.current.i1.desc" = "Save and Cancel now sit at the top of every window.";
+"release.current.i2.title" = "Fairer statistics";
+"release.current.i2.desc" = "Your consistency now counts only revisions that are actually due.";
+"release.current.b1.title" = "Display and rotation";
+"release.current.b1.desc" = "Fixed truncated text and layout when switching portrait / landscape.";

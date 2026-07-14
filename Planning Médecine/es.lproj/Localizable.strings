@@ -565,3 +565,22 @@
 
 "pad.today.this_week" = "esta semana";
 "pad.stats.up_to_date" = "Repasos al día";
+
+/* MARK: - Nouveautés (version courante) */
+"release.current.date" = "Julio de 2026";
+"release.current.f1.title" = "Interfaz rediseñada";
+"release.current.f1.desc" = "Una presentación más clara y despejada, tanto en iPhone como en iPad.";
+"release.current.f2.title" = "Pensada para el iPad";
+"release.current.f2.desc" = "Barra lateral, pantalla amplia y tus repasos del día uno al lado del otro.";
+"release.current.f3.title" = "Cambia de pestaña con el dedo";
+"release.current.f3.desc" = "Desliza horizontalmente para pasar de una pestaña a otra.";
+"release.current.f4.title" = "Planificación semana a semana";
+"release.current.f4.desc" = "Elige un día y consulta tus franjas de repaso con la hora exacta.";
+"release.current.f5.title" = "Progreso de la semana";
+"release.current.f5.desc" = "De un vistazo: los repasos hechos sobre los previstos esta semana.";
+"release.current.i1.title" = "Guardar sin buscar";
+"release.current.i1.desc" = "Los botones Guardar y Cancelar están ahora arriba de cada ventana.";
+"release.current.i2.title" = "Estadísticas más justas";
+"release.current.i2.desc" = "Tu constancia solo cuenta los repasos que ya han vencido.";
+"release.current.b1.title" = "Visualización y rotación";
+"release.current.b1.desc" = "Corregidos los textos cortados y la vista al girar entre vertical y horizontal.";
