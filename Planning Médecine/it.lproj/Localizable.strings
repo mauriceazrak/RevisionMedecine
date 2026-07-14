@@ -531,3 +531,51 @@
 "help.timerControls.description" = "Metti in pausa, riprendi o regola il tempo strada facendo. Il timer si adatta al tuo ritmo.";
 "help.todayOverview.title" = "Vista Oggi";
 "help.todayOverview.description" = "Qui trovi tutti i tuoi ripassi previsti per oggi. Tocca una sessione per contrassegnarla come completata.";
+
+/* MARK: - Home iPad */
+"pad.today.sessions_title" = "I tuoi ripassi di oggi";
+"pad.today.progress_title" = "I tuoi progressi";
+"pad.today.reminders_title" = "Promemoria di oggi";
+"pad.today.no_reminders" = "Nessun promemoria per oggi.";
+"pad.today.continue_title" = "Continua a imparare";
+"pad.today.streak_days" = "giorni di fila";
+"pad.today.average_progress" = "Progresso medio";
+"pad.today.see_planning" = "Vedi tutta la pianificazione";
+"pad.today.add_subject" = "Aggiungi una materia";
+"pad.today.revisions_count" = "%d/%d ripassi";
+"pad.timer.free" = "Timer libero";
+"pad.today.greeting_subtitle" = "Pronto per imparare oggi?";
+
+/* MARK: - Pianificazione iPad */
+"pad.planning.start" = "Inizia";
+"pad.planning.done" = "Completato";
+"pad.planning.no_sessions_day" = "Nessun ripasso previsto in questo giorno.";
+"pad.planning.tip_title" = "Consiglio del giorno";
+"pad.planning.tip.1" = "La costanza è la chiave del successo. Fai un po' ogni giorno e andrai lontano!";
+"pad.planning.tip.2" = "Ripassa ad alta voce: riformulare con parole tue fissa molto meglio la memoria.";
+"pad.planning.tip.3" = "Una sessione breve e concentrata vale più di una lunga e distratta.";
+"pad.planning.tip.4" = "Non saltare i ripassi J+30: è lì che si costruisce la memoria a lungo termine.";
+
+/* MARK: - Materie iPad */
+"pad.subjects.all" = "Tutti";
+"pad.subjects.continue" = "Continua";
+"pad.subjects.in_progress_count" = "corsi in corso";
+"pad.subjects.mark_done" = "Segna come completato";
+"pad.subjects.reopen" = "Riprendi questo corso";
+"pad.subjects.empty" = "Nessun corso per ora. Aggiungine uno per iniziare.";
+"pad.subjects.tip_title" = "Suggerimento del giorno";
+"pad.subjects.tip.1" = "Rileggi regolarmente i tuoi corsi per memorizzarli meglio. La ripetizione è la chiave del successo!";
+"pad.subjects.tip.2" = "Dividi un corso lungo in più corsi brevi: ognuno avrà il suo ciclo di ripassi.";
+"pad.subjects.tip.3" = "Una difficoltà ben impostata regola i tuoi promemoria. Correggila dopo un ripasso se serve.";
+"pad.subjects.tip.4" = "Un corso completato resta consultabile nel suo storico: nulla va perso.";
+
+/* MARK: - Statistiche iPad */
+"pad.stats.subjects_studied" = "Corsi studiati";
+"pad.stats.daily_progress" = "Progresso quotidiano";
+"pad.stats.vs_previous" = "vs periodo precedente";
+"pad.stats.streak_title" = "Serie di attività";
+"pad.stats.consecutive_days" = "giorni consecutivi";
+
+/* MARK: - Paramètres iPad */
+"pad.settings.appearance" = "Aspetto";
+"pad.settings.general" = "Generale";

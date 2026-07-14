@@ -518,3 +518,51 @@
 "help.timerControls.description" = "Pausa, reanuda o ajusta el tiempo sobre la marcha. El temporizador se adapta a tu ritmo.";
 "help.todayOverview.title" = "Vista de Hoy";
 "help.todayOverview.description" = "Aquí encuentras todos tus repasos previstos para hoy. Toca una sesión para marcarla como completada.";
+
+/* MARK: - Inicio iPad */
+"pad.today.sessions_title" = "Tus repasos de hoy";
+"pad.today.progress_title" = "Tu progreso";
+"pad.today.reminders_title" = "Recordatorios de hoy";
+"pad.today.no_reminders" = "No hay recordatorios para hoy.";
+"pad.today.continue_title" = "Continúa aprendiendo";
+"pad.today.streak_days" = "días seguidos";
+"pad.today.average_progress" = "Progreso medio";
+"pad.today.see_planning" = "Ver toda la planificación";
+"pad.today.add_subject" = "Añadir una asignatura";
+"pad.today.revisions_count" = "%d/%d repasos";
+"pad.timer.free" = "Temporizador libre";
+"pad.today.greeting_subtitle" = "¿Listo para aprender hoy?";
+
+/* MARK: - Planificación iPad */
+"pad.planning.start" = "Empezar";
+"pad.planning.done" = "Hecho";
+"pad.planning.no_sessions_day" = "No hay repasos previstos este día.";
+"pad.planning.tip_title" = "Consejo del día";
+"pad.planning.tip.1" = "La constancia es la clave del éxito. ¡Haz un poco cada día y llegarás lejos!";
+"pad.planning.tip.2" = "Repasa en voz alta: reformular con tus palabras fija mucho mejor la memoria.";
+"pad.planning.tip.3" = "Una sesión corta y concentrada vale más que una larga y distraída.";
+"pad.planning.tip.4" = "No te saltes los repasos J+30: ahí se construye la memoria a largo plazo.";
+
+/* MARK: - Asignaturas iPad */
+"pad.subjects.all" = "Todos";
+"pad.subjects.continue" = "Continuar";
+"pad.subjects.in_progress_count" = "asignaturas en curso";
+"pad.subjects.mark_done" = "Marcar como terminado";
+"pad.subjects.reopen" = "Retomar esta asignatura";
+"pad.subjects.empty" = "Aún no hay asignaturas. Añade una para empezar.";
+"pad.subjects.tip_title" = "Consejo del día";
+"pad.subjects.tip.1" = "Relee tus asignaturas con regularidad para memorizarlas mejor. ¡La repetición es la clave del éxito!";
+"pad.subjects.tip.2" = "Divide una asignatura grande en varias más cortas: cada una tendrá su propio ciclo de repasos.";
+"pad.subjects.tip.3" = "Una dificultad bien ajustada afina tus recordatorios. Corrígela tras un repaso si hace falta.";
+"pad.subjects.tip.4" = "Una asignatura terminada sigue disponible en su historial: no se pierde nada.";
+
+/* MARK: - Estadísticas iPad */
+"pad.stats.subjects_studied" = "Asignaturas estudiadas";
+"pad.stats.daily_progress" = "Progreso diario";
+"pad.stats.vs_previous" = "vs periodo anterior";
+"pad.stats.streak_title" = "Racha de actividad";
+"pad.stats.consecutive_days" = "días consecutivos";
+
+/* MARK: - Paramètres iPad */
+"pad.settings.appearance" = "Apariencia";
+"pad.settings.general" = "General";

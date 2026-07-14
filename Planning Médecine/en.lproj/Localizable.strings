@@ -558,3 +558,51 @@
 "language.spanish" = "Spanish";
 "language.italian" = "Italian";
 "language.russian" = "Russian";
+
+/* MARK: - iPad Home */
+"pad.today.sessions_title" = "Today's revisions";
+"pad.today.progress_title" = "Your progress";
+"pad.today.reminders_title" = "Today's reminders";
+"pad.today.no_reminders" = "No reminders for today.";
+"pad.today.continue_title" = "Continue learning";
+"pad.today.streak_days" = "day streak";
+"pad.today.average_progress" = "Average progress";
+"pad.today.see_planning" = "See full planning";
+"pad.today.add_subject" = "Add a subject";
+"pad.today.revisions_count" = "%d/%d revisions";
+"pad.timer.free" = "Free timer";
+"pad.today.greeting_subtitle" = "Ready to learn today?";
+
+/* MARK: - iPad Planning */
+"pad.planning.start" = "Start";
+"pad.planning.done" = "Done";
+"pad.planning.no_sessions_day" = "No revision scheduled on this day.";
+"pad.planning.tip_title" = "Tip of the day";
+"pad.planning.tip.1" = "Consistency is the key to success. Do a little every day and you'll go far!";
+"pad.planning.tip.2" = "Revise out loud: rephrasing in your own words anchors memory far better.";
+"pad.planning.tip.3" = "A short, focused session beats a long, distracted one.";
+"pad.planning.tip.4" = "Don't skip the J+30 revisions: that's where long-term memory is built.";
+
+/* MARK: - iPad Subjects */
+"pad.subjects.all" = "All";
+"pad.subjects.continue" = "Continue";
+"pad.subjects.in_progress_count" = "subjects in progress";
+"pad.subjects.mark_done" = "Mark as completed";
+"pad.subjects.reopen" = "Resume this subject";
+"pad.subjects.empty" = "No subjects yet. Add one to get started.";
+"pad.subjects.tip_title" = "Tip of the day";
+"pad.subjects.tip.1" = "Review your subjects regularly to memorise them better. Repetition is the key to success!";
+"pad.subjects.tip.2" = "Split a large subject into smaller ones: each gets its own revision cycle.";
+"pad.subjects.tip.3" = "A well-set difficulty tunes your reminders. Adjust it after a revision if needed.";
+"pad.subjects.tip.4" = "A completed subject stays available in its history: nothing is lost.";
+
+/* MARK: - iPad Statistics */
+"pad.stats.subjects_studied" = "Subjects studied";
+"pad.stats.daily_progress" = "Daily progress";
+"pad.stats.vs_previous" = "vs previous period";
+"pad.stats.streak_title" = "Activity streak";
+"pad.stats.consecutive_days" = "consecutive days";
+
+/* MARK: - Paramètres iPad */
+"pad.settings.appearance" = "Appearance";
+"pad.settings.general" = "General";

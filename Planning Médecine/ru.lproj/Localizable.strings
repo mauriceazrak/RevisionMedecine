@@ -519,3 +519,51 @@
 "help.timerControls.description" = "Ставьте на паузу, возобновляйте или меняйте время на ходу. Таймер подстраивается под ваш ритм.";
 "help.todayOverview.title" = "Обзор «Сегодня»";
 "help.todayOverview.description" = "Здесь все ваши повторения на сегодня. Нажмите на сессию, чтобы отметить её выполненной.";
+
+/* MARK: - Главный экран iPad */
+"pad.today.sessions_title" = "Повторения на сегодня";
+"pad.today.progress_title" = "Ваш прогресс";
+"pad.today.reminders_title" = "Напоминания на сегодня";
+"pad.today.no_reminders" = "На сегодня напоминаний нет.";
+"pad.today.continue_title" = "Продолжайте обучение";
+"pad.today.streak_days" = "дней подряд";
+"pad.today.average_progress" = "Средний прогресс";
+"pad.today.see_planning" = "Открыть планирование";
+"pad.today.add_subject" = "Добавить предмет";
+"pad.today.revisions_count" = "%d/%d повторений";
+"pad.timer.free" = "Свободный таймер";
+"pad.today.greeting_subtitle" = "Готовы учиться сегодня?";
+
+/* MARK: - Планирование iPad */
+"pad.planning.start" = "Начать";
+"pad.planning.done" = "Готово";
+"pad.planning.no_sessions_day" = "На этот день повторений не запланировано.";
+"pad.planning.tip_title" = "Совет дня";
+"pad.planning.tip.1" = "Регулярность — ключ к успеху. Занимайтесь понемногу каждый день!";
+"pad.planning.tip.2" = "Повторяйте вслух: пересказ своими словами закрепляет материал гораздо лучше.";
+"pad.planning.tip.3" = "Короткое сосредоточенное занятие лучше долгого и рассеянного.";
+"pad.planning.tip.4" = "Не пропускайте повторения J+30: именно там формируется долговременная память.";
+
+/* MARK: - Предметы iPad */
+"pad.subjects.all" = "Все";
+"pad.subjects.continue" = "Продолжить";
+"pad.subjects.in_progress_count" = "предметов в процессе";
+"pad.subjects.mark_done" = "Отметить как завершённый";
+"pad.subjects.reopen" = "Возобновить предмет";
+"pad.subjects.empty" = "Пока нет предметов. Добавьте один, чтобы начать.";
+"pad.subjects.tip_title" = "Совет дня";
+"pad.subjects.tip.1" = "Регулярно перечитывайте материал — повторение и есть ключ к успеху!";
+"pad.subjects.tip.2" = "Разбейте большой предмет на несколько мелких: у каждого будет свой цикл повторений.";
+"pad.subjects.tip.3" = "Правильно выставленная сложность настраивает напоминания. Скорректируйте её после повторения.";
+"pad.subjects.tip.4" = "Завершённый предмет остаётся доступен в истории: ничего не теряется.";
+
+/* MARK: - Статистика iPad */
+"pad.stats.subjects_studied" = "Изучено предметов";
+"pad.stats.daily_progress" = "Ежедневный прогресс";
+"pad.stats.vs_previous" = "к прошлому периоду";
+"pad.stats.streak_title" = "Серия активности";
+"pad.stats.consecutive_days" = "дней подряд";
+
+/* MARK: - Paramètres iPad */
+"pad.settings.appearance" = "Оформление";
+"pad.settings.general" = "Основные";

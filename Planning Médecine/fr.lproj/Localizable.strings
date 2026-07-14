@@ -564,3 +564,51 @@
 "language.spanish" = "Espagnol";
 "language.italian" = "Italien";
 "language.russian" = "Russe";
+
+/* MARK: - Accueil iPad */
+"pad.today.sessions_title" = "Vos révisions du jour";
+"pad.today.progress_title" = "Votre progression";
+"pad.today.reminders_title" = "Rappels du jour";
+"pad.today.no_reminders" = "Aucun rappel pour aujourd'hui.";
+"pad.today.continue_title" = "Continuez votre apprentissage";
+"pad.today.streak_days" = "jours de suite";
+"pad.today.average_progress" = "Progression moyenne";
+"pad.today.see_planning" = "Voir tout le planning";
+"pad.today.add_subject" = "Ajouter un cours";
+"pad.today.revisions_count" = "%d/%d révisions";
+"pad.timer.free" = "Timer libre";
+"pad.today.greeting_subtitle" = "Prêt à apprendre aujourd'hui ?";
+
+/* MARK: - Planning iPad */
+"pad.planning.start" = "Commencer";
+"pad.planning.done" = "Terminé";
+"pad.planning.no_sessions_day" = "Aucune révision prévue ce jour.";
+"pad.planning.tip_title" = "Conseil du jour";
+"pad.planning.tip.1" = "La régularité est la clé de la réussite. Faites un peu chaque jour et vous irez loin !";
+"pad.planning.tip.2" = "Révisez à voix haute : reformuler avec vos mots ancre bien mieux la mémoire.";
+"pad.planning.tip.3" = "Une révision courte et concentrée vaut mieux qu'une longue séance distraite.";
+"pad.planning.tip.4" = "Ne sautez pas les révisions J+30 : c'est là que la mémoire à long terme se construit.";
+
+/* MARK: - Cours iPad */
+"pad.subjects.all" = "Tous";
+"pad.subjects.continue" = "Continuer";
+"pad.subjects.in_progress_count" = "cours en cours";
+"pad.subjects.mark_done" = "Marquer comme terminé";
+"pad.subjects.reopen" = "Reprendre ce cours";
+"pad.subjects.empty" = "Aucun cours pour l'instant. Ajoutez-en un pour commencer.";
+"pad.subjects.tip_title" = "Astuce du jour";
+"pad.subjects.tip.1" = "Relisez régulièrement vos cours pour mieux les mémoriser. La répétition est la clé de la réussite !";
+"pad.subjects.tip.2" = "Découpez un gros cours en plusieurs cours plus courts : chacun aura son propre cycle de révisions.";
+"pad.subjects.tip.3" = "Une difficulté bien réglée ajuste vos rappels. N'hésitez pas à la corriger après une révision.";
+"pad.subjects.tip.4" = "Un cours terminé reste consultable dans son historique : rien n'est perdu.";
+
+/* MARK: - Statistiques iPad */
+"pad.stats.subjects_studied" = "Cours étudiés";
+"pad.stats.daily_progress" = "Progression quotidienne";
+"pad.stats.vs_previous" = "vs période précédente";
+"pad.stats.streak_title" = "Série d'activité";
+"pad.stats.consecutive_days" = "jours consécutifs";
+
+/* MARK: - Paramètres iPad */
+"pad.settings.appearance" = "Apparence";
+"pad.settings.general" = "Général";

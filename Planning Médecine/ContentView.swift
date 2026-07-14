@@ -635,6 +635,7 @@ struct ContentView: View {
     @StateObject private var languageManager = LanguageManager.shared
     @StateObject private var notificationManager = NotificationManager.shared
     @Environment(\.scenePhase) var scenePhase
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @EnvironmentObject var backgroundManager: BackgroundManager
     @ObservedObject private var releaseNotesManager = ReleaseNotesManager.shared
     @StateObject private var themeManager = ThemeManager.shared
@@ -666,34 +667,14 @@ struct ContentView: View {
         ZStack {
             AppBackground()
 
-            VStack(spacing: 0) {
-                Group {
-                    switch selectedTab {
-                    case 0: ModernTodayView()
-                    case 1: ModernPlanningView()
-                    case 2: ModernSubjectsView()
-                    case 3: ModernStatsView()
-                    case 4: ModernSettingsView()
-                    default: ModernTodayView()
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                
-                // AdMob
-                ConditionalBannerView()
-                
-                AnimatedTabView(
-                    selectedTab: $selectedTab,
-                    tabs: [
-                        ("clock", L("tab.today"), 0),
-                        ("calendar", L("tab.planning"), 1),
-                        ("book", L("tab.subjects"), 2),
-                        ("chart.bar", L("tab.stats"), 3),
-                        ("gear", L("tab.settings"), 4)
-                    ]
-                )
+            // iPad en largeur régulière : rail latéral + mise en page large.
+            // iPhone (et iPad en multitâche étroit) : barre d'onglets d'origine.
+            if PadLayout.isActive(horizontalSizeClass) {
+                PadRootView(selectedTab: $selectedTab)
+            } else {
+                phoneContent
             }
-            
+
             // ✅ Overlay d'aide
             HelpOverlayView()
             
@@ -723,7 +704,38 @@ struct ContentView: View {
             revisionManager.checkAndScheduleOverdueNotifications()
         }
     }
-    
+
+    // Mise en page iPhone d'origine, inchangée.
+    private var phoneContent: some View {
+        VStack(spacing: 0) {
+            Group {
+                switch selectedTab {
+                case 0: ModernTodayView()
+                case 1: ModernPlanningView()
+                case 2: ModernSubjectsView()
+                case 3: ModernStatsView()
+                case 4: ModernSettingsView()
+                default: ModernTodayView()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            // AdMob
+            ConditionalBannerView()
+
+            AnimatedTabView(
+                selectedTab: $selectedTab,
+                tabs: [
+                    ("clock", L("tab.today"), 0),
+                    ("calendar", L("tab.planning"), 1),
+                    ("book", L("tab.subjects"), 2),
+                    ("chart.bar", L("tab.stats"), 3),
+                    ("gear", L("tab.settings"), 4)
+                ]
+            )
+        }
+    }
+
     // MODIFIÉ - Pub tous les 3 lancements
     private func showStartupAdIfNeeded() {
         guard !hasShownStartupAd else { return }
