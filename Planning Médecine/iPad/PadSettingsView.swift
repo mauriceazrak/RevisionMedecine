@@ -267,7 +267,7 @@ struct PadSettingsView: View {
     // MARK: - Action destructive
 
     private var resetButton: some View {
-        VStack(spacing: 12) {
+        Group {
             Button {
                 showingResetAlert = true
             } label: {
@@ -289,18 +289,6 @@ struct PadSettingsView: View {
                 )
             }
             .buttonStyle(.plain)
-
-            #if DEBUG
-            // Build de développement uniquement, jamais sur l'App Store.
-            Button {
-                rewardsManager.resetAllRewards()
-            } label: {
-                Text("Réinitialiser les récompenses (debug)")
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundColor(.secondary)
-            }
-            .buttonStyle(.plain)
-            #endif
         }
     }
 

@@ -2135,18 +2135,6 @@ struct ModernSettingsView: View {
                         ) {
                             showingResetAlert = true
                         }
-
-                        #if DEBUG
-                        // Visible uniquement en build de développement (jamais sur l'App Store)
-                        SettingsRow(
-                            icon: "ladybug.fill",
-                            title: "Réinitialiser les récompenses (debug)",
-                            subtitle: "Remet à zéro le « 24 h sans pub » et le déblocage des stats",
-                            color: ModernDesign.Colors.warning
-                        ) {
-                            rewardsManager.resetAllRewards()
-                        }
-                        #endif
                     }
                     
                     SettingsSection(title: L("settings.information")) {
