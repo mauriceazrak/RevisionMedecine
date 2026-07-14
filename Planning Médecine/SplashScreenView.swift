@@ -8,14 +8,18 @@ import SwiftUI
 struct SplashScreenView: View {
     var onComplete: () -> Void
 
-    /// Fond de l'illustration, pour que les bords se fondent dedans.
-    private let toile = Color(hex: "FCFBFE")
+    /// Fond de l'illustration, pour que les bandes éventuelles s'y fondent.
+    private let toile = LinearGradient(
+        colors: [Color(hex: "FAF8FC"), Color(hex: "F6F6FD")],
+        startPoint: .top,
+        endPoint: .bottom
+    )
 
-    /// L'illustration est au format iPhone (ratio 0,46). Sur iPad elle est donc
-    /// zoomée pour couvrir la largeur et se retrouve rognée en haut et en bas :
-    /// c'est assumé en attendant une illustration dédiée à l'iPad.
-    private var estPad: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad
+    /// Deux assets distincts plutôt qu'une variante « ipad » dans le même
+    /// imageset : dans ce cas, le compilateur d'assets ne gardait QUE la version
+    /// iPad et supprimait l'universelle, laissant l'iPhone sans illustration.
+    private var illustration: String {
+        UIDevice.current.userInterfaceIdiom == .pad ? "SplashLogoPad" : "SplashLogo"
     }
 
     var body: some View {
@@ -26,11 +30,11 @@ struct SplashScreenView: View {
             ZStack {
                 toile
 
-                Image("SplashLogo")
+                // « Contenir » : l'illustration reste entière, rien n'est coupé.
+                Image(illustration)
                     .resizable()
-                    .aspectRatio(contentMode: estPad ? .fill : .fit)
+                    .aspectRatio(contentMode: .fit)
                     .frame(width: geo.size.width, height: geo.size.height)
-                    .clipped()
             }
             .frame(width: geo.size.width, height: geo.size.height)
         }
