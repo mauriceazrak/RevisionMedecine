@@ -302,7 +302,15 @@ extension AdMobManager: FullScreenContentDelegate {
 // MARK: - Banner SwiftUI View
 struct AdMobBannerView: UIViewRepresentable {
     let adUnitID: String
-    
+
+    /// Sans ceci, SwiftUI adopte la taille intrinsèque de la vue AdMob. Une
+    /// bannière chargée en paysage garde sa largeur, et impose ensuite cette
+    /// largeur à toute la pile une fois revenu en portrait : le contenu déborde
+    /// de l'écran et le rail latéral disparaît. On force la largeur proposée.
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: BannerView, context: Context) -> CGSize? {
+        CGSize(width: proposal.width ?? uiView.frame.width, height: 50)
+    }
+
     func makeUIView(context: Context) -> BannerView {
         let banner = BannerView(adSize: AdSizeBanner)
         banner.adUnitID = adUnitID
