@@ -8,18 +8,33 @@ import SwiftUI
 struct SplashScreenView: View {
     var onComplete: () -> Void
 
-    var body: some View {
-        ZStack {
-            // Fond clair (au cas où) pour épouser le fond de l'image
-            Color.white
-                .ignoresSafeArea()
+    /// Fond de l'illustration, pour que les bords se fondent dedans.
+    private let toile = Color(hex: "FCFBFE")
 
-            // Image de lancement en plein écran (asset "SplashLogo")
-            Image("SplashLogo")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
+    /// L'illustration est au format iPhone (ratio 0,46). Sur iPad elle est donc
+    /// zoomée pour couvrir la largeur et se retrouve rognée en haut et en bas :
+    /// c'est assumé en attendant une illustration dédiée à l'iPad.
+    private var estPad: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad
+    }
+
+    var body: some View {
+        // Les tailles sont posées explicitement : `ignoresSafeArea()` appliqué
+        // après un `scaledToFit()` laissait l'image reprendre toute la largeur
+        // et redevenir rognée.
+        GeometryReader { geo in
+            ZStack {
+                toile
+
+                Image("SplashLogo")
+                    .resizable()
+                    .aspectRatio(contentMode: estPad ? .fill : .fit)
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
         }
+        .ignoresSafeArea()
         .onAppear {
             // Fermer le splash après 3 secondes
             DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
