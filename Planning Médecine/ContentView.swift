@@ -657,6 +657,7 @@ struct ContentView: View {
     @EnvironmentObject var backgroundManager: BackgroundManager
     @ObservedObject private var releaseNotesManager = ReleaseNotesManager.shared
     @StateObject private var themeManager = ThemeManager.shared
+    @StateObject private var announcementManager = AnnouncementManager.shared
     @State private var selectedTab = 0
     @State private var hasShownStartupAd = false
     @State private var hasAttemptedStartupAd = false
@@ -704,6 +705,18 @@ struct ContentView: View {
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .zIndex(1000)
             }
+
+            // Bandeau d'annonce publique (ex. « bonne rentrée »). N'apparaît pas
+            // pendant le splash ni par-dessus les nouveautés, pour ne pas empiler
+            // deux messages au premier lancement d'une mise à jour.
+            if let announcement = announcementManager.current,
+               !showingSplash,
+               !releaseNotesManager.shouldShowReleaseNotes {
+                AnnouncementBannerView(announcement: announcement) {
+                    announcementManager.dismissCurrent()
+                }
+                .zIndex(1001)
+            }
         }
         .environmentObject(revisionManager)
         .environmentObject(languageManager)
@@ -720,6 +733,10 @@ struct ContentView: View {
             setupNotifications()
             AdMobManager.shared.initialize()
             showStartupAdIfNeeded()
+
+            // Va chercher une éventuelle annonce publique (message à tous les
+            // utilisateurs), affichée en bandeau une fois le splash terminé.
+            announcementManager.fetchIfNeeded()
         }
         .onReceive(Timer.publish(every: 60, on: .main, in: .common).autoconnect()) { _ in
             revisionManager.checkAndScheduleOverdueNotifications()
