@@ -16,7 +16,11 @@ class NotificationManager: ObservableObject {
     
     @Published var isAuthorized = false
     @Published var notificationsEnabled = true
-    
+
+    /// Heure du rappel quotidien (par défaut 9:00), personnalisable par l'utilisateur.
+    @Published var reminderHour = 9
+    @Published var reminderMinute = 0
+
     private init() {
         checkAuthorizationStatus()
         loadNotificationSettings()
@@ -72,16 +76,33 @@ class NotificationManager: ObservableObject {
     /// Charge les préférences utilisateur
     private func loadNotificationSettings() {
         notificationsEnabled = UserDefaults.standard.bool(forKey: "notificationsEnabled")
+
+        // Heure du rappel : conserve 9:00 par défaut si jamais définie.
+        if UserDefaults.standard.object(forKey: "reminderHour") != nil {
+            reminderHour = UserDefaults.standard.integer(forKey: "reminderHour")
+            reminderMinute = UserDefaults.standard.integer(forKey: "reminderMinute")
+        }
     }
-    
+
     /// Active/Désactive les notifications
     func toggleNotifications() {
         notificationsEnabled.toggle()
         saveNotificationSettings()
-        
+
         if !notificationsEnabled {
             cancelAllNotifications()
+        } else {
+            scheduleDailyReminder()
         }
+    }
+
+    /// Met à jour l'heure du rappel quotidien et reprogramme la notification.
+    func setReminderTime(hour: Int, minute: Int) {
+        reminderHour = hour
+        reminderMinute = minute
+        UserDefaults.standard.set(hour, forKey: "reminderHour")
+        UserDefaults.standard.set(minute, forKey: "reminderMinute")
+        scheduleDailyReminder()
     }
     
     // MARK: - Notification Scheduling
@@ -141,11 +162,11 @@ class NotificationManager: ObservableObject {
         content.body = L("notification.daily.body")
         content.sound = .default
         content.categoryIdentifier = "DAILY_REMINDER"
-        
-        // Tous les jours à 9h00
+
+        // Tous les jours à l'heure choisie par l'utilisateur (9:00 par défaut)
         var dateComponents = DateComponents()
-        dateComponents.hour = 9
-        dateComponents.minute = 0
+        dateComponents.hour = reminderHour
+        dateComponents.minute = reminderMinute
         
         let trigger = UNCalendarNotificationTrigger(
             dateMatching: dateComponents,

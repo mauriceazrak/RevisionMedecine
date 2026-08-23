@@ -37,6 +37,17 @@ struct PadTodayView: View {
         revisionManager.getTodaysSessions()
     }
 
+    private var overdueSessions: [RevisionSession] {
+        revisionManager.getOverdueSessions()
+    }
+
+    private func overdueTitle(_ count: Int) -> String {
+        let word = count <= 1
+            ? L("today.overdue.count.singular")
+            : L("today.overdue.count.plural")
+        return "\(count) \(word)"
+    }
+
     var body: some View {
         ZStack {
             ScrollView {
@@ -137,6 +148,44 @@ struct PadTodayView: View {
             Text(L("pad.today.sessions_title"))
                 .font(.system(size: 20, weight: .bold))
                 .foregroundColor(.primary)
+
+            // Bannière « en retard » : reporte tout à aujourd'hui en un tap.
+            if !overdueSessions.isEmpty {
+                Button {
+                    withAnimation(.easeInOut) {
+                        revisionManager.rescheduleOverdueToToday()
+                    }
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "clock.arrow.circlepath")
+                            .font(.system(size: 22, weight: .semibold))
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(overdueTitle(overdueSessions.count))
+                                .font(.system(size: 15, weight: .semibold))
+                            Text(L("today.overdue.action"))
+                                .font(.system(size: 13, weight: .medium))
+                                .opacity(0.95)
+                        }
+
+                        Spacer(minLength: 8)
+
+                        Image(systemName: "arrow.right.circle.fill")
+                            .font(.system(size: 24))
+                    }
+                    .foregroundColor(.white)
+                    .padding(14)
+                    .background(
+                        LinearGradient(
+                            colors: [Color.orange, Color.red],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
+                    .cornerRadius(16)
+                }
+                .buttonStyle(.plain)
+            }
 
             if todaysSessions.isEmpty {
                 PadAllDoneCard(onFreeTimer: startFreeTimer)

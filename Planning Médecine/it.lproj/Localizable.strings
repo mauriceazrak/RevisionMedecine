@@ -580,11 +580,11 @@
 "pad.stats.up_to_date" = "Ripassi in pari";
 
 /* MARK: - Nouveautés (version courante) */
-"release.current.date" = "Luglio 2026";
-"release.current.f1.title" = "Interfaccia ripensata";
-"release.current.f1.desc" = "Una presentazione più chiara e ariosa, su iPhone come su iPad.";
-"release.current.f2.title" = "Pensata per iPad";
-"release.current.f2.desc" = "Barra laterale, schermo ampio e i ripassi di oggi affiancati.";
+"release.current.date" = "Agosto 2026";
+"release.current.f1.title" = "Promemoria alla tua ora";
+"release.current.f1.desc" = "Ora puoi scegliere quando ricevere il promemoria di ripasso giornaliero.";
+"release.current.f2.title" = "Recupera con un tocco";
+"release.current.f2.desc" = "Sposta a oggi tutti i ripassi in ritardo con un solo tocco.";
 "release.current.f3.title" = "Cambia scheda con un gesto";
 "release.current.f3.desc" = "Scorri in orizzontale per passare da una scheda all'altra.";
 "release.current.f4.title" = "Pianificazione settimana per settimana";
@@ -597,3 +597,12 @@
 "release.current.i2.desc" = "La tua costanza conta solo i ripassi già scaduti.";
 "release.current.b1.title" = "Visualizzazione e rotazione";
 "release.current.b1.desc" = "Corretti i testi troncati e la vista passando da verticale a orizzontale.";
+
+/* Heure du rappel quotidien (1.50) */
+"settings.reminder_time" = "Ora del promemoria";
+"settings.reminder_time.subtitle" = "Scegli quando ricevere il promemoria di ripasso giornaliero.";
+
+/* Bannière « en retard » (1.50) */
+"today.overdue.count.singular" = "ripasso in ritardo";
+"today.overdue.count.plural" = "ripassi in ritardo";
+"today.overdue.action" = "Sposta tutto a oggi";

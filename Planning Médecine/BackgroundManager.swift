@@ -164,6 +164,30 @@ class BackgroundManager: ObservableObject {
             default: return true
             }
         }
+
+        /// Schéma de couleurs imposé au contenu par le fond.
+        ///
+        /// Les fonds décoratifs ont une luminosité fixe : impossible d'y lire un
+        /// texte `.primary` blanc sur un pastel clair (le bug du mode nuit). C'est
+        /// donc le fond qui décide de la couleur du texte, pas le réglage jour/nuit.
+        /// Seul `.default` est réellement adaptatif et suit le thème de l'utilisateur.
+        var forcedColorScheme: ColorScheme? {
+            switch self {
+            case .default:
+                return nil // suit le thème choisi (clair / sombre / système)
+            case .nightSky:
+                return .dark // fond bleu nuit : texte blanc
+            case .oceanBreeze, .softPink, .lavenderMist, .mintFresh,
+                 .sunsetGlow, .peachDream, .sunsetVibes:
+                return .light // pastels et dégradés clairs : texte foncé
+            }
+        }
+    }
+
+    /// Schéma de couleurs effectif : le fond l'emporte quand il en impose un,
+    /// sinon on suit le thème de l'utilisateur.
+    func effectiveColorScheme(theme: ThemeManager.AppTheme) -> ColorScheme? {
+        currentBackground.forcedColorScheme ?? theme.colorScheme
     }
 
     /// Un fond premium exige de regarder une pub récompensée à CHAQUE sélection

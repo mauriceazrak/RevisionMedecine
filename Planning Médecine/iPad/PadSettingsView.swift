@@ -32,6 +32,16 @@ struct PadSettingsView: View {
     @State private var showingHelpCenter = false
     @State private var showingResetAlert = false
     @State private var showRewardAdNotReady = false
+    @State private var showingReminderTime = false
+
+    /// Heure du rappel quotidien formatée selon la locale (ex. « 09:00 »).
+    private var reminderTimeText: String {
+        var components = DateComponents()
+        components.hour = notificationManager.reminderHour
+        components.minute = notificationManager.reminderMinute
+        let date = Calendar.current.date(from: components) ?? Date()
+        return date.formatted(date: .omitted, time: .shortened)
+    }
 
     /// Reprise exacte de la vue iPhone : 24 h sans pub contre une pub récompensée.
     private func watchAdForAdFree() {
@@ -61,6 +71,7 @@ struct PadSettingsView: View {
             .padding(.horizontal, PadTheme.pageMargin(isCompact))
             .padding(.vertical, PadTheme.pageMargin(isCompact))
         }
+        .sheet(isPresented: $showingReminderTime) { ReminderTimeSheet() }
         .sheet(isPresented: $showingJMethodConfig) { ModernJMethodConfigView() }
         .sheet(isPresented: $showingCategoriesManager) { ModernCategoriesManagerView() }
         .sheet(isPresented: $showingLanguageSelector) { LanguageSelectorView() }
@@ -112,6 +123,16 @@ struct PadSettingsView: View {
                     set: { _ in notificationManager.toggleNotifications() }
                 )
             )
+
+            PadSettingsRow(
+                icon: "clock.badge.fill",
+                color: SubjectStyle.color(for: "physiology"),
+                title: L("settings.reminder_time"),
+                subtitle: L("settings.reminder_time.subtitle"),
+                value: reminderTimeText
+            ) {
+                showingReminderTime = true
+            }
 
             PadSettingsRow(
                 icon: "calendar.badge.clock",
@@ -444,5 +465,57 @@ struct PadSettingsIcon: View {
             .foregroundColor(color)
             .frame(width: 40, height: 40)
             .background(Circle().fill(color.opacity(0.12)))
+    }
+}
+
+// MARK: - Choix de l'heure du rappel quotidien
+
+struct ReminderTimeSheet: View {
+    @EnvironmentObject var notificationManager: NotificationManager
+    @Environment(\.dismiss) private var dismiss
+    @State private var time = Date()
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                DatePicker(
+                    L("settings.reminder_time"),
+                    selection: $time,
+                    displayedComponents: .hourAndMinute
+                )
+                .datePickerStyle(.wheel)
+                .labelsHidden()
+                .padding(.top, 12)
+
+                Text(L("settings.reminder_time.subtitle"))
+                    .font(.system(size: 14))
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 32)
+
+                Spacer()
+            }
+            .padding(.top, 24)
+            .navigationTitle(L("settings.reminder_time"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(L("alert.cancel")) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("common.done")) {
+                        let c = Calendar.current.dateComponents([.hour, .minute], from: time)
+                        notificationManager.setReminderTime(hour: c.hour ?? 9, minute: c.minute ?? 0)
+                        dismiss()
+                    }
+                }
+            }
+            .onAppear {
+                var c = DateComponents()
+                c.hour = notificationManager.reminderHour
+                c.minute = notificationManager.reminderMinute
+                time = Calendar.current.date(from: c) ?? Date()
+            }
+        }
     }
 }

@@ -91,50 +91,18 @@ extension ReleaseNotesManager {
             date: L("release.current.date"),
             features: [
                 ReleaseItem(
-                    icon: "sparkles",
+                    icon: "clock.badge.fill",
                     title: L("release.current.f1.title"),
                     description: L("release.current.f1.desc")
                 ),
                 ReleaseItem(
-                    icon: "ipad.landscape",
+                    icon: "clock.arrow.circlepath",
                     title: L("release.current.f2.title"),
                     description: L("release.current.f2.desc")
-                ),
-                ReleaseItem(
-                    icon: "hand.draw.fill",
-                    title: L("release.current.f3.title"),
-                    description: L("release.current.f3.desc")
-                ),
-                ReleaseItem(
-                    icon: "calendar",
-                    title: L("release.current.f4.title"),
-                    description: L("release.current.f4.desc")
-                ),
-                ReleaseItem(
-                    icon: "chart.line.uptrend.xyaxis",
-                    title: L("release.current.f5.title"),
-                    description: L("release.current.f5.desc")
                 )
             ],
-            improvements: [
-                ReleaseItem(
-                    icon: "checkmark.circle.fill",
-                    title: L("release.current.i1.title"),
-                    description: L("release.current.i1.desc")
-                ),
-                ReleaseItem(
-                    icon: "target",
-                    title: L("release.current.i2.title"),
-                    description: L("release.current.i2.desc")
-                )
-            ],
-            bugFixes: [
-                ReleaseItem(
-                    icon: "wrench.and.screwdriver.fill",
-                    title: L("release.current.b1.title"),
-                    description: L("release.current.b1.desc")
-                )
-            ]
+            improvements: [],
+            bugFixes: []
         )
     }
 }

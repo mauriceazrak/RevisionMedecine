@@ -568,11 +568,11 @@
 "pad.stats.up_to_date" = "Повторения без долгов";
 
 /* MARK: - Nouveautés (version courante) */
-"release.current.date" = "Июль 2026";
-"release.current.f1.title" = "Обновлённый интерфейс";
-"release.current.f1.desc" = "Более понятная и просторная подача — и на iPhone, и на iPad.";
-"release.current.f2.title" = "Создан для iPad";
-"release.current.f2.desc" = "Боковая панель, широкий экран и повторения дня рядом друг с другом.";
+"release.current.date" = "Август 2026";
+"release.current.f1.title" = "Напоминание в удобное время";
+"release.current.f1.desc" = "Теперь можно выбрать, когда получать ежедневное напоминание о повторении.";
+"release.current.f2.title" = "Наверстайте одним касанием";
+"release.current.f2.desc" = "Перенесите все просроченные повторения на сегодня одним касанием.";
 "release.current.f3.title" = "Переключение вкладок жестом";
 "release.current.f3.desc" = "Проведите пальцем по горизонтали, чтобы сменить вкладку.";
 "release.current.f4.title" = "Планирование по неделям";
@@ -585,3 +585,12 @@
 "release.current.i2.desc" = "В регулярность засчитываются только повторения, срок которых наступил.";
 "release.current.b1.title" = "Отображение и поворот";
 "release.current.b1.desc" = "Исправлены обрезанный текст и вёрстка при смене ориентации.";
+
+/* Heure du rappel quotidien (1.50) */
+"settings.reminder_time" = "Время напоминания";
+"settings.reminder_time.subtitle" = "Выберите, когда получать ежедневное напоминание о повторении.";
+
+/* Bannière « en retard » (1.50) */
+"today.overdue.count.singular" = "просроченное повторение";
+"today.overdue.count.plural" = "просроченных повторений";
+"today.overdue.action" = "Перенести всё на сегодня";

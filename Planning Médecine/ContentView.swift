@@ -335,6 +335,24 @@ class RevisionManager: ObservableObject {
             return sessionDate < today && !session.completed
         }
     }
+
+    /// Reprogramme toutes les révisions en retard à aujourd'hui, en un geste.
+    /// Solde le retard (badge de l'app et notifications) sans rien perdre.
+    func rescheduleOverdueToToday() {
+        let today = Calendar.current.startOfDay(for: Date())
+        var changed = false
+        for index in sessions.indices {
+            let sessionDate = Calendar.current.startOfDay(for: sessions[index].scheduledDate)
+            if sessionDate < today && !sessions[index].completed {
+                sessions[index].scheduledDate = today
+                changed = true
+            }
+        }
+        if changed {
+            saveData()
+            updateAllNotifications()
+        }
+    }
     
     func getPendingRevisionsCount() -> Int {
         return getTodaysSessions().count
@@ -690,7 +708,10 @@ struct ContentView: View {
         .environmentObject(revisionManager)
         .environmentObject(languageManager)
         .environmentObject(notificationManager)
-        .preferredColorScheme(themeManager.currentTheme.colorScheme)
+        // Le fond décide de la couleur du texte quand il a une luminosité fixe
+        // (pastels clairs, nuit étoilée) ; sinon on suit le thème de l'utilisateur.
+        // Évite les titres blancs sur fond clair en mode nuit.
+        .preferredColorScheme(backgroundManager.effectiveColorScheme(theme: themeManager.currentTheme))
         .onReceive(languageManager.$currentLanguage) { _ in }
         .onAppear {
             // ✅ AJOUT : Vérifier les release notes au démarrage

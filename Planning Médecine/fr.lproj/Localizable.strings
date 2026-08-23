@@ -613,11 +613,11 @@
 "pad.stats.up_to_date" = "Révisions à jour";
 
 /* MARK: - Nouveautés (version courante) */
-"release.current.date" = "Juillet 2026";
-"release.current.f1.title" = "Interface repensée";
-"release.current.f1.desc" = "Une présentation plus claire et plus aérée, sur iPhone comme sur iPad.";
-"release.current.f2.title" = "Pensée pour l'iPad";
-"release.current.f2.desc" = "Barre latérale, écran large, et vos révisions du jour côte à côte.";
+"release.current.date" = "Août 2026";
+"release.current.f1.title" = "Rappel à votre heure";
+"release.current.f1.desc" = "Choisissez désormais l’heure de votre rappel quotidien de révisions.";
+"release.current.f2.title" = "Retards rattrapés en un tap";
+"release.current.f2.desc" = "Reportez toutes vos révisions en retard à aujourd’hui d’un seul geste.";
 "release.current.f3.title" = "Changement d'onglet au doigt";
 "release.current.f3.desc" = "Glissez horizontalement pour passer d'un onglet à l'autre.";
 "release.current.f4.title" = "Planning semaine par semaine";
@@ -630,3 +630,12 @@
 "release.current.i2.desc" = "Votre assiduité ne compte que les révisions déjà arrivées à échéance.";
 "release.current.b1.title" = "Affichage et rotation";
 "release.current.b1.desc" = "Correction des textes tronqués et de l'affichage au passage portrait / paysage.";
+
+/* Heure du rappel quotidien (1.50) */
+"settings.reminder_time" = "Heure du rappel";
+"settings.reminder_time.subtitle" = "Choisissez l’heure de votre rappel quotidien de révisions.";
+
+/* Bannière « en retard » (1.50) */
+"today.overdue.count.singular" = "révision en retard";
+"today.overdue.count.plural" = "révisions en retard";
+"today.overdue.action" = "Tout reporter à aujourd’hui";
