@@ -585,18 +585,6 @@
 "release.current.f1.desc" = "Ora puoi scegliere quando ricevere il promemoria di ripasso giornaliero.";
 "release.current.f2.title" = "Recupera con un tocco";
 "release.current.f2.desc" = "Sposta a oggi tutti i ripassi in ritardo con un solo tocco.";
-"release.current.f3.title" = "Cambia scheda con un gesto";
-"release.current.f3.desc" = "Scorri in orizzontale per passare da una scheda all'altra.";
-"release.current.f4.title" = "Pianificazione settimana per settimana";
-"release.current.f4.desc" = "Scegli un giorno e ritrova i tuoi orari di ripasso al minuto.";
-"release.current.f5.title" = "Progresso della settimana";
-"release.current.f5.desc" = "A colpo d'occhio: i ripassi fatti su quelli previsti questa settimana.";
-"release.current.i1.title" = "Salvare senza cercare";
-"release.current.i1.desc" = "I pulsanti Salva e Annulla sono ora in alto in ogni finestra.";
-"release.current.i2.title" = "Statistiche più giuste";
-"release.current.i2.desc" = "La tua costanza conta solo i ripassi già scaduti.";
-"release.current.b1.title" = "Visualizzazione e rotazione";
-"release.current.b1.desc" = "Corretti i testi troncati e la vista passando da verticale a orizzontale.";
 
 /* Heure du rappel quotidien (1.50) */
 "settings.reminder_time" = "Ora del promemoria";
@@ -606,3 +594,11 @@
 "today.overdue.count.singular" = "ripasso in ritardo";
 "today.overdue.count.plural" = "ripassi in ritardo";
 "today.overdue.action" = "Sposta tutto a oggi";
+
+/* Nouveautés 1.55 — améliorations et corrections */
+"release.current.i1.title" = "Modalità notte curata";
+"release.current.i1.desc" = "I tuoi corsi restano perfettamente leggibili in modalità scura, qualunque sia lo sfondo.";
+"release.current.i2.title" = "Visualizzazione iPad più stabile";
+"release.current.i2.desc" = "Rotazione dello schermo e schermata di avvio migliorate su iPad.";
+"release.current.b1.title" = "Correzioni e stabilità";
+"release.current.b1.desc" = "Prezzo d'acquisto sempre esatto e vari ritocchi per un'esperienza più fluida.";

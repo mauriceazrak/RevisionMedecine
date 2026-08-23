@@ -573,18 +573,6 @@
 "release.current.f1.desc" = "Теперь можно выбрать, когда получать ежедневное напоминание о повторении.";
 "release.current.f2.title" = "Наверстайте одним касанием";
 "release.current.f2.desc" = "Перенесите все просроченные повторения на сегодня одним касанием.";
-"release.current.f3.title" = "Переключение вкладок жестом";
-"release.current.f3.desc" = "Проведите пальцем по горизонтали, чтобы сменить вкладку.";
-"release.current.f4.title" = "Планирование по неделям";
-"release.current.f4.desc" = "Выберите день и посмотрите свои интервалы повторения с точностью до часа.";
-"release.current.f5.title" = "Прогресс недели";
-"release.current.f5.desc" = "С одного взгляда: сделано из запланированного на эту неделю.";
-"release.current.i1.title" = "Сохранение под рукой";
-"release.current.i1.desc" = "Кнопки «Сохранить» и «Отменить» теперь вверху каждого окна.";
-"release.current.i2.title" = "Более честная статистика";
-"release.current.i2.desc" = "В регулярность засчитываются только повторения, срок которых наступил.";
-"release.current.b1.title" = "Отображение и поворот";
-"release.current.b1.desc" = "Исправлены обрезанный текст и вёрстка при смене ориентации.";
 
 /* Heure du rappel quotidien (1.50) */
 "settings.reminder_time" = "Время напоминания";
@@ -594,3 +582,11 @@
 "today.overdue.count.singular" = "просроченное повторение";
 "today.overdue.count.plural" = "просроченных повторений";
 "today.overdue.action" = "Перенести всё на сегодня";
+
+/* Nouveautés 1.55 — améliorations et corrections */
+"release.current.i1.title" = "Аккуратный ночной режим";
+"release.current.i1.desc" = "Ваши предметы остаются идеально читаемыми в тёмном режиме при любом фоне.";
+"release.current.i2.title" = "Стабильнее на iPad";
+"release.current.i2.desc" = "Улучшены поворот экрана и экран запуска на iPad.";
+"release.current.b1.title" = "Исправления и стабильность";
+"release.current.b1.desc" = "Всегда точная цена покупки и различные улучшения для более плавной работы.";

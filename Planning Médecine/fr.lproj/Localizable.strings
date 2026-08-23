@@ -618,18 +618,6 @@
 "release.current.f1.desc" = "Choisissez désormais l’heure de votre rappel quotidien de révisions.";
 "release.current.f2.title" = "Retards rattrapés en un tap";
 "release.current.f2.desc" = "Reportez toutes vos révisions en retard à aujourd’hui d’un seul geste.";
-"release.current.f3.title" = "Changement d'onglet au doigt";
-"release.current.f3.desc" = "Glissez horizontalement pour passer d'un onglet à l'autre.";
-"release.current.f4.title" = "Planning semaine par semaine";
-"release.current.f4.desc" = "Choisissez un jour et retrouvez vos créneaux de révision à l'heure près.";
-"release.current.f5.title" = "Progression de la semaine";
-"release.current.f5.desc" = "En un coup d'œil : les révisions faites sur celles prévues cette semaine.";
-"release.current.i1.title" = "Enregistrer sans chercher";
-"release.current.i1.desc" = "Les boutons Enregistrer et Annuler sont désormais en haut des fenêtres.";
-"release.current.i2.title" = "Statistiques plus justes";
-"release.current.i2.desc" = "Votre assiduité ne compte que les révisions déjà arrivées à échéance.";
-"release.current.b1.title" = "Affichage et rotation";
-"release.current.b1.desc" = "Correction des textes tronqués et de l'affichage au passage portrait / paysage.";
 
 /* Heure du rappel quotidien (1.50) */
 "settings.reminder_time" = "Heure du rappel";
@@ -639,3 +627,11 @@
 "today.overdue.count.singular" = "révision en retard";
 "today.overdue.count.plural" = "révisions en retard";
 "today.overdue.action" = "Tout reporter à aujourd’hui";
+
+/* Nouveautés 1.55 — améliorations et corrections */
+"release.current.i1.title" = "Mode nuit soigné";
+"release.current.i1.desc" = "Vos cours restent parfaitement lisibles en mode sombre, quel que soit votre fond d'écran.";
+"release.current.i2.title" = "Affichage iPad fiabilisé";
+"release.current.i2.desc" = "Rotation de l'écran et écran de démarrage améliorés sur iPad.";
+"release.current.b1.title" = "Corrections et stabilité";
+"release.current.b1.desc" = "Prix d'achat toujours exact et divers ajustements pour une expérience plus fluide.";

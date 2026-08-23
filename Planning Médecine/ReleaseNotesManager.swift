@@ -101,8 +101,25 @@ extension ReleaseNotesManager {
                     description: L("release.current.f2.desc")
                 )
             ],
-            improvements: [],
-            bugFixes: []
+            improvements: [
+                ReleaseItem(
+                    icon: "moon.fill",
+                    title: L("release.current.i1.title"),
+                    description: L("release.current.i1.desc")
+                ),
+                ReleaseItem(
+                    icon: "ipad",
+                    title: L("release.current.i2.title"),
+                    description: L("release.current.i2.desc")
+                )
+            ],
+            bugFixes: [
+                ReleaseItem(
+                    icon: "wrench.and.screwdriver.fill",
+                    title: L("release.current.b1.title"),
+                    description: L("release.current.b1.desc")
+                )
+            ]
         )
     }
 }
